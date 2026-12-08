@@ -49,9 +49,9 @@ had enabled in `plugins/` in place.
 
 - **SourceMod and Metamod:Source**: the latest builds of the 1.12 branch, as `versions.json` pins them.
 - **SourceMod's own plugins**: only those `servers.yml` enables; every other one is in `plugins/disabled/`.
-- **Packages**: the packages `servers.yml` lists for the container and their dependencies, at the releases
-  `containers/<container>/packages.lock.json` holds, installed by smpkg. smpkg itself and its getopt extension come
-  along.
+- **Packages**: the packages `servers.yml` lists for the container and for every container, and their dependencies,
+  at the releases `containers/<container>/packages.lock.json` holds, installed by smpkg. smpkg itself and its getopt
+  extension come along.
 
 smpkg keeps updating the packages on a running server (its default, `updates: auto`): a server started from an older
 image or archive moves to the latest releases with its first check. `configs/smpkg/smpkg.yml` changes that, as
@@ -64,11 +64,14 @@ smpkg's [configuration](https://github.com/ETF2L/sm-pkg/blob/main/docs/configura
 # by file name without .smx.
 sourcemod-plugins: [admin-flatfile, adminhelp, adminmenu, basechat, basecommands, clientprefs]
 
+# The packages every container installs, besides its own.
+shared:
+  packages: [f2/logstf]
+
 containers:
   match:
     packages:
       - etf2l/etf2l-sourcetv
-      - f2/logstf
   mge:
     packages: [sapphonie/mgemod]
     sourcemod-plugins: [nextmap]     # enabled in this container, besides the ones above
@@ -77,6 +80,7 @@ containers:
 | Key | Meaning |
 |---|---|
 | `sourcemod-plugins` | SourceMod's own plugins that stay enabled in every container. Every other plugin of the SourceMod release goes to `plugins/disabled/`. A name SourceMod does not have fails the build. |
+| `shared.packages` | Package ids every container installs, besides its own `packages`. A container must not list one of them again. |
 | `containers` | The containers, by name (lower case letters, digits and `-`). The name is the image tag and part of the archive's name. |
 | `containers.<name>.packages` | The package ids smpkg installs, as in smpkg's `packages.yml`. Dependencies come along; do not list them. |
 | `containers.<name>.sourcemod-plugins` | SourceMod plugins enabled in this container besides the global ones, also those SourceMod ships disabled, such as `mapchooser`. |

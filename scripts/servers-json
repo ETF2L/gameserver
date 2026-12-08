@@ -2,7 +2,8 @@
 # Copyright 2026 ETF2L Contributors, davenonymous
 #
 # Reads servers.yml and prints it as JSON for the shell scripts, with every
-# container's SourceMod plugins merged with the defaults:
+# container's packages merged with the shared ones and its SourceMod plugins
+# merged with the defaults:
 #   {"match": {"packages": [...], "sourcemod-plugins": [...]}, ...}
 # Exits with status 1 and a message for a file that is not as README.md
 # describes it.
@@ -35,9 +36,13 @@ def main():
     path = sys.argv[1] if len(sys.argv) > 1 else "servers.yml"
     with open(path, encoding="utf-8") as file:
         document = yaml.safe_load(file)
-    if not isinstance(document, dict) or set(document) - {"sourcemod-plugins", "containers"}:
-        fail('the file must be a map with "sourcemod-plugins" and "containers"')
+    if not isinstance(document, dict) or set(document) - {"sourcemod-plugins", "shared", "containers"}:
+        fail('the file must be a map with "sourcemod-plugins", "shared" and "containers"')
     defaults = string_list(document.get("sourcemod-plugins", []), "sourcemod-plugins", NAME)
+    shared = document.get("shared", {})
+    if not isinstance(shared, dict) or set(shared) - {"packages"}:
+        fail('"shared" must be a map with "packages"')
+    shared_packages = string_list(shared.get("packages", []), "shared.packages", PACKAGE_ID)
     containers = document.get("containers")
     if not isinstance(containers, dict) or not containers:
         fail('"containers" must map container names to containers')
@@ -48,8 +53,11 @@ def main():
         if not isinstance(container, dict) or set(container) - {"packages", "sourcemod-plugins"}:
             fail(f'container {name} must be a map with "packages" and "sourcemod-plugins"')
         packages = string_list(container.get("packages", []), f"{name}.packages", PACKAGE_ID)
+        already_shared = sorted(set(packages) & set(shared_packages))
+        if already_shared:
+            fail(f"{name}.packages names packages that shared.packages already has: {', '.join(already_shared)}")
         plugins = string_list(container.get("sourcemod-plugins", []), f"{name}.sourcemod-plugins", NAME)
-        result[name] = {"packages": packages, "sourcemod-plugins": sorted(set(defaults) | set(plugins))}
+        result[name] = {"packages": shared_packages + packages, "sourcemod-plugins": sorted(set(defaults) | set(plugins))}
     json.dump(result, sys.stdout, indent=1, sort_keys=True)
     print()
 
