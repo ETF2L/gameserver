@@ -1,5 +1,9 @@
 # ETF2L game servers
 
+**PRE-RELEASE**: The containers and archives are in beta and not yet ready for official match use.
+
+**Use at your own risk**: They are only publicly available for testing and feedback. Expect errors, broken features and missing or outdated documentation.
+
 TF2 servers for ETF2L, ready to run: Docker images and archives of `tf/addons/` with the latest SourceMod and
 Metamod:Source of the 1.12 branch and the plugins and extensions a kind of server needs. The plugins are installed and
 kept current by [smpkg](https://github.com/ETF2L/sm-pkg) from the ETF2L's package index, which this repository
