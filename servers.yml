@@ -14,7 +14,11 @@ shared:
     - etf2l/etf2l
     - etf2l/etf2l-configs
     - etf2l/etf2l-connect
-    - etf2l/etf2l-demo-additions
+    - etf2l/etf2l-demo-additions-client-cvars
+    - etf2l/etf2l-demo-additions-hitscan
+    - etf2l/etf2l-demo-additions-inputs
+    - etf2l/etf2l-demo-additions-networking
+    - etf2l/etf2l-demo-additions-server-info
     - etf2l/etf2l-division
     - etf2l/etf2l-feedback
     - etf2l/etf2l-maps
