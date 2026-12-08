@@ -9,5 +9,10 @@
     "url": "https://mms.alliedmods.net/mmsdrop/1.12/mmsource-1.12.0-git1231-linux.tar.gz",
     "sha256": "12605ab107b2dbf0c3820b48c37b0e5fc0dde92acbb8d7282e6a92d06aa36a74"
   },
-  "base_image": "ghcr.io/melkortf/tf2-sourcemod/i386@sha256:92cc6924601d6cbafa6d8c1cacdf787559d5ec3001b777b6c5312a2a53dbd94f"
+  "base_image": "ghcr.io/melkortf/tf2-sourcemod/i386@sha256:92cc6924601d6cbafa6d8c1cacdf787559d5ec3001b777b6c5312a2a53dbd94f",
+  "smpkg": {
+    "version": "v1.0.0",
+    "url": "https://github.com/ETF2L/sm-pkg/releases/download/v1.0.0/smpkg-v1.0.0-linux-x86_64.tar.gz",
+    "sha256": "a70208063d340d2f746c2dc0aa27e4de23e9e999b427b7266e54a0df5b6c128a"
+  }
 }

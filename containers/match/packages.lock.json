@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-08T14:46:53Z",
+	"generated": "2026-12-08T16:39:30Z",
 	"os": "linux",
 	"packages": {
 		"alliedmodders/steamworks": {
@@ -393,6 +393,278 @@
 			"tag": "v0.9.0",
 			"version": "0.9.0"
 		},
+		"etf2l/etf2l-demo-additions-client-cvars": {
+			"assets": [
+				{
+					"name": "etf2l-plugins-0.9.0.tar.gz",
+					"sha256": "6bf253945eeed07f1ef7eb7037d3c40a60fadf5b697deb9fc4beb9ecdc100f97",
+					"size": 928066,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.9.0/etf2l-plugins-0.9.0.tar.gz"
+				}
+			],
+			"depends": [
+				"etf2l/sm-tf2-demo-add-data"
+			],
+			"files": [
+				{
+					"archive_path": "addons/sourcemod/plugins/etf2l-demo-additions-client-cvars.smx",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/etf2l-demo-additions-client-cvars.smx",
+					"sha256": "c2cf950f97f3d0137ef56948eb3ced1ef8731c525b0d0ed8094e09cc9859fdc6",
+					"size": 10319
+				},
+				{
+					"archive_path": "addons/sourcemod/configs/etf2l-demo-additions-client-cvars.txt",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "config",
+					"os": "any",
+					"path": "addons/sourcemod/configs/etf2l-demo-additions-client-cvars.txt",
+					"sha256": "e6f1a2a97c4d764e52ccb44c5f4bf9887972f7ca7b9adf99f3b27b2ac1f69eae",
+					"size": 559
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/etf2l-demo-additions-client-cvars.sp",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/etf2l-demo-additions-client-cvars.sp",
+					"sha256": "693cbf8bc450372db2d3171a63c52cf6a646f8213e0dc0fc848d6660911de654",
+					"size": 2254
+				}
+			],
+			"replaces": [],
+			"repository": "ETF2L/plugins",
+			"selected": true,
+			"source": "etf2l",
+			"tag": "v0.9.0",
+			"version": "0.9.0"
+		},
+		"etf2l/etf2l-demo-additions-hitscan": {
+			"assets": [
+				{
+					"name": "etf2l-plugins-0.9.0.tar.gz",
+					"sha256": "6bf253945eeed07f1ef7eb7037d3c40a60fadf5b697deb9fc4beb9ecdc100f97",
+					"size": 928066,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.9.0/etf2l-plugins-0.9.0.tar.gz"
+				}
+			],
+			"depends": [
+				"etf2l/sm-tf2-demo-add-data"
+			],
+			"files": [
+				{
+					"archive_path": "addons/sourcemod/plugins/etf2l-demo-additions-hitscan.smx",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/etf2l-demo-additions-hitscan.smx",
+					"sha256": "f34385ed7463f0e7eaaf1bd91f28078f4cbf81c63b87573d3c9a64757ddcaf39",
+					"size": 6187
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/etf2l-demo-additions-hitscan.sp",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/etf2l-demo-additions-hitscan.sp",
+					"sha256": "95919572891e8dda19ea8421a1ac70a37f3710e9b4daaef2939da1f28a382fc4",
+					"size": 2527
+				}
+			],
+			"replaces": [],
+			"repository": "ETF2L/plugins",
+			"selected": true,
+			"source": "etf2l",
+			"tag": "v0.9.0",
+			"version": "0.9.0"
+		},
+		"etf2l/etf2l-demo-additions-inputs": {
+			"assets": [
+				{
+					"name": "etf2l-plugins-0.9.0.tar.gz",
+					"sha256": "6bf253945eeed07f1ef7eb7037d3c40a60fadf5b697deb9fc4beb9ecdc100f97",
+					"size": 928066,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.9.0/etf2l-plugins-0.9.0.tar.gz"
+				}
+			],
+			"depends": [
+				"etf2l/sm-tf2-demo-add-data"
+			],
+			"files": [
+				{
+					"archive_path": "addons/sourcemod/plugins/etf2l-demo-additions-inputs.smx",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/etf2l-demo-additions-inputs.smx",
+					"sha256": "7bab90bfd6d978fe99e72b02c81f8bb1b0f4ef618e0a68b5d64ab44bcefdd74a",
+					"size": 10487
+				},
+				{
+					"archive_path": "addons/sourcemod/configs/etf2l-demo-additions-inputs.txt",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "config",
+					"os": "any",
+					"path": "addons/sourcemod/configs/etf2l-demo-additions-inputs.txt",
+					"sha256": "8096127bf47b8b26d579588247ad53da40f44447b9afa7dfbc6be5a3497e7add",
+					"size": 319
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/etf2l-demo-additions-inputs.sp",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/etf2l-demo-additions-inputs.sp",
+					"sha256": "3e5612fa48253b922061adaea02311366649fef3d5f16b8c62eb37713c071192",
+					"size": 2705
+				}
+			],
+			"replaces": [],
+			"repository": "ETF2L/plugins",
+			"selected": true,
+			"source": "etf2l",
+			"tag": "v0.9.0",
+			"version": "0.9.0"
+		},
+		"etf2l/etf2l-demo-additions-networking": {
+			"assets": [
+				{
+					"name": "etf2l-plugins-0.9.0.tar.gz",
+					"sha256": "6bf253945eeed07f1ef7eb7037d3c40a60fadf5b697deb9fc4beb9ecdc100f97",
+					"size": 928066,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.9.0/etf2l-plugins-0.9.0.tar.gz"
+				}
+			],
+			"depends": [
+				"etf2l/sm-tf2-demo-add-data"
+			],
+			"files": [
+				{
+					"archive_path": "addons/sourcemod/plugins/etf2l-demo-additions-networking.smx",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/etf2l-demo-additions-networking.smx",
+					"sha256": "d51febc96d22e5467173f1a67024f2ccbc52ae95eec10697569c4fc5db9fc574",
+					"size": 5424
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/etf2l-demo-additions-networking.sp",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/etf2l-demo-additions-networking.sp",
+					"sha256": "e0c720b0e154ddb93f059f411fc1c60f9e54b9b365988c4fe53bed801bb49f2b",
+					"size": 2462
+				}
+			],
+			"replaces": [],
+			"repository": "ETF2L/plugins",
+			"selected": true,
+			"source": "etf2l",
+			"tag": "v0.9.0",
+			"version": "0.9.0"
+		},
+		"etf2l/etf2l-demo-additions-server-info": {
+			"assets": [
+				{
+					"name": "etf2l-plugins-0.9.0.tar.gz",
+					"sha256": "6bf253945eeed07f1ef7eb7037d3c40a60fadf5b697deb9fc4beb9ecdc100f97",
+					"size": 928066,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.9.0/etf2l-plugins-0.9.0.tar.gz"
+				}
+			],
+			"depends": [
+				"etf2l/etf2l-common",
+				"etf2l/sm-tf2-demo-add-data"
+			],
+			"files": [
+				{
+					"archive_path": "addons/sourcemod/plugins/etf2l-demo-additions-server-info.smx",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/etf2l-demo-additions-server-info.smx",
+					"sha256": "646ccadf9757af08f076d4f3d649896db5d72833ee9e44db4f01795df6321fb7",
+					"size": 20339
+				},
+				{
+					"archive_path": "addons/sourcemod/configs/etf2l-demo-additions-server-info.txt",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "config",
+					"os": "any",
+					"path": "addons/sourcemod/configs/etf2l-demo-additions-server-info.txt",
+					"sha256": "9ae80417a452afd36b13be161c72256f3ffce4454de268e280e3d1c371160cb3",
+					"size": 718
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/etf2l-demo-additions-server-info.sp",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/etf2l-demo-additions-server-info.sp",
+					"sha256": "354694b37f49610074168a44d31c8f70eafb331441482ee9cbb3301bf9aa8287",
+					"size": 2168
+				}
+			],
+			"replaces": [],
+			"repository": "ETF2L/plugins",
+			"selected": true,
+			"source": "etf2l",
+			"tag": "v0.9.0",
+			"version": "0.9.0"
+		},
+		"etf2l/etf2l-division": {
+			"assets": [
+				{
+					"name": "etf2l-plugins-0.9.0.tar.gz",
+					"sha256": "6bf253945eeed07f1ef7eb7037d3c40a60fadf5b697deb9fc4beb9ecdc100f97",
+					"size": 928066,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.9.0/etf2l-plugins-0.9.0.tar.gz"
+				}
+			],
+			"depends": [
+				"etf2l/etf2l-api",
+				"etf2l/sm-getopt"
+			],
+			"files": [
+				{
+					"archive_path": "addons/sourcemod/plugins/etf2l-division.smx",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/etf2l-division.smx",
+					"sha256": "78465800accfc26229dc11b882ff97cd8e0238f3d953e629040d593d23dd130e",
+					"size": 28879
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/etf2l-division.sp",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/etf2l-division.sp",
+					"sha256": "5b337dd5b720926b211560eae496588dd6bdb7c19e8fe369fadfc1184ac99ffe",
+					"size": 6095
+				},
+				{
+					"archive_path": "addons/sourcemod/translations/etf2l-division.phrases.txt",
+					"asset": "etf2l-plugins-0.9.0.tar.gz",
+					"kind": "translation",
+					"os": "any",
+					"path": "addons/sourcemod/translations/etf2l-division.phrases.txt",
+					"sha256": "33bd6d1a2c80171dfe49972725bfb17e730a7356c1c4ca5f0f272f9e3d7de875",
+					"size": 591
+				}
+			],
+			"replaces": [],
+			"repository": "ETF2L/plugins",
+			"selected": true,
+			"source": "etf2l",
+			"tag": "v0.9.0",
+			"version": "0.9.0"
+		},
 		"etf2l/etf2l-feedback": {
 			"assets": [
 				{
@@ -613,65 +885,6 @@
 			"tag": "v0.9.0",
 			"version": "0.9.0"
 		},
-		"etf2l/etf2l-team": {
-			"assets": [
-				{
-					"name": "etf2l-plugins-0.9.0.tar.gz",
-					"sha256": "6bf253945eeed07f1ef7eb7037d3c40a60fadf5b697deb9fc4beb9ecdc100f97",
-					"size": 928066,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.9.0/etf2l-plugins-0.9.0.tar.gz"
-				}
-			],
-			"depends": [
-				"etf2l/etf2l-api",
-				"etf2l/etf2l-common",
-				"etf2l/sm-getopt"
-			],
-			"files": [
-				{
-					"archive_path": "addons/sourcemod/plugins/etf2l-team.smx",
-					"asset": "etf2l-plugins-0.9.0.tar.gz",
-					"kind": "plugin",
-					"os": "any",
-					"path": "addons/sourcemod/plugins/etf2l-team.smx",
-					"sha256": "40abc1d166de65cc49c59b83a3bc9afb7f9d1264501b0cf9adc1d1eb5e948075",
-					"size": 49328
-				},
-				{
-					"archive_path": "addons/sourcemod/scripting/include/etf2l-team.inc",
-					"asset": "etf2l-plugins-0.9.0.tar.gz",
-					"kind": "include",
-					"os": "any",
-					"path": "addons/sourcemod/scripting/include/etf2l-team.inc",
-					"sha256": "08de4de30485a813dbd74ca104adcca11d01fe8fd50b8493b71b430e9834ac63",
-					"size": 5294
-				},
-				{
-					"archive_path": "addons/sourcemod/scripting/etf2l-team.sp",
-					"asset": "etf2l-plugins-0.9.0.tar.gz",
-					"kind": "source",
-					"os": "any",
-					"path": "addons/sourcemod/scripting/etf2l-team.sp",
-					"sha256": "139a350904e0fb1dae19119eea31b6723b29e051838e3cf53918c6773a6eab86",
-					"size": 4426
-				},
-				{
-					"archive_path": "addons/sourcemod/translations/etf2l-team.phrases.txt",
-					"asset": "etf2l-plugins-0.9.0.tar.gz",
-					"kind": "translation",
-					"os": "any",
-					"path": "addons/sourcemod/translations/etf2l-team.phrases.txt",
-					"sha256": "7bc73174e90e51395f11745d5b2b0cd5bcafeb16f4fdf2761ea654dbee17c8d4",
-					"size": 2279
-				}
-			],
-			"replaces": [],
-			"repository": "ETF2L/plugins",
-			"selected": true,
-			"source": "etf2l",
-			"tag": "v0.9.0",
-			"version": "0.9.0"
-		},
 		"etf2l/etf2l-tournament-state": {
 			"assets": [
 				{
@@ -728,6 +941,242 @@
 			"source": "etf2l",
 			"tag": "v0.9.0",
 			"version": "0.9.0"
+		},
+		"etf2l/sm-archive": {
+			"assets": [
+				{
+					"name": "sm-archive-v1.0.0-linux.tar.gz",
+					"sha256": "8aa8ad59f824b61f375079f95175766c5f7446a5c30e66a7974c4728dd27d5ff",
+					"size": 3251573,
+					"url": "https://github.com/ETF2L/sm-archive/releases/download/v1.0.0/sm-archive-v1.0.0-linux.tar.gz"
+				}
+			],
+			"depends": [],
+			"files": [
+				{
+					"archive_path": "addons/sourcemod/extensions/smarchive.ext.so",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/smarchive.ext.so",
+					"sha256": "d4f7b2a0d83886c0e2e8906bb5b1ebe3e44e84272664e81ca14fcb7e1bf23be9",
+					"size": 3730556
+				},
+				{
+					"archive_path": "addons/sourcemod/extensions/x64/smarchive.ext.so",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/x64/smarchive.ext.so",
+					"sha256": "a12fb0dcbbe07775da2fedf0c2079d5de48d33a1553b0eb52ae43aaa27880781",
+					"size": 3695376
+				},
+				{
+					"archive_path": "addons/sourcemod/plugins/smarchive.smx",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/smarchive.smx",
+					"sha256": "2f9bd0df731618b31f4723b49af15e724fe47a1c416a397c14c0eace381aed4e",
+					"size": 4203
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smarchive/brotli.txt",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smarchive/brotli.txt",
+					"sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+					"size": 1084
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smarchive/libarchive.txt",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smarchive/libarchive.txt",
+					"sha256": "53f51eb668a943a2b558c6d4e2979509403081d0f803dfae1f4008cd656f5c93",
+					"size": 9680
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smarchive/LICENSE.txt",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smarchive/LICENSE.txt",
+					"sha256": "7141e3fb780bb34eb51f5eea98c7b4efb1b9f6581411838fb42dce174ff6141c",
+					"size": 2782
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smarchive/liblzma.txt",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smarchive/liblzma.txt",
+					"sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
+					"size": 3119
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smarchive/GPLv3.txt",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smarchive/GPLv3.txt",
+					"sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+					"size": 35147
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smarchive/zlib.txt",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smarchive/zlib.txt",
+					"sha256": "6c9f0d975b41afaa34d22f55bb8986ce69e5cb7ad327cb2b28820cd425edf5ee",
+					"size": 867
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smarchive/bzip2.txt",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smarchive/bzip2.txt",
+					"sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+					"size": 1896
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smarchive/lz4.txt",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smarchive/lz4.txt",
+					"sha256": "8b58c446121a109ccf32edc094bba3010a3d85e4ee3702950db55e4d3e87736c",
+					"size": 1311
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smarchive/zstd.txt",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smarchive/zstd.txt",
+					"sha256": "ae73833b0ceb843626baec97a749ebc5c4df2bd4c09c3866a62ef263ce666a22",
+					"size": 19708
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smarchive/GPLv2.txt",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smarchive/GPLv2.txt",
+					"sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
+					"size": 17987
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/include/smarchive.inc",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/smarchive.inc",
+					"sha256": "89f7a33f4e95ad660270ee0e9cac6cf28af29b399f54c8d40a5e4e5c3a6c0757",
+					"size": 34570
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/smarchive.sp",
+					"asset": "sm-archive-v1.0.0-linux.tar.gz",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/smarchive.sp",
+					"sha256": "f3698bf51ae23d3bed025aedc5200bbb72252bb565f724da0d835c5ce428499c",
+					"size": 3492
+				}
+			],
+			"replaces": [],
+			"repository": "ETF2L/sm-archive",
+			"selected": true,
+			"source": "etf2l",
+			"tag": "v1.0.0",
+			"version": "1.0.0"
+		},
+		"etf2l/sm-crypto": {
+			"assets": [
+				{
+					"name": "sm-crypto-v1.0.0-linux.tar.gz",
+					"sha256": "a0c77802c5b82adb9067cce7eded3c6e0aeadf8b8bb8e7b9d709981c9ad4f2ef",
+					"size": 816800,
+					"url": "https://github.com/ETF2L/sm-crypto/releases/download/v1.0.0/sm-crypto-v1.0.0-linux.tar.gz"
+				}
+			],
+			"depends": [],
+			"files": [
+				{
+					"archive_path": "addons/sourcemod/extensions/x64/smcrypto.ext.so",
+					"asset": "sm-crypto-v1.0.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/x64/smcrypto.ext.so",
+					"sha256": "554fbf55393409a2a6a738751521f5290c1fe8e5ad0b6cf57dc1b76503b238ff",
+					"size": 900128
+				},
+				{
+					"archive_path": "addons/sourcemod/extensions/smcrypto.ext.so",
+					"asset": "sm-crypto-v1.0.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/smcrypto.ext.so",
+					"sha256": "83af65d9fd5042c9082dd72e5dcdccc4cd285db5fbbb20fa024b998c2f440789",
+					"size": 949156
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smcrypto/mbedtls.txt",
+					"asset": "sm-crypto-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smcrypto/mbedtls.txt",
+					"sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b",
+					"size": 29852
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smcrypto/LICENSE.txt",
+					"asset": "sm-crypto-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smcrypto/LICENSE.txt",
+					"sha256": "f0e1d035693d0b32aa79832fc477a0f2bc57b23a0576a95657fbfe50ad91cc3b",
+					"size": 2517
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smcrypto/GPLv3.txt",
+					"asset": "sm-crypto-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smcrypto/GPLv3.txt",
+					"sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+					"size": 35147
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smcrypto/GPLv2.txt",
+					"asset": "sm-crypto-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smcrypto/GPLv2.txt",
+					"sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
+					"size": 17987
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/include/smcrypto.inc",
+					"asset": "sm-crypto-v1.0.0-linux.tar.gz",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/smcrypto.inc",
+					"sha256": "8f6415cc453c6efbb45bcade56fa3cf63a8729f38e0a36e317e36d499761fdda",
+					"size": 25873
+				}
+			],
+			"replaces": [],
+			"repository": "ETF2L/sm-crypto",
+			"selected": true,
+			"source": "etf2l",
+			"tag": "v1.0.0",
+			"version": "1.0.0"
 		},
 		"etf2l/sm-getopt": {
 			"assets": [
@@ -955,6 +1404,335 @@
 			"source": "etf2l",
 			"tag": "v1.0.0",
 			"version": "1.0.0"
+		},
+		"etf2l/sm-pkg": {
+			"assets": [
+				{
+					"name": "sm-pkg-v1.0.0-linux.tar.gz",
+					"sha256": "d7a32e1e85f3679794b567bf4a988ed6e4835d8394b06488d076066970d47de8",
+					"size": 4631638,
+					"url": "https://github.com/ETF2L/sm-pkg/releases/download/v1.0.0/sm-pkg-v1.0.0-linux.tar.gz"
+				}
+			],
+			"depends": [
+				"etf2l/sm-getopt"
+			],
+			"files": [
+				{
+					"archive_path": "addons/sourcemod/scripting/include/smpkg.inc",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/smpkg.inc",
+					"sha256": "cc46cb482afd76a31b042ee0114cfca5a40832c67a1909725f4df32eb13c2073",
+					"size": 17747
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/smpkg.sp",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/smpkg.sp",
+					"sha256": "912e1b8e880d297ea12b0f69d917458a9c7119d56163b0b84c559f981aaa9c92",
+					"size": 19171
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smpkg/GPLv2.txt",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/GPLv2.txt",
+					"sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
+					"size": 17987
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smpkg/bzip2.txt",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/bzip2.txt",
+					"sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+					"size": 1896
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smpkg/libarchive.txt",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/libarchive.txt",
+					"sha256": "53f51eb668a943a2b558c6d4e2979509403081d0f803dfae1f4008cd656f5c93",
+					"size": 9680
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smpkg/mbedtls.txt",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/mbedtls.txt",
+					"sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b",
+					"size": 29852
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smpkg/LICENSE.txt",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/LICENSE.txt",
+					"sha256": "52cc1f276021d704269bbd894b447a9a137a38e00926e0dfb06184f620c5668f",
+					"size": 2811
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smpkg/zlib.txt",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/zlib.txt",
+					"sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+					"size": 1002
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smpkg/yaml-cpp.txt",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/yaml-cpp.txt",
+					"sha256": "aa6fcc27be034e41e21dd832f9175bfe694a48491d9e14ff0fa278e19ad14f1b",
+					"size": 1061
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smpkg/liblzma.txt",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/liblzma.txt",
+					"sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
+					"size": 3119
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smpkg/nlohmann-json.txt",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/nlohmann-json.txt",
+					"sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603",
+					"size": 1076
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smpkg/curl.txt",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/curl.txt",
+					"sha256": "9a0c0f323fa5527be79263bcf62b33de111cf30bf67194879b42b988550a9541",
+					"size": 2007
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smpkg/GPLv3.txt",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/GPLv3.txt",
+					"sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+					"size": 35147
+				},
+				{
+					"archive_path": "addons/sourcemod/extensions/smpkg.autoload",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "any",
+					"path": "addons/sourcemod/extensions/smpkg.autoload",
+					"sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+					"size": 0
+				},
+				{
+					"archive_path": "addons/sourcemod/extensions/x64/smpkg.ext.so",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/x64/smpkg.ext.so",
+					"sha256": "b2cb011fbadc6498597618a0425145f7783ac1af942405a7ce40f149fd9c69c4",
+					"size": 5408848
+				},
+				{
+					"archive_path": "addons/sourcemod/extensions/smpkg.ext.so",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/smpkg.ext.so",
+					"sha256": "68da36e01271057a0e50b140d806cea48074742bcbf67e806e09195a11668af7",
+					"size": 5688120
+				},
+				{
+					"archive_path": "addons/sourcemod/plugins/smpkg.smx",
+					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/smpkg.smx",
+					"sha256": "b925aa775756c06141a0ca74722d25226e8bb7b5801d0bab0a3ed3120cdaa361",
+					"size": 14824
+				}
+			],
+			"replaces": [],
+			"repository": "ETF2L/sm-pkg",
+			"selected": false,
+			"source": "etf2l",
+			"tag": "v1.0.0",
+			"version": "1.0.0"
+		},
+		"etf2l/sm-tf2-demo-add-data": {
+			"assets": [
+				{
+					"name": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"sha256": "2a59d76d6a3db928a06b13508d220bc96a939bf870719e100062de783ec5b2aa",
+					"size": 2052052,
+					"url": "https://github.com/ETF2L/sm-tf2-demo-add-data/releases/download/v1.1.0/tf2-demo-add-data-v1.1.0-linux.tar.gz"
+				}
+			],
+			"depends": [],
+			"files": [
+				{
+					"archive_path": "addons/sourcemod/gamedata/demo-add-data.games.txt",
+					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"kind": "gamedata",
+					"os": "any",
+					"path": "addons/sourcemod/gamedata/demo-add-data.games.txt",
+					"sha256": "ad3d745ebbade54fbbb5b5a9913d5466523e7b1b2d0d65da9072fd8661e5ee73",
+					"size": 2129
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/include/demo-add-data.inc",
+					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/demo-add-data.inc",
+					"sha256": "a6f865945deef6dc6f250ab9c50d28d65c4123065171be84c3aa207acfbc05ee",
+					"size": 16659
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/include/demo-add-stocks.inc",
+					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/demo-add-stocks.inc",
+					"sha256": "f1ffe7ba29b1c35d716e88baa7c551de87e2887c96c22c7b9e7111fafb74978e",
+					"size": 9307
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/libtfdemo.txt",
+					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/tf2-demo-add-data/libtfdemo.txt",
+					"sha256": "9885111da8a2852ef3c27ee14ee1d315b4fa8ee1b1266550be36fa13f0d64794",
+					"size": 1069
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/GPLv2.txt",
+					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/tf2-demo-add-data/GPLv2.txt",
+					"sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
+					"size": 17987
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/LICENSE.txt",
+					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/tf2-demo-add-data/LICENSE.txt",
+					"sha256": "655d15d907eca0fdfe7b0ccadea679f15f76f17a1469b34621144b433eb93090",
+					"size": 3139
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/safetyhook.txt",
+					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/tf2-demo-add-data/safetyhook.txt",
+					"sha256": "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b",
+					"size": 1337
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/zydis.txt",
+					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/tf2-demo-add-data/zydis.txt",
+					"sha256": "7a5b7b030af38f3a25af9823e0ddd7957b5508d7bf994be293d0ab727749313c",
+					"size": 1348
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/tf-demo-parser.txt",
+					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/tf2-demo-add-data/tf-demo-parser.txt",
+					"sha256": "df41d9656f574fe4b8999599641c6f7edec0c6660afb7827b78e66ab8f153311",
+					"size": 1588
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/GPLv3.txt",
+					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/tf2-demo-add-data/GPLv3.txt",
+					"sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+					"size": 35147
+				},
+				{
+					"archive_path": "addons/sourcemod/extensions/demoadddata.ext.2.tf2.so",
+					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/demoadddata.ext.2.tf2.so",
+					"sha256": "ca9b6909c5cc863bc7184ed7b5cb664565ec0cdec17ece1299e4aa651f8ad639",
+					"size": 3119520
+				},
+				{
+					"archive_path": "addons/sourcemod/extensions/x64/demoadddata.ext.2.tf2.so",
+					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/x64/demoadddata.ext.2.tf2.so",
+					"sha256": "22be8923c97b592146b5ac8219b373c3d3adbda8ca158fa3b3d8ac246c236746",
+					"size": 3112928
+				}
+			],
+			"replaces": [],
+			"repository": "ETF2L/sm-tf2-demo-add-data",
+			"selected": false,
+			"source": "etf2l",
+			"tag": "v1.1.0",
+			"version": "1.1.0"
+		},
+		"f2/afk": {
+			"assets": [
+				{
+					"name": "f2-sourcemod-plugins.zip",
+					"sha256": "cb7693d185fe6cc2cadc1a67d83f335224b94cd568532d9522fa81f83d5fb37e",
+					"size": 234435,
+					"url": "https://github.com/F2/F2s-sourcemod-plugins/releases/download/20261204-1796383248795/f2-sourcemod-plugins.zip"
+				}
+			],
+			"depends": [],
+			"files": [
+				{
+					"archive_path": "afk.smx",
+					"asset": "f2-sourcemod-plugins.zip",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/afk.smx",
+					"sha256": "a4b581c00df6a96f6fb11e669f2943093d57973b33a122948ee8341c47081ea9",
+					"size": 20170
+				}
+			],
+			"replaces": [],
+			"repository": "F2/F2s-sourcemod-plugins",
+			"selected": true,
+			"source": "etf2l",
+			"tag": "20261204-1796383248795",
+			"version": "1.3.0"
 		},
 		"f2/logstf": {
 			"assets": [
@@ -1367,6 +2145,346 @@
 			"source": "etf2l",
 			"tag": "v1.18.3",
 			"version": "1.18.3"
+		},
+		"nosoop/sourcescramble": {
+			"assets": [
+				{
+					"name": "package.tar.gz",
+					"sha256": "62c7fe5b0c48f442e0cbefcb25eaf270859590f01e5a03a2ee195c9a7c198931",
+					"size": 204100,
+					"url": "https://github.com/nosoop/SMExt-SourceScramble/releases/download/0.8.2.5/package.tar.gz"
+				}
+			],
+			"depends": [],
+			"files": [
+				{
+					"archive_path": "addons/sourcemod/scripting/include/sourcescramble.inc",
+					"asset": "package.tar.gz",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/sourcescramble.inc",
+					"sha256": "72caade27e96d574242aed789aee2e33b10a97c15e821557506daab1232d8254",
+					"size": 3959
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/sourcescramble_manager.sp",
+					"asset": "package.tar.gz",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/sourcescramble_manager.sp",
+					"sha256": "a2afdb127fa0771d368dfb3fce86c8aab22a2790859ba7c837728ba84d31a9ff",
+					"size": 1999
+				},
+				{
+					"archive_path": "addons/sourcemod/extensions/sourcescramble.ext.so",
+					"asset": "package.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/sourcescramble.ext.so",
+					"sha256": "69896700070d7f3d42c308c32c9c4e617273fed9007a2c73fa4c1604a149ddc1",
+					"size": 276152
+				},
+				{
+					"archive_path": "addons/sourcemod/extensions/x64/sourcescramble.ext.so",
+					"asset": "package.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/x64/sourcescramble.ext.so",
+					"sha256": "7cc2d2aaeff5246aa855d523e9c9a2bca23e290832a439897dd2490dc84913fb",
+					"size": 265152
+				},
+				{
+					"archive_path": "addons/sourcemod/plugins/sourcescramble_manager.smx",
+					"asset": "package.tar.gz",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/sourcescramble_manager.smx",
+					"sha256": "9f5ee0837e6003ab2fa9a2fe90b00e1afff7790d6bdf82fd75dbab14e5b25125",
+					"size": 3884
+				}
+			],
+			"replaces": [],
+			"repository": "nosoop/SMExt-SourceScramble",
+			"selected": false,
+			"source": "etf2l",
+			"sourcemod": "1.12",
+			"tag": "0.8.2.5",
+			"version": "0.8.2.5"
+		},
+		"ozfortress/enhanced-match-timer": {
+			"assets": [
+				{
+					"name": "enhanced_match_timer.zip",
+					"sha256": "b44b4d71413e48ea3a4c7ce47661728bcbb03d3ebd3173ca2f526bd929939ec3",
+					"size": 14315,
+					"url": "https://github.com/ozfortress/Enhanced-Match-Timer/releases/download/v1.5.2/enhanced_match_timer.zip"
+				}
+			],
+			"depends": [],
+			"files": [
+				{
+					"archive_path": "plugins/enhanced_match_timer.smx",
+					"asset": "enhanced_match_timer.zip",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/enhanced_match_timer.smx",
+					"sha256": "9405a82cb289a4286a8e61bfddfda172e8035d2e10b84330f81eb07889e047ca",
+					"size": 9733
+				},
+				{
+					"archive_path": "scripting/enhanced_match_timer.sp",
+					"asset": "enhanced_match_timer.zip",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/enhanced_match_timer.sp",
+					"sha256": "374b206e53e62fd01d7ff84ba29decfeb5c9779b75ac73907cb98b1cd1833c27",
+					"size": 16217
+				}
+			],
+			"replaces": [],
+			"repository": "ozfortress/Enhanced-Match-Timer",
+			"selected": true,
+			"source": "etf2l",
+			"tag": "v1.5.2",
+			"version": "1.5.2"
+		},
+		"sapphonie/tf2rue": {
+			"assets": [
+				{
+					"name": "tf2rue.zip",
+					"sha256": "2663b0385df4bda9d1518b20f235b4ac39d363b3e7270bf3fd9ca02dadda884e",
+					"size": 2627982,
+					"url": "https://github.com/sapphonie/tf2rue/releases/download/v0.0.14/tf2rue.zip"
+				}
+			],
+			"depends": [
+				"alliedmodders/steamworks",
+				"nosoop/sourcescramble"
+			],
+			"files": [
+				{
+					"archive_path": "gamedata/tf2.rue.txt",
+					"asset": "tf2rue.zip",
+					"kind": "gamedata",
+					"os": "any",
+					"path": "addons/sourcemod/gamedata/tf2.rue.txt",
+					"sha256": "7f5c661bf593e8dfde829e4146bb6e0b10f61cc5ebe37e700a8e0133308ec303",
+					"size": 8208
+				},
+				{
+					"archive_path": "plugins/tf2rue.smx",
+					"asset": "tf2rue.zip",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/tf2rue.smx",
+					"sha256": "42e6716ed3033ea0cce4b530f7b73dd5145597b99d1758e8964dde1f333b2db7",
+					"size": 11327
+				},
+				{
+					"archive_path": "scripting/include/SteamWorks.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/SteamWorks.inc",
+					"sha256": "8923a20896a8d1921f20c51310d8030098b17ddf6ee9f1423fb17af07a50be60",
+					"size": 23649
+				},
+				{
+					"archive_path": "scripting/include/color_literals.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/color_literals.inc",
+					"sha256": "3c2c44cb11942daeb2eefe0dfadb30a28a7674cf31e4d7af6946320fb2fa552f",
+					"size": 14946
+				},
+				{
+					"archive_path": "scripting/include/concolors.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/concolors.inc",
+					"sha256": "7f65f517b7d19fce0dfa7e7f5acc3e0f94842a601ead5c8bc381f5b3cd5a0fad",
+					"size": 732
+				},
+				{
+					"archive_path": "scripting/include/dhooks.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/dhooks.inc",
+					"sha256": "c710211da2372c07c5aeb4e41c517403d6159f230410e4a93942478ad331b400",
+					"size": 44912
+				},
+				{
+					"archive_path": "scripting/include/json.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/json.inc",
+					"sha256": "8704d4af85aeef299f41411e3353ff757770b6319ea27b8adaf96d1e4d2b74e4",
+					"size": 24672
+				},
+				{
+					"archive_path": "scripting/include/json/array.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/json/array.inc",
+					"sha256": "f02df2d176206312fadaebc2970328b93ed1054cda0334e6160c4fb526b346da",
+					"size": 27116
+				},
+				{
+					"archive_path": "scripting/include/json/definitions.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/json/definitions.inc",
+					"sha256": "34ade6e6ef21f2b1ae2555725758c22da675eb25b78f394607d2fdf204c9a73a",
+					"size": 5092
+				},
+				{
+					"archive_path": "scripting/include/json/helpers/decode.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/json/helpers/decode.inc",
+					"sha256": "f4fdd14e97c57e744b129bb8b166c174763621571bbebca30c8202e10749310d",
+					"size": 17830
+				},
+				{
+					"archive_path": "scripting/include/json/helpers/errors.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/json/helpers/errors.inc",
+					"sha256": "b8f3a3d3c79ae15e4a7d668da5735ccdf7043275b993b0c176a8dad100a809d3",
+					"size": 2458
+				},
+				{
+					"archive_path": "scripting/include/json/helpers/metastringmap.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/json/helpers/metastringmap.inc",
+					"sha256": "a61ebc1147164cc59971734f93c7a3af5ec7b88e9187cd29f85335c1999f9878",
+					"size": 6214
+				},
+				{
+					"archive_path": "scripting/include/json/helpers/string.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/json/helpers/string.inc",
+					"sha256": "85c7a30b4f0b2183a5ff7fa5900ea369bc10024b54716950f1ad35966df99053",
+					"size": 7729
+				},
+				{
+					"archive_path": "scripting/include/json/helpers/typedstringmap.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/json/helpers/typedstringmap.inc",
+					"sha256": "7a69a90b6740b35f1a3029993b620d7b5bca1a3afe6ab3f9ce784005f62a1ddd",
+					"size": 6463
+				},
+				{
+					"archive_path": "scripting/include/json/helpers/unicode.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/json/helpers/unicode.inc",
+					"sha256": "95f82519612a5e27c0455cc58401c3958e8ab5cf1c8816c58d62a40293edf338",
+					"size": 5030
+				},
+				{
+					"archive_path": "scripting/include/json/object.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/json/object.inc",
+					"sha256": "77a72ef727c29f3fc23361cecb22a25e3e50b90a329132744eb2209527d6c801",
+					"size": 21905
+				},
+				{
+					"archive_path": "scripting/include/morecolors.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/morecolors.inc",
+					"sha256": "902e1de0271d4f4f853a961d994cd95a6f987982efcb7efb9fe2a24492cdb34d",
+					"size": 29870
+				},
+				{
+					"archive_path": "scripting/include/sourcescramble.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/sourcescramble.inc",
+					"sha256": "719fb7e70b9a2cf7d90665eb8f49c2689074dffe16bc68f2c6966a15d2548bf5",
+					"size": 3662
+				},
+				{
+					"archive_path": "scripting/include/updater.inc",
+					"asset": "tf2rue.zip",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/updater.inc",
+					"sha256": "40638442b24c14cca0a95090affaff32480871e5ad09144003e9a44ecd13b0e3",
+					"size": 2354
+				},
+				{
+					"archive_path": "scripting/tf2rue.sp",
+					"asset": "tf2rue.zip",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/tf2rue.sp",
+					"sha256": "5bac55bda901d378942be8e688e6dbda3d27265ff65d52c7e12fc6c4453d31e2",
+					"size": 1985
+				},
+				{
+					"archive_path": "scripting/tf2rue/fov.sp",
+					"asset": "tf2rue.zip",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/tf2rue/fov.sp",
+					"sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+					"size": 0
+				},
+				{
+					"archive_path": "scripting/tf2rue/items.sp",
+					"asset": "tf2rue.zip",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/tf2rue/items.sp",
+					"sha256": "c30ec72c241e470da51003971e7ad4559c4a0bdbc15cae487b0df23a33f1e9eb",
+					"size": 12083
+				},
+				{
+					"archive_path": "scripting/tf2rue/stv.sp",
+					"asset": "tf2rue.zip",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/tf2rue/stv.sp",
+					"sha256": "71af32729b90bc59242f646032317b4ab22ed38db15a4325859abe254566b758",
+					"size": 4272
+				},
+				{
+					"archive_path": "scripting/tf2rue/updater.sp",
+					"asset": "tf2rue.zip",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/tf2rue/updater.sp",
+					"sha256": "ccfa9136fed2c14b4ca387fc313e9b08a57862d221696727e14034de1bfafa49",
+					"size": 336
+				}
+			],
+			"replaces": [],
+			"repository": "sapphonie/tf2rue",
+			"selected": true,
+			"source": "etf2l",
+			"tag": "v0.0.14",
+			"version": "0.0.14"
 		}
 	},
 	"schema": 1,
