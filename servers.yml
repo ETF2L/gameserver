@@ -15,13 +15,41 @@ containers:
       - etf2l/etf2l
       - etf2l/etf2l-configs
       - etf2l/etf2l-connect
+      - etf2l/etf2l-division
       - etf2l/etf2l-feedback
       - etf2l/etf2l-maps
       - etf2l/etf2l-pause
       - etf2l/etf2l-sourcetv
-      - etf2l/etf2l-team
+      - etf2l/sm-archive
+      - etf2l/sm-crypto
       - f2/logstf
       - f2/medicstats
       - f2/restorescore
       - f2/supstats2
       - ldesgoui/tf2-comp-fixes
+      - sapphonie/tf2rue
+      - peace-maker/sourcetvmanager
+      - ozfortress/enhanced-match-timer
+  experimental:
+    packages:
+      - etf2l/etf2l
+      - etf2l/etf2l-configs
+      - etf2l/etf2l-connect
+      - etf2l/etf2l-demo-additions
+      - etf2l/etf2l-director
+      - etf2l/etf2l-division
+      - etf2l/etf2l-feedback
+      - etf2l/etf2l-maps
+      - etf2l/etf2l-pause
+      - etf2l/etf2l-sourcetv
+      - etf2l/sm-archive
+      - etf2l/sm-crypto
+      - etf2l/sm-stv-cameras
+      - f2/logstf
+      - f2/medicstats
+      - f2/restorescore
+      - f2/supstats2
+      - ldesgoui/tf2-comp-fixes
+      - sapphonie/tf2rue
+      - peace-maker/sourcetvmanager
+      - ozfortress/enhanced-match-timer
