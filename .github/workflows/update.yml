@@ -1,0 +1,293 @@
+# Copyright 2026 ETF2L Contributors, davenonymous
+#
+# Keeps the package index, the containers' locks and their images and
+# archives current:
+#   index          builds index.json from index/sources.yml (read-only: it
+#                  unpacks other projects' release archives)
+#   publish-index  uploads it to the release "index" when it changed, where
+#                  every server's default source points
+#   update         scripts/update.sh: the latest SourceMod and Metamod of the
+#                  1.12 branch, the base image's digest (TF2 updates), the
+#                  smpkg program, and every container's lock against the new
+#                  index; commits what changed to main
+#   build          one job per container: pushes ghcr.io/etf2l/gameserver:<container>
+#                  and :<container>-<release>, and makes addons-<container>.tar.gz
+#   release        a GitHub release <release> with the archives
+#   result         fails the run when a source of the index failed (its
+#                  packages are kept from the previous index), to be noticed
+# The containers are built when update committed something, and on every
+# push and manual run. The release is named <YYYYMMDD>.<n>.
+
+name: Update
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - index/sources.yml
+      - servers.yml
+      - Dockerfile
+      - scripts/**
+      - .github/workflows/update.yml
+  workflow_dispatch:
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/etf2l/gameserver
+  SMPKG_REPOSITORY: ETF2L/sm-pkg
+
+jobs:
+  index:
+    name: Build the index
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch smpkg
+        run: |
+          gh release download --repo "$SMPKG_REPOSITORY" --pattern 'smpkg-*-linux-x86_64.tar.gz' --dir smpkg-release
+          tar -xzf smpkg-release/smpkg-*-linux-x86_64.tar.gz -C smpkg-release smpkg
+
+      # Without a previous index, a source that fails would drop its packages
+      # from the published one; so a release "index" that exists must be read.
+      - name: Fetch the previous index
+        run: |
+          status=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/index" --silent -i 2>/dev/null | head -1 | awk '{print $2}')
+          case "$status" in
+            200)
+              gh release download index --repo "$GITHUB_REPOSITORY" --pattern index.json --dir previous
+              echo "PREVIOUS=--previous previous/index.json" >> "$GITHUB_ENV"
+              ;;
+            404)
+              echo "There is no index release yet"
+              ;;
+            *)
+              echo "::error::cannot tell whether the index release exists (HTTP ${status:-none})"
+              exit 1
+              ;;
+          esac
+
+      # A failed source still leaves an index (with its earlier packages): it
+      # is published, and the result job fails the run.
+      - name: Build the index
+        run: |
+          set +e
+          ./smpkg-release/smpkg index build index/sources.yml --out index.json --cache "$RUNNER_TEMP/assets" $PREVIOUS
+          echo "$?" > build-status
+          exit 0
+
+      - name: Hand the index on
+        uses: actions/upload-artifact@v4
+        with:
+          name: index
+          path: |
+            index.json
+            build-status
+            previous/index.json
+          if-no-files-found: error
+          retention-days: 1
+
+  publish-index:
+    name: Publish the index
+    needs: index
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    outputs:
+      build-status: ${{ steps.publish.outputs.build-status }}
+
+    steps:
+      - name: Take the index over
+        uses: actions/download-artifact@v4
+        with:
+          name: index
+
+      - name: Publish the index if it changed
+        id: publish
+        run: |
+          if [ ! -f index.json ]; then
+            echo "::error::no index was written"
+            exit 1
+          fi
+          if [ -f previous/index.json ] && \
+             [ "$(jq -S 'del(.generated)' index.json)" = "$(jq -S 'del(.generated)' previous/index.json)" ]; then
+            echo "The index is unchanged"
+          else
+            if [ ! -f previous/index.json ]; then
+              gh release create index --repo "$GITHUB_REPOSITORY" --title "Package index" --latest=false \
+                --notes "The ETF2L's package index for smpkg, rebuilt by the Update workflow."
+            fi
+            gh release upload index index.json --repo "$GITHUB_REPOSITORY" --clobber
+            echo "Published $(jq '.packages | length' index.json) packages"
+          fi
+          echo "build-status=$(cat build-status)" >> "$GITHUB_OUTPUT"
+
+  update:
+    name: Update versions and locks
+    needs: publish-index
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    outputs:
+      build: ${{ steps.commit.outputs.build }}
+      commit: ${{ steps.commit.outputs.commit }}
+      containers: ${{ steps.commit.outputs.containers }}
+      release: ${{ steps.commit.outputs.release }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Take the index over
+        uses: actions/download-artifact@v4
+        with:
+          name: index
+          path: built
+
+      - name: Install PyYAML
+        run: sudo apt-get install -y --no-install-recommends python3-yaml
+
+      - name: Update versions.json and the locks
+        run: scripts/update.sh --index built/index.json
+
+      # Commits made with the workflow's token start no further workflow run.
+      - name: Commit what changed
+        id: commit
+        run: |
+          build=false
+          [ "$GITHUB_EVENT_NAME" = schedule ] || build=true
+          git add -A versions.json containers
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "gameserver: update versions and locks" -m "$(git diff --cached --stat)"
+            git push origin HEAD:main
+            build=true
+          fi
+          day=$(date -u +%Y%m%d)
+          count=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName \
+            --jq "[.[] | select(.tagName | startswith(\"$day.\"))] | length")
+          {
+            echo "build=$build"
+            echo "commit=$(git rev-parse HEAD)"
+            echo "containers=$(scripts/servers-json | jq -c keys)"
+            echo "release=$day.$((count + 1))"
+          } >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build ${{ matrix.container }}
+    needs: update
+    if: needs.update.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        container: ${{ fromJSON(needs.update.outputs.containers) }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.update.outputs.commit }}
+
+      # The TF2 base image takes several GB.
+      - name: Make room
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - name: Install PyYAML
+        run: sudo apt-get install -y --no-install-recommends python3-yaml
+
+      - name: Set up buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to ghcr.io
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Build and push
+        env:
+          CONTAINER: ${{ matrix.container }}
+          RELEASE: ${{ needs.update.outputs.release }}
+        run: |
+          scripts/build.sh "$CONTAINER" --push --tag "$IMAGE:$CONTAINER" --tag "$IMAGE:$CONTAINER-$RELEASE" \
+            --archive "addons-$CONTAINER.tar.gz"
+
+      - name: Hand the archive on
+        uses: actions/upload-artifact@v4
+        with:
+          name: addons-${{ matrix.container }}
+          path: addons-${{ matrix.container }}.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    name: Release
+    needs: [update, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.update.outputs.commit }}
+
+      - name: Take the archives over
+        uses: actions/download-artifact@v4
+        with:
+          pattern: addons-*
+          merge-multiple: true
+          path: archives
+
+      - name: Publish the release
+        env:
+          RELEASE: ${{ needs.update.outputs.release }}
+          COMMIT: ${{ needs.update.outputs.commit }}
+        run: |
+          scripts/release-notes.sh "$RELEASE" > notes.md
+          gh release create "$RELEASE" --repo "$GITHUB_REPOSITORY" --target "$COMMIT" --title "$RELEASE" \
+            --notes-file notes.md archives/addons-*.tar.gz
+
+  result:
+    name: Index sources
+    needs: [publish-index, release]
+    if: always() && needs.publish-index.result == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Fail if a source of the index failed
+        env:
+          BUILD_STATUS: ${{ needs.publish-index.outputs.build-status }}
+        run: |
+          if [ "$BUILD_STATUS" != 0 ]; then
+            echo "::error::a source of the index failed; its packages were kept from the previous index"
+            exit 1
+          fi

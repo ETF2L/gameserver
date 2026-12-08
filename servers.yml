@@ -1,0 +1,27 @@
+# Copyright 2026 ETF2L Contributors, davenonymous
+#
+# The containers the Update workflow builds, as images
+# (ghcr.io/etf2l/gameserver:<container>) and as archives of tf/addons/
+# (addons-<container>.tar.gz). README.md describes the keys.
+
+# The plugins of the SourceMod release that stay enabled in every container,
+# by file name without .smx. Every other one goes to plugins/disabled/.
+sourcemod-plugins: [admin-flatfile, adminhelp, adminmenu, basechat, basecommands, clientprefs]
+
+containers:
+  # ETF2L officials.
+  match:
+    packages:
+      - etf2l/etf2l
+      - etf2l/etf2l-configs
+      - etf2l/etf2l-connect
+      - etf2l/etf2l-feedback
+      - etf2l/etf2l-maps
+      - etf2l/etf2l-pause
+      - etf2l/etf2l-sourcetv
+      - etf2l/etf2l-team
+      - f2/logstf
+      - f2/medicstats
+      - f2/restorescore
+      - f2/supstats2
+      - ldesgoui/tf2-comp-fixes

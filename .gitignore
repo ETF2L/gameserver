@@ -1,0 +1,9 @@
+# Copyright 2026 ETF2L Contributors, davenonymous
+# Never tracked: Claude's working files and notes, reports
+.claude/
+/CLAUDE.md
+HANDOVER.md
+PLAN.md
+
+# Build output of scripts/build.sh and scripts/update.sh
+/build/

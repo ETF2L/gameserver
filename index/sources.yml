@@ -1,0 +1,113 @@
+# Copyright 2026 ETF2L Contributors, davenonymous
+#
+# The ETF2L's curated packages: the repositories whose latest GitHub release
+# the Update workflow (.github/workflows/update.yml) turns into index.json.
+# docs/package-index.md of ETF2L/sm-pkg describes the keys. A package id is
+# <namespace>/<name>; the namespace defaults to the owner, the name to the
+# repository, both in lower case.
+name: etf2l
+description: SourceMod plugins and extensions for competitive TF2, curated by the ETF2L
+
+sources:
+  # Plugins
+  - repo: F2/F2s-sourcemod-plugins
+    split: plugins
+    requires:
+      # Uploads need SteamWorks or cURL; the plugin marks both optional.
+      logstf: [steamworks]
+
+  # The ETF2L's plugins, one package each. The release also carries the Perl
+  # tools of etf2l-demo-additions, which servers do not need.
+  - repo: ETF2L/plugins
+    split: plugins
+    assets: ["etf2l-plugins-*.tar.gz"]
+    # etf2l-common.phrases.txt and etf2l-common.games.txt, which several
+    # plugins load.
+    shared: [etf2l-common]
+    # Plugins the plugins require, and the shared files they load
+    # (dependencies.md of ETF2L/plugins).
+    depends:
+      etf2l-api: [etf2l/etf2l-common]
+      etf2l-configs: [etf2l/etf2l-common, etf2l/etf2l-tournament-state]
+      etf2l-demo-additions-server-info: [etf2l/etf2l-common]
+      etf2l-division: [etf2l/etf2l-api]
+      etf2l-feedback: [etf2l/etf2l-common]
+      etf2l-maps: [etf2l/etf2l-api, etf2l/etf2l-common]
+      etf2l-sourcetv: [etf2l/etf2l-tournament-state]
+      etf2l-team: [etf2l/etf2l-api, etf2l/etf2l-common]
+    replaces:
+      etf2l-pause: [f2/pause]
+      etf2l-sourcetv: [f2/fixstvslot, f2/recordstv, f2/waitforstv]
+
+  - repo: sapphonie/SOAP-TF2DM
+    name: soap-tf2dm
+
+  - repo: sapphonie/tf2rue
+
+  - repo: sapphonie/MGEMod
+    name: mgemod
+
+  - repo: ldesgoui/tf2-comp-fixes
+
+  - repo: ozfortress/Enhanced-Match-Timer
+
+  - repo: ozfortress/ozf-bans-enforcement
+
+  # The release also carries the web panel; servers only need the plugins.
+  - repo: sbpp/sourcebans-pp
+    assets: ["sourcebans-pp-*.plugin-only.tar.gz"]
+
+  # Server plugins: released as bare files, which belong in addons/.
+  - repo: Arie/srctvplus
+    assets:
+      - pattern: ["srctvplus.so", "srctvplus.vdf"]
+        os: linux
+        to: addons
+
+  # Extensions
+  - repo: peace-maker/sourcetvmanager
+    assets:
+      - pattern: "sourcetvmanager-sm1.12-linux-*.tar.gz"
+        sourcemod: "1.12"
+      - pattern: "sourcetvmanager-sm1.13-linux-*.tar.gz"
+        sourcemod: "1.13"
+
+  - repo: alliedmodders/SM-SteamWorks
+    name: steamworks
+    assets:
+      - pattern: "SteamWorks-*-sm1.12-linux.tar.gz"
+        sourcemod: "1.12"
+      - pattern: "SteamWorks-*-sm1.13-linux.tar.gz"
+        sourcemod: "1.13"
+
+  - repo: nosoop/SMExt-SourceScramble
+    name: sourcescramble
+    assets:
+      - pattern: "package.tar.gz"
+        os: linux
+        sourcemod: "1.12"
+      - pattern: "package-api9.tar.gz"
+        os: linux
+        sourcemod: "1.13"
+
+  - repo: davenonymous/SMJansson
+
+  # The ETF2L's extensions. smpkg installs itself (the extension and the smpkg
+  # plugin) and sm-getopt, which its plugin needs, unasked.
+  - repo: ETF2L/sm-pkg
+    assets: ["sm-pkg-v*-linux.tar.gz"]
+
+  - repo: ETF2L/sm-archive
+    assets: ["sm-archive-v*-linux.tar.gz"]
+
+  - repo: ETF2L/sm-crypto
+
+  - repo: ETF2L/sm-getopt
+
+  - repo: ETF2L/sm-git
+
+  - repo: ETF2L/sm-stv-cameras
+
+  - repo: ETF2L/sm-tf2-demo-add-data
+
+  - repo: ETF2L/sm-tf2-director

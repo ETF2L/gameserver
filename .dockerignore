@@ -1,0 +1,4 @@
+# Copyright 2026 ETF2L Contributors, davenonymous
+# The Dockerfile only needs scripts/; the rest comes in through build contexts.
+*
+!scripts/sourcemod-plugins.sh

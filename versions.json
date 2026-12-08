@@ -1,0 +1,13 @@
+{
+  "sourcemod": {
+    "version": "1.12.0-git7264",
+    "url": "https://sm.alliedmods.net/smdrop/1.12/sourcemod-1.12.0-git7264-linux.tar.gz",
+    "sha256": "9dcc70fe9aabed71ec75821d40ebab4bb1b81f1dc8df49e82d1e5f53c051e5a7"
+  },
+  "metamod": {
+    "version": "1.12.0-git1231",
+    "url": "https://mms.alliedmods.net/mmsdrop/1.12/mmsource-1.12.0-git1231-linux.tar.gz",
+    "sha256": "12605ab107b2dbf0c3820b48c37b0e5fc0dde92acbb8d7282e6a92d06aa36a74"
+  },
+  "base_image": "ghcr.io/melkortf/tf2-sourcemod/i386@sha256:92cc6924601d6cbafa6d8c1cacdf787559d5ec3001b777b6c5312a2a53dbd94f"
+}
