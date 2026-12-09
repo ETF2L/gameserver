@@ -64,6 +64,11 @@ sources:
         os: linux
         to: addons
 
+  # A Metamod:Source plugin; the release also carries the gamedata-check tool,
+  # which servers do not need.
+  - repo: ETF2L/mm-gamedata-recipes
+    assets: ["gamedata_recipes_mm-*-linux.tar.gz"]
+
   # Extensions
   - repo: peace-maker/sourcetvmanager
     assets:

@@ -24,6 +24,7 @@ shared:
     - etf2l/etf2l-maps
     - etf2l/etf2l-pause
     - etf2l/etf2l-sourcetv
+    - etf2l/mm-gamedata-recipes
     - etf2l/sm-archive
     - etf2l/sm-crypto
     - f2/afk
