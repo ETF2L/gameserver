@@ -9,9 +9,18 @@
     "url": "https://mms.alliedmods.net/mmsdrop/1.12/mmsource-1.12.0-git1231-linux.tar.gz",
     "sha256": "12605ab107b2dbf0c3820b48c37b0e5fc0dde92acbb8d7282e6a92d06aa36a74"
   },
-  "base_image": "ghcr.io/melkortf/tf2-sourcemod/i386@sha256:92cc6924601d6cbafa6d8c1cacdf787559d5ec3001b777b6c5312a2a53dbd94f",
   "tf2": {
     "version": 11321947
+  },
+  "games_tf2_demo": {
+    "version": "0.02",
+    "url": "https://cpan.metacpan.org/authors/id/D/DA/DAVENONYM/Games-TF2-Demo-0.02.tar.gz",
+    "sha256": "34824b439e87e2531897c553d4eeca54ddee2daf651ab2771ef9e187b3f30efe"
+  },
+  "getopt_pad": {
+    "version": "0.06",
+    "url": "https://cpan.metacpan.org/authors/id/D/DA/DAVENONYM/Getopt-Pad-0.06.tar.gz",
+    "sha256": "dc00c6a8c26372e73944f63f166c3bad3385298e7dd9344dbbbf6f7ea3811274"
   },
   "smpkg": {
     "version": "v1.0.0",

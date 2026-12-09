@@ -18,7 +18,8 @@ echo "|---|---|"
 echo "| SourceMod | $(jq -r .sourcemod.version "$versions") |"
 echo "| Metamod:Source | $(jq -r .metamod.version "$versions") |"
 echo "| TF2 | $(jq -r .tf2.version "$versions") |"
-echo "| Base image | \`$(jq -r .base_image "$versions")\` |"
+echo "| TF2 image | \`$(jq -r '.tf2_image.image // "none"' "$versions")\` |"
+echo "| Games::TF2::Demo | $(jq -r '.games_tf2_demo.version // "none"' "$versions") |"
 echo "| smpkg | $(jq -r '.smpkg.version // "none"' "$versions") |"
 for container in $(servers_json | jq -r 'keys[]'); do
 	echo

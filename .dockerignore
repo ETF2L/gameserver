@@ -1,4 +1,6 @@
 # Copyright 2026 ETF2L Contributors, davenonymous
-# The Dockerfile only needs scripts/; the rest comes in through build contexts.
+# The Dockerfile only needs these scripts; the rest comes in through build
+# contexts. tf2/Dockerfile has its own list, tf2/Dockerfile.dockerignore.
 *
 !scripts/sourcemod-plugins.sh
+!scripts/healthcheck-plugins.sh

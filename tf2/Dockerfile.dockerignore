@@ -1,0 +1,7 @@
+# Copyright 2026 ETF2L Contributors, davenonymous
+# tf2/Dockerfile only needs the delta tool and its own files.
+*
+!scripts/tf2-delta.pl
+!tf2/entrypoint.sh
+!tf2/healthcheck.pl
+!tf2/server.cfg.template

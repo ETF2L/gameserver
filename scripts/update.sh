@@ -3,21 +3,22 @@
 #
 # Brings versions.json and every container's packages.lock.json up to date:
 #   - the latest builds of SourceMod and Metamod:Source of the 1.12 branch,
-#   - the digest of ghcr.io/melkortf/tf2-sourcemod/i386:latest (it follows
-#     TF2 updates),
 #   - the latest TF2 version, as Steam's UpToDateCheck reports it,
+#   - the latest CPAN releases of Games::TF2::Demo and Getopt::Pad, which the
+#     TF2 base image installs (tf2/Dockerfile),
 #   - the latest smpkg program of ETF2L/sm-pkg,
 #   - containers/<container>/packages.lock.json: servers.yml's packages,
 #     locked by smpkg against INDEX.json at their latest releases.
-# A file is only rewritten when its content changes (timestamps aside), so
-# "git status" tells whether anything changed. Locks of containers that
+# The TF2 images of versions.json (tf2_base, tf2_image) are kept as they are:
+# scripts/build-tf2.sh pins them. A file is only rewritten when its content
+# changes (timestamps aside), so "git status" tells whether anything changed. Locks of containers that
 # servers.yml no longer lists are removed.
 #
 # usage: scripts/update.sh --index INDEX.json [--smpkg PATH]
 #   --index  the index to lock against, such as the one the workflow just built
 #   --smpkg  a smpkg program to use instead of the latest release; the pinned
 #            one in versions.json is then left as it is
-# Needs curl, jq, sha256sum, python3 with PyYAML and docker buildx. Set
+# Needs curl, jq, sha256sum and python3 with PyYAML. Set
 # GITHUB_TOKEN for GitHub's API rate limit.
 set -euo pipefail
 
@@ -26,7 +27,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
 SOURCEMOD_DROP=https://sm.alliedmods.net/smdrop/1.12
 METAMOD_DROP=https://mms.alliedmods.net/mmsdrop/1.12
-BASE_IMAGE=ghcr.io/melkortf/tf2-sourcemod/i386:latest
+METACPAN_RELEASE=https://fastapi.metacpan.org/v1/release
 SMPKG_REPOSITORY=ETF2L/sm-pkg
 # Asked for version 0, Steam reports the latest one as required_version.
 TF2_UP_TO_DATE_CHECK='https://api.steampowered.com/ISteamApps/UpToDateCheck/v1/?appid=440&version=0'
@@ -73,6 +74,19 @@ smpkg_release() {
 		'{version: $v, url: $u, sha256: $s}'
 }
 
+# The latest CPAN release of a distribution: {version, url, sha256}; the
+# SHA-256 is only downloaded again when the release changed.
+cpan_release() {
+	local distribution=$1 key=$2 release url sha256
+	release=$(curl -fsSL "$METACPAN_RELEASE/$distribution") || die "cannot read the latest release of $distribution"
+	url=$(jq -r '.download_url // empty' <<< "$release")
+	[ -n "$url" ] || die "MetaCPAN names no download of $distribution"
+	sha256=$(jq -r --arg k "$key" --arg u "$url" 'if .[$k].url == $u then .[$k].sha256 else empty end' "$versions")
+	[ -n "$sha256" ] || sha256=$(sha256_of_url "$url")
+	jq -n --arg v "$(jq -r .version <<< "$release")" --arg u "$url" --arg s "$sha256" \
+		'{version: $v, url: $u, sha256: $s}'
+}
+
 # The latest TF2 version: {version}, the PatchVersion of tf/steam.inf.
 tf2_release() {
 	local version
@@ -84,18 +98,19 @@ tf2_release() {
 
 sourcemod=$(drop_build "$SOURCEMOD_DROP" sourcemod sourcemod-latest-linux)
 metamod=$(drop_build "$METAMOD_DROP" metamod mmsource-latest-linux)
-base=$(docker buildx imagetools inspect "$BASE_IMAGE" --format '{{json .Manifest}}' | jq -r .digest)
-[[ $base == sha256:* ]] || die "cannot read the digest of $BASE_IMAGE"
 tf2=$(tf2_release)
+games_tf2_demo=$(cpan_release Games-TF2-Demo games_tf2_demo)
+getopt_pad=$(cpan_release Getopt-Pad getopt_pad)
 if [ -n "$smpkg" ]; then
 	smpkg_pin=$(jq '.smpkg // {}' "$versions")
 else
 	smpkg_pin=$(smpkg_release)
 fi
-jq -n --argjson sm "$sourcemod" --argjson mm "$metamod" --arg base "${BASE_IMAGE%:*}@$base" \
-	--argjson tf2 "$tf2" --argjson smpkg "$smpkg_pin" \
-	'{sourcemod: $sm, metamod: $mm, base_image: $base, tf2: $tf2, smpkg: $smpkg} | with_entries(select(.value != {}))' \
-	> "$TMP/versions.json"
+jq --argjson sm "$sourcemod" --argjson mm "$metamod" --argjson tf2 "$tf2" \
+	--argjson demo "$games_tf2_demo" --argjson getopt "$getopt_pad" --argjson smpkg "$smpkg_pin" \
+	'{sourcemod: $sm, metamod: $mm, tf2: $tf2, games_tf2_demo: $demo, getopt_pad: $getopt,
+		tf2_base: (.tf2_base // {}), tf2_image: (.tf2_image // {}), smpkg: $smpkg} | with_entries(select(.value != {}))' \
+	"$versions" > "$TMP/versions.json"
 cmp -s "$TMP/versions.json" "$versions" || cp "$TMP/versions.json" "$versions"
 
 if [ -z "$smpkg" ]; then
