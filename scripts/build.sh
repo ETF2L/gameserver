@@ -51,10 +51,12 @@ else
 fi
 
 version() { jq -r ".$1" "$ROOT/versions.json"; }
+[ "$(version tf2.version)" != null ] || die "versions.json pins no TF2 version; run scripts/update.sh"
 arguments=(
 	--build-context "config=$build/config"
 	--build-context "smpkg=$build/smpkg"
 	--build-arg "BASE_IMAGE=$(version base_image)"
+	--build-arg "TF2_VERSION=$(version tf2.version)"
 	--build-arg "SOURCEMOD_URL=$(version sourcemod.url)"
 	--build-arg "SOURCEMOD_SHA256=$(version sourcemod.sha256)"
 	--build-arg "METAMOD_URL=$(version metamod.url)"

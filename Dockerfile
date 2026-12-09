@@ -8,8 +8,9 @@
 #            and the container's packages installed by smpkg from its lock,
 #            in /out/tf/addons/
 #   archive  that addons/ folder alone, for addons-<container>.tar.gz
-#   server   the melkortf TF2 server of versions.json with its SourceMod and
-#            Metamod replaced by that addons/ folder (the default target)
+#   server   the melkortf TF2 server of versions.json, updated to the TF2
+#            version of versions.json, with its SourceMod and Metamod replaced
+#            by that addons/ folder (the default target)
 # Build contexts:
 #   config   the container's smpkg configuration (packages.yml,
 #            packages.lock.json, sources.d/etf2l.yml)
@@ -55,6 +56,28 @@ COPY --from=addons /out/tf/addons/ /addons/
 
 # ------------------------------------------------------------------- server
 FROM ${BASE_IMAGE} AS server
+
+# TF2 at the version of versions.json: when the base image is older, because
+# melkortf has not rebuilt it after a TF2 update yet, it is updated with the
+# base image's own steamcmd script. The update brings back every map the base
+# image deleted (about 11 GB); only the maps it kept stay.
+ARG TF2_VERSION
+RUN <<'EOF'
+set -eu
+# sort and comm must agree on the order of the map list.
+export LC_ALL=C
+patch_version() { sed -n 's/^PatchVersion=//p' "$SERVER_DIR/tf/steam.inf" | tr -d '\r'; }
+map_files() { (cd "$SERVER_DIR/tf/maps" && find . -type f | sort); }
+[ -n "$TF2_VERSION" ] || { echo "TF2_VERSION is not set" >&2; exit 1; }
+[ "$(patch_version)" != "$TF2_VERSION" ] || exit 0
+kept_maps=$(mktemp)
+map_files > "$kept_maps"
+"$HOME/install_tf2.sh"
+map_files | comm -23 - "$kept_maps" | (cd "$SERVER_DIR/tf/maps" && xargs -r -d '\n' rm --)
+rm "$kept_maps"
+[ "$(patch_version)" = "$TF2_VERSION" ] \
+  || { echo "TF2 is at version $(patch_version) after the update, not $TF2_VERSION" >&2; exit 1; }
+EOF
 
 ARG TF_DIR=/home/tf2/server/tf
 RUN rm -rf ${TF_DIR}/addons/sourcemod ${TF_DIR}/addons/metamod ${TF_DIR}/addons/metamod.vdf \

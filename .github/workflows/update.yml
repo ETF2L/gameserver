@@ -8,8 +8,9 @@
 #                  every server's default source points
 #   update         scripts/update.sh: the latest SourceMod and Metamod of the
 #                  1.12 branch, the base image's digest (TF2 updates), the
-#                  smpkg program, and every container's lock against the new
-#                  index; commits what changed to main
+#                  latest TF2 version, the smpkg program, and every
+#                  container's lock against the new index; commits what
+#                  changed to main
 #   build          one job per container: pushes ghcr.io/etf2l/gameserver:<container>
 #                  and :<container>-<release>, and makes addons-<container>.tar.gz
 #   release        a GitHub release <release> with the archives

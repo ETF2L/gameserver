@@ -5,6 +5,7 @@
 #   - the latest builds of SourceMod and Metamod:Source of the 1.12 branch,
 #   - the digest of ghcr.io/melkortf/tf2-sourcemod/i386:latest (it follows
 #     TF2 updates),
+#   - the latest TF2 version, as Steam's UpToDateCheck reports it,
 #   - the latest smpkg program of ETF2L/sm-pkg,
 #   - containers/<container>/packages.lock.json: servers.yml's packages,
 #     locked by smpkg against INDEX.json at their latest releases.
@@ -27,6 +28,8 @@ SOURCEMOD_DROP=https://sm.alliedmods.net/smdrop/1.12
 METAMOD_DROP=https://mms.alliedmods.net/mmsdrop/1.12
 BASE_IMAGE=ghcr.io/melkortf/tf2-sourcemod/i386:latest
 SMPKG_REPOSITORY=ETF2L/sm-pkg
+# Asked for version 0, Steam reports the latest one as required_version.
+TF2_UP_TO_DATE_CHECK='https://api.steampowered.com/ISteamApps/UpToDateCheck/v1/?appid=440&version=0'
 
 index= smpkg=
 while [ $# -gt 0 ]; do
@@ -70,18 +73,28 @@ smpkg_release() {
 		'{version: $v, url: $u, sha256: $s}'
 }
 
+# The latest TF2 version: {version}, the PatchVersion of tf/steam.inf.
+tf2_release() {
+	local version
+	version=$(curl -fsSL "$TF2_UP_TO_DATE_CHECK" | jq -r '.response.required_version // empty') \
+		|| die "cannot read $TF2_UP_TO_DATE_CHECK"
+	[[ $version =~ ^[0-9]+$ ]] || die "$TF2_UP_TO_DATE_CHECK reports no TF2 version"
+	jq -n --argjson v "$version" '{version: $v}'
+}
+
 sourcemod=$(drop_build "$SOURCEMOD_DROP" sourcemod sourcemod-latest-linux)
 metamod=$(drop_build "$METAMOD_DROP" metamod mmsource-latest-linux)
 base=$(docker buildx imagetools inspect "$BASE_IMAGE" --format '{{json .Manifest}}' | jq -r .digest)
 [[ $base == sha256:* ]] || die "cannot read the digest of $BASE_IMAGE"
+tf2=$(tf2_release)
 if [ -n "$smpkg" ]; then
 	smpkg_pin=$(jq '.smpkg // {}' "$versions")
 else
 	smpkg_pin=$(smpkg_release)
 fi
 jq -n --argjson sm "$sourcemod" --argjson mm "$metamod" --arg base "${BASE_IMAGE%:*}@$base" \
-	--argjson smpkg "$smpkg_pin" \
-	'{sourcemod: $sm, metamod: $mm, base_image: $base, smpkg: $smpkg} | with_entries(select(.value != {}))' \
+	--argjson tf2 "$tf2" --argjson smpkg "$smpkg_pin" \
+	'{sourcemod: $sm, metamod: $mm, base_image: $base, tf2: $tf2, smpkg: $smpkg} | with_entries(select(.value != {}))' \
 	> "$TMP/versions.json"
 cmp -s "$TMP/versions.json" "$versions" || cp "$TMP/versions.json" "$versions"
 

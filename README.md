@@ -27,8 +27,9 @@ docker run -it --network host -e RCON_PASSWORD=secret -e SERVER_TOKEN=... ghcr.i
 ```
 
 The images build on [melkortf's TF2 SourceMod image](https://github.com/melkortf/tf2-servers)
-(`ghcr.io/melkortf/tf2-sourcemod/i386`), so its environment variables, ports and command line apply. Every container
-has two tags:
+(`ghcr.io/melkortf/tf2-sourcemod/i386`), so its environment variables, ports and command line apply. When
+melkortf's image is older than the TF2 version of `versions.json`, the build updates TF2 in it with steamcmd. Every
+container has two tags:
 
 | Tag | Meaning |
 |---|---|
@@ -107,9 +108,9 @@ Dockerfile, the scripts or the workflow, and by hand:
 
 1. It builds the index and publishes it when it changed.
 2. `scripts/update.sh` writes the latest SourceMod and Metamod builds of the 1.12 branch, the digest of melkortf's
-   image (which follows TF2 updates) and the latest smpkg program into `versions.json`, and locks every container's
-   packages against the new index into `containers/<container>/packages.lock.json`. What changed is committed to
-   `main`.
+   image (which follows TF2 updates), the latest TF2 version (from Steam's `UpToDateCheck`) and the latest smpkg
+   program into `versions.json`, and locks every container's packages against the new index into
+   `containers/<container>/packages.lock.json`. What changed is committed to `main`.
 3. When something changed (or on a push or a manual run), every container is built: its image is pushed with both
    tags, and its archive goes into a new release named `<YYYYMMDD>.<n>`, whose notes list the versions and every
    container's packages.
