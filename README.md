@@ -164,7 +164,7 @@ add a project.
 
 ## How it updates
 
-Nobody has to publish a new server by hand. Every three hours a workflow looks for anything new upstream: a plugin
+Nobody has to publish a new server by hand. Every hour a workflow looks for anything new upstream: a plugin
 release, a SourceMod or Metamod build, a TF2 update. When it finds something, it builds new servers, tests them and
 publishes them. Changes to this repository go through the same path right away.
 
