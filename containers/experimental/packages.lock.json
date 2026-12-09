@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-08T16:39:30Z",
+	"generated": "2026-12-09T13:54:17Z",
 	"os": "linux",
 	"packages": {
 		"alliedmodders/steamworks": {
@@ -1000,6 +1000,61 @@
 			"source": "etf2l",
 			"tag": "v0.9.0",
 			"version": "0.9.0"
+		},
+		"etf2l/mm-gamedata-recipes": {
+			"assets": [
+				{
+					"name": "gamedata_recipes_mm-1.1.1-linux.tar.gz",
+					"sha256": "35a1d253d9384beb6e73d43e840ea7a473e2189bdacafd77bb6a2b3f66653c0c",
+					"size": 1891159,
+					"url": "https://github.com/ETF2L/mm-gamedata-recipes/releases/download/v1.1.1/gamedata_recipes_mm-1.1.1-linux.tar.gz"
+				}
+			],
+			"depends": [],
+			"files": [
+				{
+					"archive_path": "addons/gamedata_recipes/THIRD-PARTY-NOTICES.txt",
+					"asset": "gamedata_recipes_mm-1.1.1-linux.tar.gz",
+					"kind": "other",
+					"os": "any",
+					"path": "addons/gamedata_recipes/THIRD-PARTY-NOTICES.txt",
+					"sha256": "398c9fe5dd2817cc86f8e150392f52bc1cf08a218b3d8579d0f326e70c9d1af0",
+					"size": 7878
+				},
+				{
+					"archive_path": "addons/gamedata_recipes/bin/gamedata_recipes_mm.x64.so",
+					"asset": "gamedata_recipes_mm-1.1.1-linux.tar.gz",
+					"kind": "other",
+					"os": "linux",
+					"path": "addons/gamedata_recipes/bin/gamedata_recipes_mm.x64.so",
+					"sha256": "8ae4c3313e8a0c2c0026929462ce1bbc7597f6bd84e8588a61d94e212a596153",
+					"size": 2511208
+				},
+				{
+					"archive_path": "addons/gamedata_recipes/bin/gamedata_recipes_mm_i486.so",
+					"asset": "gamedata_recipes_mm-1.1.1-linux.tar.gz",
+					"kind": "other",
+					"os": "linux",
+					"path": "addons/gamedata_recipes/bin/gamedata_recipes_mm_i486.so",
+					"sha256": "ae4978108f81b0f3e864351b1035b8aeed301a8afc28e0853d7487dd575b976f",
+					"size": 2476368
+				},
+				{
+					"archive_path": "addons/metamod/gamedata_recipes.vdf",
+					"asset": "gamedata_recipes_mm-1.1.1-linux.tar.gz",
+					"kind": "other",
+					"os": "any",
+					"path": "addons/metamod/gamedata_recipes.vdf",
+					"sha256": "e66af4b171492e94c0740e08ee2cda203921a8d1212bf7c1059dfff6de58ed1a",
+					"size": 107
+				}
+			],
+			"replaces": [],
+			"repository": "ETF2L/mm-gamedata-recipes",
+			"selected": true,
+			"source": "etf2l",
+			"tag": "v1.1.1",
+			"version": "1.1.1"
 		},
 		"etf2l/sm-archive": {
 			"assets": [
