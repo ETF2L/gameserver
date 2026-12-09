@@ -9,9 +9,9 @@
 #            in /out/tf/addons/
 #   archive  that addons/ folder alone, for addons-<container>.tar.gz
 #   server   the melkortf TF2 server of versions.json, updated to the TF2
-#            version of versions.json, without its tickrate plugin and with its
-#            SourceMod and Metamod replaced by that addons/ folder (the default
-#            target)
+#            version of versions.json, without its tickrate plugin, with its
+#            SourceMod and Metamod replaced by that addons/ folder and with an
+#            empty tf/custom/etf2l/ folder (the default target)
 # Build contexts:
 #   config   the container's smpkg configuration (packages.yml,
 #            packages.lock.json, sources.d/etf2l.yml)
@@ -84,3 +84,8 @@ ARG TF_DIR=/home/tf2/server/tf
 RUN rm -rf ${TF_DIR}/addons/sourcemod ${TF_DIR}/addons/metamod ${TF_DIR}/addons/metamod.vdf \
       ${TF_DIR}/addons/metamod_x64.vdf ${TF_DIR}/addons/tickrate_x86-32.so ${TF_DIR}/addons/tickrate_x86-32.vdf
 COPY --from=addons --chown=tf2 /out/tf/addons/ ${TF_DIR}/addons/
+
+# The server searches only the tf/custom/ folders that exist when it starts:
+# with tf/custom/etf2l/ there from the start, config files put into it later
+# are found without a restart.
+RUN mkdir -p ${TF_DIR}/custom/etf2l
