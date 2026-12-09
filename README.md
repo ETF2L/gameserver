@@ -26,10 +26,12 @@ builds too.
 docker run -it --network host -e RCON_PASSWORD=secret -e SERVER_TOKEN=... ghcr.io/etf2l/gameserver:match
 ```
 
-The images build on [melkortf's TF2 SourceMod image](https://github.com/melkortf/tf2-servers)
-(`ghcr.io/melkortf/tf2-sourcemod/i386`), so its environment variables, ports and command line apply. When
-melkortf's image is older than the TF2 version of `versions.json`, the build updates TF2 in it with steamcmd. Its
-tickrate plugin is removed, so `TICKRATE` does not change the tickrate. Every container has two tags:
+The images build on [melkortf's TF2 SourceMod image](https://github.com/melkortf/tf2-servers),
+so its environment variables, ports and command line apply.
+
+When melkortf's image is older than the current TF2 version, the build updates TF2 in it with steamcmd.
+
+Every container has two tags:
 
 | Tag | Meaning |
 |---|---|
@@ -37,6 +39,8 @@ tickrate plugin is removed, so `TICKRATE` does not change the tickrate. Every co
 | `<container>-<release>` | One build, such as `match-20261208.1`, for pinning. The release of the same name lists what it holds. |
 
 ## Using an archive
+
+**Note:** If you are thinking of running srcds servers on bare metal: do not. Always expect RCEs to exist for any game servers.
 
 Every [release](https://github.com/ETF2L/gameserver/releases) has `addons-<container>.tar.gz`, the `tf/addons/`
 folder of that container's image: SourceMod, Metamod:Source, the extensions and the plugins. On a server without
@@ -59,8 +63,7 @@ had enabled in `plugins/` in place.
   extension come along.
 
 smpkg keeps updating the packages on a running server (its default, `updates: auto`): a server started from an older
-image or archive moves to the latest releases with its first check. `configs/smpkg/smpkg.yml` changes that, as
-smpkg's [configuration](https://github.com/ETF2L/sm-pkg/blob/main/docs/configuration.md) describes.
+image or archive moves to the latest releases with its first check.
 
 ## servers.yml
 
@@ -90,8 +93,6 @@ containers:
 | `containers.<name>.packages` | The package ids smpkg installs, as in smpkg's `packages.yml`. Dependencies come along; do not list them. |
 | `containers.<name>.sourcemod-plugins` | SourceMod plugins enabled in this container besides the global ones, also those SourceMod ships disabled, such as `mapchooser`. |
 
-To add a container or a package, edit `servers.yml` and push to `main`; the Update workflow locks and builds it.
-`smpkg search` (or `sm_pkg search` on a server) lists the packages the index offers.
 
 ## The package index
 
@@ -103,17 +104,50 @@ add a project.
 
 ## How it updates
 
-`.github/workflows/update.yml` runs every three hours, on pushes to `main` that change the configuration, the
-Dockerfile, the scripts or the workflow, and by hand:
+Nobody has to publish a new server by hand. Every three hours a workflow looks for anything new upstream: a plugin
+release, a SourceMod or Metamod build, a TF2 update. When it finds something, it builds new servers, tests them and
+publishes them. Changes to this repository go through the same path right away.
 
-1. It builds the index and publishes it when it changed.
-2. `scripts/update.sh` writes the latest SourceMod and Metamod builds of the 1.12 branch, the digest of melkortf's
-   image (which follows TF2 updates), the latest TF2 version (from Steam's `UpToDateCheck`) and the latest smpkg
-   program into `versions.json`, and locks every container's packages against the new index into
-   `containers/<container>/packages.lock.json`. What changed is committed to `main`.
-3. When something changed (or on a push or a manual run), every container is built: its image is pushed with both
-   tags, and its archive goes into a new release named `<YYYYMMDD>.<n>`, whose notes list the versions and every
-   container's packages.
+**Watching for changes.** The workflow first rebuilds the package index from the plugin repositories it follows, so
+servers running smpkg see new plugin releases even before any image is rebuilt. It then pins the newest versions of
+everything a server is made of and commits them. Because every change is a commit, the repository's history is also
+the history of what each server contained.
+
+**Testing before publishing.** A server that builds is not necessarily a server that works: a plugin can fail to
+load against a new SourceMod, or an extension can break after a TF2 update. So every container is started for real,
+and the workflow asks it over RCON whether every plugin it is meant to run is actually running and whether anything
+failed to load.
+
+**All or nothing.** Only when every container passes are the images tagged and the release created, so a release
+always holds a working set of all containers. When one fails, nothing is published and the servers keep running the
+last good release. The workflow keeps rebuilding and testing on every scheduled run until a fix upstream, or here,
+makes it pass.
+
+```mermaid
+flowchart TD
+    trigger([Schedule, push or manual run]) --> index[Build the index]
+    index --> indexChanged{Index changed?}
+    indexChanged -- yes --> publishIndex[Upload index.json to the release 'index']
+    indexChanged -- no --> update
+    publishIndex --> update[scripts/update.sh: versions.json and the locks]
+    update --> changed{Anything changed?}
+    changed -- yes --> commit[Commit to main]
+    changed -- no --> decide
+    commit --> decide{Push or manual run, or built-from files differ from the latest release?}
+    decide -- no --> done([Nothing to build])
+    decide -- yes --> build
+
+    subgraph build [One job per container]
+        buildImage[scripts/build.sh: image and archive] --> check[scripts/check-server.sh: start the image, check over RCON]
+        check -- passed --> candidate[Push container-candidate]
+    end
+
+    check -- failed --> nothing([Nothing published, retried by the next scheduled run])
+    candidate --> allPassed{Every container passed?}
+    allPassed -- no --> nothing
+    allPassed -- yes --> tag[Tag the candidates as container and container-release]
+    tag --> release[GitHub release YYYYMMDD.n with the archives]
+```
 
 So the history of `versions.json` and `containers/` is the history of what the images held.
 
@@ -124,7 +158,10 @@ Needs Docker with buildx, curl, jq and Python 3 with PyYAML.
 ```sh
 scripts/update.sh --index index.json        # versions.json and the locks, against an index file
 scripts/build.sh match --tag gameserver:match --archive addons-match.tar.gz
+scripts/check-server.sh match gameserver:match  # start the image and check its plugins
 ```
+
+`scripts/check-server.sh` leaves the server's output in `build/check-<container>.log`.
 
 `scripts/update.sh` locks against the index file it is given, such as one built with
 `smpkg index build index/sources.yml --out index.json`. Both scripts take `--smpkg PATH` to use a local smpkg program

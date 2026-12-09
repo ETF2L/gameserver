@@ -1,6 +1,6 @@
 # Copyright 2026 ETF2L Contributors, davenonymous
 #
-# Shared by update.sh and build.sh; sourced, not run.
+# Shared by update.sh, build.sh and check-server.sh; sourced, not run.
 
 # The URL every container's servers read the index from.
 INDEX_URL=https://github.com/ETF2L/gameserver/releases/download/index/index.json

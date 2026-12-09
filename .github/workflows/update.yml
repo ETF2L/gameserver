@@ -11,19 +11,25 @@
 #                  latest TF2 version, the smpkg program, and every
 #                  container's lock against the new index; commits what
 #                  changed to main
-#   build          one job per container: pushes ghcr.io/etf2l/gameserver:<container>
-#                  and :<container>-<release>, and makes addons-<container>.tar.gz
+#   build          one job per container: builds the image and
+#                  addons-<container>.tar.gz, starts the image and checks with
+#                  scripts/check-server.sh that it runs the container's
+#                  plugins, and pushes it as ghcr.io/etf2l/gameserver:<container>-candidate
+#   publish        when every container passed: tags each candidate as
+#                  :<container> and :<container>-<release>
 #   release        a GitHub release <release> with the archives
 #   result         fails the run when a source of the index failed (its
 #                  packages are kept from the previous index), to be noticed
-# The containers are built when update committed something, and on every
-# push and manual run. The release is named <YYYYMMDD>.<n>.
+# The containers are built on every push and manual run, and on a schedule
+# when what the images are built from changed since the latest release: a
+# build that failed is retried by every run until one passes. The release is
+# named <YYYYMMDD>.<n>.
 
 name: Update
 
 on:
   schedule:
-    - cron: '17 */3 * * *'
+    - cron: '*/20 * * * *'
   push:
     branches: [main]
     paths:
@@ -156,8 +162,11 @@ jobs:
       release: ${{ steps.commit.outputs.release }}
 
     steps:
+      # The whole history, to compare with the commit of the latest release.
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Take the index over
         uses: actions/download-artifact@v4
@@ -172,18 +181,26 @@ jobs:
         run: scripts/update.sh --index built/index.json
 
       # Commits made with the workflow's token start no further workflow run.
+      # A scheduled run builds when the files the images are built from (the
+      # paths of the push trigger, versions.json and containers/) differ from
+      # the commit of the latest release <YYYYMMDD>.<n>, or there is none.
       - name: Commit what changed
         id: commit
         run: |
-          build=false
-          [ "$GITHUB_EVENT_NAME" = schedule ] || build=true
           git add -A versions.json containers
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "gameserver: update versions and locks" -m "$(git diff --cached --stat)"
             git push origin HEAD:main
-            build=true
+          fi
+          released=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,createdAt \
+            --jq '[.[] | select(.tagName | test("^[0-9]{8}\\.[0-9]+$"))] | sort_by(.createdAt) | last | .tagName // empty')
+          build=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -n "$released" ] && \
+             git diff --quiet "refs/tags/$released" HEAD -- index/sources.yml servers.yml Dockerfile scripts \
+               .github/workflows/update.yml versions.json containers; then
+            build=false
           fi
           day=$(date -u +%Y%m%d)
           count=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName \
@@ -231,13 +248,29 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ github.token }}
 
-      - name: Build and push
+      - name: Build
         env:
           CONTAINER: ${{ matrix.container }}
-          RELEASE: ${{ needs.update.outputs.release }}
-        run: |
-          scripts/build.sh "$CONTAINER" --push --tag "$IMAGE:$CONTAINER" --tag "$IMAGE:$CONTAINER-$RELEASE" \
-            --archive "addons-$CONTAINER.tar.gz"
+        run: scripts/build.sh "$CONTAINER" --tag "$IMAGE:$CONTAINER-candidate" --archive "addons-$CONTAINER.tar.gz"
+
+      - name: Check that the server runs the container's plugins
+        env:
+          CONTAINER: ${{ matrix.container }}
+        run: scripts/check-server.sh "$CONTAINER" "$IMAGE:$CONTAINER-candidate"
+
+      - name: Hand the server's output on
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-${{ matrix.container }}
+          path: build/check-${{ matrix.container }}.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Push the candidate
+        env:
+          CONTAINER: ${{ matrix.container }}
+        run: docker push "$IMAGE:$CONTAINER-candidate"
 
       - name: Hand the archive on
         uses: actions/upload-artifact@v4
@@ -247,9 +280,39 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  publish:
+    name: Publish the images
+    needs: [update, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Set up buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to ghcr.io
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      # Writes only new manifests: the candidates' layers are already there.
+      - name: Tag the candidates
+        env:
+          CONTAINERS: ${{ needs.update.outputs.containers }}
+          RELEASE: ${{ needs.update.outputs.release }}
+        run: |
+          for container in $(jq -r '.[]' <<< "$CONTAINERS"); do
+            docker buildx imagetools create --tag "$IMAGE:$container" --tag "$IMAGE:$container-$RELEASE" \
+              "$IMAGE:$container-candidate"
+          done
+
   release:
     name: Release
-    needs: [update, build]
+    needs: [update, publish]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
