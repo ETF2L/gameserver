@@ -26,5 +26,15 @@
     "version": "v1.0.0",
     "url": "https://github.com/ETF2L/sm-pkg/releases/download/v1.0.0/smpkg-v1.0.0-linux-x86_64.tar.gz",
     "sha256": "a70208063d340d2f746c2dc0aa27e4de23e9e999b427b7266e54a0df5b6c128a"
+  },
+  "tf2_base": {
+    "version": 11321947,
+    "image": "ghcr.io/etf2l/tf2-base@sha256:ce32e842e4480fa5ec7360b148097d49b63b1dd78b6097ac0ba76c7e5f9b7c0b",
+    "inputs": "5352129dc0ab36b45c7f90010afddae5920dd37a236634923a0578bb29987ccb"
+  },
+  "tf2_image": {
+    "version": 11321947,
+    "image": "ghcr.io/etf2l/tf2@sha256:92dfcb79cb526cdbcc0030e9e818967a825028a6d09e95152c3f4373d7e24e17",
+    "inputs": "bc43e2b65629e2afb414d1193a53d9c8db5e37b7bd3cb1132696825ef024a9c7"
   }
 }
