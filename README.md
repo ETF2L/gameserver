@@ -28,8 +28,8 @@ docker run -it --network host -e RCON_PASSWORD=secret -e SERVER_TOKEN=... ghcr.i
 
 The images build on [melkortf's TF2 SourceMod image](https://github.com/melkortf/tf2-servers)
 (`ghcr.io/melkortf/tf2-sourcemod/i386`), so its environment variables, ports and command line apply. When
-melkortf's image is older than the TF2 version of `versions.json`, the build updates TF2 in it with steamcmd. Every
-container has two tags:
+melkortf's image is older than the TF2 version of `versions.json`, the build updates TF2 in it with steamcmd. Its
+tickrate plugin is removed, so `TICKRATE` does not change the tickrate. Every container has two tags:
 
 | Tag | Meaning |
 |---|---|
