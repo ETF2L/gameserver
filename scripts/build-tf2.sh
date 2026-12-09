@@ -20,6 +20,8 @@
 #   --force  build the image even when it is current (the base only when due)
 # Needs docker buildx, jq and sha256sum.
 set -euo pipefail
+# A failed build inside $(...) must end the script too.
+shopt -s inherit_errexit
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 . "$ROOT/scripts/lib.sh"
@@ -129,7 +131,12 @@ if [ "$build_base" = true ]; then
 	base=$(build_image base "$BASE_REPOSITORY" "$LOCAL_BASE")
 	base_version=$tf2_version
 fi
-image=$(build_image image "$IMAGE_REPOSITORY" "$LOCAL_IMAGE" --build-arg "TF2_BASE=$base")
+# A base built here without --push is only in the local docker, which a
+# docker-container builder cannot read: the image then builds on the base
+# target of the same build instead.
+base_argument=(--build-arg "TF2_BASE=$base")
+[ "$build_base" = false ] || [ "$push" = true ] || base_argument=()
+image=$(build_image image "$IMAGE_REPOSITORY" "$LOCAL_IMAGE" "${base_argument[@]}")
 echo "TF2 base image: $base" >&2
 echo "TF2 image: $image" >&2
 
