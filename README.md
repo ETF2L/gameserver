@@ -164,9 +164,9 @@ add a project.
 
 ## How it updates
 
-Nobody has to publish a new server by hand. Every hour a workflow looks for anything new upstream: a plugin
-release, a SourceMod or Metamod build, a TF2 update. When it finds something, it builds new servers, tests them and
-publishes them. Changes to this repository go through the same path right away.
+Nobody has to publish a new server by hand. When anything new appears upstream (a plugin release, a SourceMod or
+Metamod build, a TF2 update), a workflow builds new servers, tests them and publishes them. Changes to this
+repository go through the same path right away.
 
 **Watching for changes.** The workflow first rebuilds the package index from the plugin repositories it follows, so
 servers running smpkg see new plugin releases even before any image is rebuilt. It then pins the newest versions of
@@ -181,12 +181,12 @@ actually running and whether anything failed to load.
 
 **All or nothing.** Only when every container passes are the images tagged and the release created, so a release
 always holds a working set of all containers. When one fails, nothing is published and the servers keep running the
-last good release. The workflow keeps rebuilding and testing on every scheduled run until a fix upstream, or here,
-makes it pass.
+last good release. The failed build is not retried by itself: the next upstream change, push or manual run builds
+and tests again.
 
 ```mermaid
 flowchart TD
-    trigger([Schedule, push or manual run]) --> index[Build the index]
+    trigger([Upstream change, push or manual run]) --> index[Build the index]
     index --> indexChanged{Index changed?}
     indexChanged -- yes --> publishIndex[Upload index.json to the release 'index']
     indexChanged -- no --> update
@@ -204,7 +204,7 @@ flowchart TD
         check -- passed --> candidate[Push container-candidate]
     end
 
-    check -- failed --> nothing([Nothing published, retried by the next scheduled run])
+    check -- failed --> nothing([Nothing published until the next run passes])
     candidate --> allPassed{Every container passed?}
     allPassed -- no --> nothing
     allPassed -- yes --> tag[Tag the candidates as container and container-release]

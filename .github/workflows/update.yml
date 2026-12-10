@@ -23,10 +23,12 @@
 #   release        a GitHub release <release> with the archives
 #   result         fails the run when a source of the index failed (its
 #                  packages are kept from the previous index), to be noticed
-# The containers are built on every push and manual run, and on a schedule
+# The repository_dispatch event "upstream-changed" starts the workflow when
+# something it builds from changed upstream.
+# The containers are built on every push and manual run, and on such a run
 # when what the images are built from changed since the latest release or the
-# tf2 job pinned new TF2 images: a build that failed is retried by every run
-# until one passes. The release is named <YYYYMMDD>.<n>.
+# tf2 job pinned new TF2 images. A build that failed is not retried until the
+# next of these runs. The release is named <YYYYMMDD>.<n>.
 # A manual run on another branch than main builds and tests the same way but
 # publishes nothing: no index, no commit, no image and no release. Its jobs
 # hand versions.json, the locks and a TF2 image built for the run on as
@@ -35,8 +37,8 @@
 name: Update
 
 on:
-  schedule:
-    - cron: '0 * * * *'
+  repository_dispatch:
+    types: [upstream-changed]
   push:
     branches: [main]
     paths:
@@ -193,9 +195,10 @@ jobs:
         run: scripts/update.sh --index built/index.json
 
       # Commits made with the workflow's token start no further workflow run.
-      # A scheduled run builds when the files the images are built from (the
-      # paths of the push trigger, versions.json and containers/) differ from
-      # the commit of the latest release <YYYYMMDD>.<n>, or there is none.
+      # A run started by "upstream-changed" builds when the files the
+      # images are built from (the paths of the push trigger, versions.json and
+      # containers/) differ from the commit of the latest release
+      # <YYYYMMDD>.<n>, or there is none.
       - name: Commit what changed
         id: commit
         run: |
@@ -211,7 +214,7 @@ jobs:
           released=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,createdAt \
             --jq '[.[] | select(.tagName | test("^[0-9]{8}\\.[0-9]+$"))] | sort_by(.createdAt) | last | .tagName // empty')
           build=true
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -n "$released" ] && \
+          if [ "$GITHUB_EVENT_NAME" = repository_dispatch ] && [ -n "$released" ] && \
              git diff --quiet "refs/tags/$released" HEAD -- index/sources.yml servers.yml Dockerfile tf2 scripts \
                .github/workflows/update.yml versions.json containers; then
             build=false
