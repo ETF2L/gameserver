@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-11T12:42:06Z",
+	"generated": "2026-12-11T13:10:36Z",
 	"os": "linux",
 	"packages": {
 		"alliedmodders/steamworks": {
@@ -884,6 +884,76 @@
 			"replaces": [
 				"f2/pause"
 			],
+			"repository": "ETF2L/plugins",
+			"selected": true,
+			"source": "etf2l",
+			"tag": "v0.10.0",
+			"version": "0.10.0"
+		},
+		"etf2l/etf2l-preflight": {
+			"assets": [
+				{
+					"name": "etf2l-plugins-0.10.0.tar.gz",
+					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
+					"size": 986260,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+				}
+			],
+			"depends": [
+				"etf2l/etf2l-configs",
+				"etf2l/etf2l-sourcetv",
+				"etf2l/etf2l-tournament-state",
+				"etf2l/sm-getopt",
+				"f2/afk"
+			],
+			"files": [
+				{
+					"archive_path": "addons/sourcemod/plugins/etf2l-preflight.smx",
+					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/etf2l-preflight.smx",
+					"sha256": "5196c3c98022f58e666a403c4920815847179903a92e2d7d4d56f28bfeac44e8",
+					"size": 40282
+				},
+				{
+					"archive_path": "addons/sourcemod/gamedata/etf2l-preflight.games.recipes.toml",
+					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"kind": "gamedata",
+					"os": "any",
+					"path": "addons/sourcemod/gamedata/etf2l-preflight.games.recipes.toml",
+					"sha256": "8f5bb08e0f9a945bc2e1d78fbb7a9aacec207be7eed5fd87a9aef05f6962fc5b",
+					"size": 652
+				},
+				{
+					"archive_path": "addons/sourcemod/gamedata/etf2l-preflight.games.txt",
+					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"kind": "gamedata",
+					"os": "any",
+					"path": "addons/sourcemod/gamedata/etf2l-preflight.games.txt",
+					"sha256": "b8910acf8221a11342573e1e458b867a37d2fe257f6fc5ae19b95a38471d15d3",
+					"size": 2144
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/etf2l-preflight.sp",
+					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/etf2l-preflight.sp",
+					"sha256": "d21e15a567de96db3bac43422b8d4c08629559db3218542db8e03a38223f2b09",
+					"size": 4563
+				},
+				{
+					"archive_path": "addons/sourcemod/translations/etf2l-preflight.phrases.txt",
+					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"kind": "translation",
+					"os": "any",
+					"path": "addons/sourcemod/translations/etf2l-preflight.phrases.txt",
+					"sha256": "f3dcb9253e8d24f95b3700465ab29e49c8b45e07253fbaf78f37c5c91486d440",
+					"size": 3511
+				}
+			],
+			"replaces": [],
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
