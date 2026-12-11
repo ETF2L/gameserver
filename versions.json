@@ -28,9 +28,9 @@
     "inputs": "5352129dc0ab36b45c7f90010afddae5920dd37a236634923a0578bb29987ccb"
   },
   "tf2_image": {
-    "version": 11331831,
-    "image": "ghcr.io/etf2l/tf2@sha256:c83fa847a555fdecdbf7cf9e84cb4eca870e997c8367b32ec78995697695a694",
-    "inputs": "fa2d43d6126667261793fc5ac6e1e87ebb58af2127a3815a787aa81f3a457ec0"
+    "version": 11336148,
+    "image": "ghcr.io/etf2l/tf2@sha256:97222037c576711565155cb3934492ec4473ebd665adae11f420e9fdd90733d8",
+    "inputs": "0fb0951434a312d4988699d4a19b51e925a05fafa822254da9dc5277a37ba239"
   },
   "smpkg": {
     "version": "v1.0.0",
