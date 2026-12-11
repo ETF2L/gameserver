@@ -42,6 +42,7 @@ containers:
 
   experimental:
     packages:
+      - etf2l/etf2l-preflight
       - etf2l/etf2l-director
       - etf2l/sm-stv-cameras
       - peace-maker/sourcetvmanager

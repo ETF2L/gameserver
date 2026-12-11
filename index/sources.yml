@@ -33,6 +33,13 @@ sources:
       etf2l-division: [etf2l/etf2l-api]
       etf2l-feedback: [etf2l/etf2l-common]
       etf2l-maps: [etf2l/etf2l-api, etf2l/etf2l-common]
+      # Only etf2l-tournament-state is needed to load. The others are
+      # optional, but without them the configs, SourceTV and AFK checks fail.
+      etf2l-preflight:
+        - etf2l/etf2l-tournament-state
+        - etf2l/etf2l-configs
+        - etf2l/etf2l-sourcetv
+        - f2/afk
       etf2l-sourcetv: [etf2l/etf2l-tournament-state]
       etf2l-team: [etf2l/etf2l-api, etf2l/etf2l-common]
     replaces:
