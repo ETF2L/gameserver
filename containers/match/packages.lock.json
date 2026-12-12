@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-11T12:42:06Z",
+	"generated": "2026-12-12T23:36:09Z",
 	"os": "linux",
 	"packages": {
 		"alliedmodders/steamworks": {
@@ -52,53 +52,35 @@
 		"davenonymous/smjansson": {
 			"assets": [
 				{
-					"name": "smjansson-v2.15.1-1-linux.tar.gz",
-					"sha256": "b26cd5f68ddc346a70eb0a2592e531f9c87ee3745f941188ebff3c46b6f78806",
-					"size": 176728,
-					"url": "https://github.com/davenonymous/SMJansson/releases/download/v2.15.1-1/smjansson-v2.15.1-1-linux.tar.gz"
+					"name": "smjansson-v2.15.1-2-linux.tar.gz",
+					"sha256": "423dfc8464c8ab46fdb1e1ef7dc5dc4e49072f1b9f331a7d6aada290711e4023",
+					"size": 179558,
+					"url": "https://github.com/davenonymous/SMJansson/releases/download/v2.15.1-2/smjansson-v2.15.1-2-linux.tar.gz"
 				}
 			],
 			"depends": [],
 			"files": [
 				{
-					"archive_path": "addons/sourcemod/extensions/x64/smjansson.ext.so",
-					"asset": "smjansson-v2.15.1-1-linux.tar.gz",
-					"kind": "extension",
-					"os": "linux",
-					"path": "addons/sourcemod/extensions/x64/smjansson.ext.so",
-					"sha256": "0ef3ce26595aa5e4ee11abb94ea413c4157becf0e0d5d2128d8268e0c7cdf52c",
-					"size": 172128
-				},
-				{
-					"archive_path": "addons/sourcemod/extensions/smjansson.ext.so",
-					"asset": "smjansson-v2.15.1-1-linux.tar.gz",
-					"kind": "extension",
-					"os": "linux",
-					"path": "addons/sourcemod/extensions/smjansson.ext.so",
-					"sha256": "0a5060a268a8636aa6793deb3a76654ea00a640dbedc6ccb70916dde1cdbd602",
-					"size": 155440
-				},
-				{
-					"archive_path": "addons/sourcemod/licenses/smjansson/LICENSE.txt",
-					"asset": "smjansson-v2.15.1-1-linux.tar.gz",
-					"kind": "license",
+					"archive_path": "addons/sourcemod/scripting/include/smjansson-ng.inc",
+					"asset": "smjansson-v2.15.1-2-linux.tar.gz",
+					"kind": "include",
 					"os": "any",
-					"path": "addons/sourcemod/licenses/smjansson/LICENSE.txt",
-					"sha256": "de466a9b43889aed4a0016e391349e2d8011e553697063aff69119ee62fe39fc",
-					"size": 2456
+					"path": "addons/sourcemod/scripting/include/smjansson-ng.inc",
+					"sha256": "8a54ba527b1bda36524bcb3c82e9177f40151f530d6706aac378887954791d33",
+					"size": 37840
 				},
 				{
-					"archive_path": "addons/sourcemod/licenses/smjansson/licenses/GPLv3.txt",
-					"asset": "smjansson-v2.15.1-1-linux.tar.gz",
-					"kind": "license",
+					"archive_path": "addons/sourcemod/scripting/include/smjansson.inc",
+					"asset": "smjansson-v2.15.1-2-linux.tar.gz",
+					"kind": "include",
 					"os": "any",
-					"path": "addons/sourcemod/licenses/smjansson/licenses/GPLv3.txt",
-					"sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
-					"size": 35147
+					"path": "addons/sourcemod/scripting/include/smjansson.inc",
+					"sha256": "0fea3a0a6fb0b53b617103ef591ac703357632b2c45b92d8e61de43a57feed40",
+					"size": 62556
 				},
 				{
 					"archive_path": "addons/sourcemod/licenses/smjansson/licenses/GPLv2.txt",
-					"asset": "smjansson-v2.15.1-1-linux.tar.gz",
+					"asset": "smjansson-v2.15.1-2-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/smjansson/licenses/GPLv2.txt",
@@ -106,8 +88,26 @@
 					"size": 17987
 				},
 				{
+					"archive_path": "addons/sourcemod/licenses/smjansson/licenses/GPLv3.txt",
+					"asset": "smjansson-v2.15.1-2-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smjansson/licenses/GPLv3.txt",
+					"sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+					"size": 35147
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smjansson/LICENSE.txt",
+					"asset": "smjansson-v2.15.1-2-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smjansson/LICENSE.txt",
+					"sha256": "de466a9b43889aed4a0016e391349e2d8011e553697063aff69119ee62fe39fc",
+					"size": 2456
+				},
+				{
 					"archive_path": "addons/sourcemod/licenses/smjansson/jansson/LICENSE",
-					"asset": "smjansson-v2.15.1-1-linux.tar.gz",
+					"asset": "smjansson-v2.15.1-2-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/smjansson/jansson/LICENSE",
@@ -115,21 +115,30 @@
 					"size": 1912
 				},
 				{
-					"archive_path": "addons/sourcemod/scripting/include/smjansson.inc",
-					"asset": "smjansson-v2.15.1-1-linux.tar.gz",
-					"kind": "include",
-					"os": "any",
-					"path": "addons/sourcemod/scripting/include/smjansson.inc",
-					"sha256": "2f479f531f741810a4559165054fb78852093935386bd9403e80f548cf75f92c",
-					"size": 62417
+					"archive_path": "addons/sourcemod/extensions/x64/smjansson.ext.so",
+					"asset": "smjansson-v2.15.1-2-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/x64/smjansson.ext.so",
+					"sha256": "a93971a464f621e173d4946dd289faa4345ffdbb634b0ee9deecdf55b9d7a3e9",
+					"size": 160960
+				},
+				{
+					"archive_path": "addons/sourcemod/extensions/smjansson.ext.so",
+					"asset": "smjansson-v2.15.1-2-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/smjansson.ext.so",
+					"sha256": "74434dfdc1aa3c9a5e5cb5db6c263b6514f4379988df962f07130d12083497ab",
+					"size": 148720
 				}
 			],
 			"replaces": [],
 			"repository": "davenonymous/SMJansson",
 			"selected": false,
 			"source": "etf2l",
-			"tag": "v2.15.1-1",
-			"version": "2.15.1-1"
+			"tag": "v2.15.1-2",
+			"version": "2.15.1-2"
 		},
 		"etf2l/etf2l": {
 			"assets": [
