@@ -20,7 +20,8 @@
 #                  plugins, and pushes it as ghcr.io/etf2l/gameserver:<container>-candidate
 #   publish        when every container passed: tags each candidate as
 #                  :<container> and :<container>-<release>
-#   release        a GitHub release <release> with the archives
+#   release        a GitHub release <release> with the archives, its notes
+#                  listing what changed since the previous release
 #   result         fails the run when a source of the index failed (its
 #                  packages are kept from the previous index), to be noticed
 # The repository_dispatch event "upstream-changed" starts the workflow when
@@ -173,6 +174,7 @@ jobs:
       build: ${{ steps.commit.outputs.build }}
       commit: ${{ steps.commit.outputs.commit }}
       containers: ${{ steps.commit.outputs.containers }}
+      previous-release: ${{ steps.commit.outputs.previous-release }}
       release: ${{ steps.commit.outputs.release }}
 
     steps:
@@ -226,6 +228,7 @@ jobs:
             echo "build=$build"
             echo "commit=$(git rev-parse HEAD)"
             echo "containers=$(scripts/servers-json | jq -c keys)"
+            echo "previous-release=$released"
             echo "release=$day.$((count + 1))"
           } >> "$GITHUB_OUTPUT"
 
@@ -480,10 +483,12 @@ jobs:
       GH_TOKEN: ${{ github.token }}
 
     steps:
+      # The whole history, for the notes to compare with the previous release.
       - name: Checkout
         uses: actions/checkout@v4
         with:
           ref: ${{ needs.tf2.outputs.commit }}
+          fetch-depth: 0
 
       - name: Take the archives over
         uses: actions/download-artifact@v4
@@ -495,9 +500,10 @@ jobs:
       - name: Publish the release
         env:
           RELEASE: ${{ needs.update.outputs.release }}
+          PREVIOUS_RELEASE: ${{ needs.update.outputs.previous-release }}
           COMMIT: ${{ needs.tf2.outputs.commit }}
         run: |
-          scripts/release-notes.sh "$RELEASE" > notes.md
+          scripts/release-notes.sh "$RELEASE" ${PREVIOUS_RELEASE:+"$PREVIOUS_RELEASE"} > notes.md
           gh release create "$RELEASE" --repo "$GITHUB_REPOSITORY" --target "$COMMIT" --title "$RELEASE" \
             --notes-file notes.md archives/addons-*.tar.gz
 

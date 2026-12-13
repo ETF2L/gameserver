@@ -66,7 +66,7 @@ Every container has two tags:
 | Tag | Meaning |
 |---|---|
 | `<container>` | The latest build. |
-| `<container>-<release>` | One build, such as `match-20261208.1`, for pinning. The release of the same name lists what it holds. |
+| `<container>-<release>` | One build, such as `match-20261208.1`, for pinning. The release of the same name lists what changed since the previous release and what it holds. |
 
 ## Building on the TF2 images
 
@@ -208,7 +208,7 @@ flowchart TD
     candidate --> allPassed{Every container passed?}
     allPassed -- no --> nothing
     allPassed -- yes --> tag[Tag the candidates as container and container-release]
-    tag --> release[GitHub release YYYYMMDD.n with the archives]
+    tag --> release[GitHub release YYYYMMDD.n with the archives, notes with the changes since the previous release]
 ```
 
 So the history of `versions.json` and `containers/` is the history of what the images held.
