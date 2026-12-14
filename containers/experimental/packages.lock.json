@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-14T12:01:57Z",
+	"generated": "2026-12-14T18:17:02Z",
 	"os": "linux",
 	"packages": {
 		"alliedmodders/steamworks": {
@@ -143,10 +143,10 @@
 		"etf2l/etf2l": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -155,16 +155,16 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l.smx",
-					"sha256": "6fab127ebee42941519331cc3ee5b3cd418ce0736cb468f84ce4022ab030d57a",
-					"size": 36159
+					"sha256": "e0618be02abaf48749467edb4ef3d4dbc040d893a30c3d2c8cfb6852797ae845",
+					"size": 36160
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/include/etf2l.inc",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "include",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/include/etf2l.inc",
@@ -173,7 +173,7 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l.sp",
@@ -182,28 +182,28 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/translations/etf2l.phrases.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "translation",
 					"os": "any",
 					"path": "addons/sourcemod/translations/etf2l.phrases.txt",
-					"sha256": "832baf24a218bb3c0cd85569e644218c2f5d7dbed162fdad7e6ec6b2630d545f",
-					"size": 663
+					"sha256": "477d72f3d1583fa4b7ebee601fbd9ec52d39cc05e5c68434779c717400bc411c",
+					"size": 2341
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-api": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -214,16 +214,16 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-api.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-api.smx",
-					"sha256": "48453dc876a4dcae6de8654a36453e37eaf2d90c84fc5fb36423b9ec8dda3c28",
-					"size": 44136
+					"sha256": "6e7bd67beff969cacbf8bed85b29fc1122ad9fcb4b99d309332497ed4d0215bd",
+					"size": 44747
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/include/etf2l-api.inc",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "include",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/include/etf2l-api.inc",
@@ -232,35 +232,35 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-api.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-api.sp",
-					"sha256": "7fec1b66713480aaba3eae8cff2d8d787f11fda808278946c50bcbd78bb3fd03",
-					"size": 3539
+					"sha256": "3c7f6d93701766b7c8534d9b6228c914e39d104aacfaa91bb599b4584eb323f1",
+					"size": 3542
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/plugins",
 			"selected": false,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-common": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [],
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/gamedata/etf2l-common.games.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "gamedata",
 					"os": "any",
 					"path": "addons/sourcemod/gamedata/etf2l-common.games.txt",
@@ -269,28 +269,28 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/translations/etf2l-common.phrases.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "translation",
 					"os": "any",
 					"path": "addons/sourcemod/translations/etf2l-common.phrases.txt",
-					"sha256": "fe5aa5266d95eb7bf2e0495dbb78ed594ff0736bc77ba04e5aa2207c1b56a602",
-					"size": 2706
+					"sha256": "63bfbcaa9daf546f2984b8b5adf6693f49176eb16233fcc552183cefbce85564",
+					"size": 7118
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/plugins",
 			"selected": false,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-configs": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -302,16 +302,16 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-configs.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-configs.smx",
-					"sha256": "5bd8362f037aee1929443d8f6537c1fe9de4d7700794539140d838fdc558b559",
+					"sha256": "f4241becdcd1183a3fdc95235c9955cd88ac3c50f924f5e448fb42203342e06b",
 					"size": 66188
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/include/etf2l-configs.inc",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "include",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/include/etf2l-configs.inc",
@@ -320,7 +320,7 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-configs.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-configs.sp",
@@ -329,28 +329,28 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/translations/etf2l-configs.phrases.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "translation",
 					"os": "any",
 					"path": "addons/sourcemod/translations/etf2l-configs.phrases.txt",
-					"sha256": "14d5aa990f95fe8c102d2fb0dbff9c0b0485ea722fc6d5d4b4095e7dbf44bef3",
-					"size": 10629
+					"sha256": "a324886440e5e346ce1d1da1f24dd3c6875b3fc166c50644b255eac733530ec2",
+					"size": 40132
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-connect": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -360,25 +360,34 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-connect.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-connect.smx",
-					"sha256": "e39cda4a65ddbedf1a8a8a29d8892ca223351c3fcc956e0cc878383f1c7aed8e",
-					"size": 48431
+					"sha256": "2beef7a97f6a2d61aaded287796dd67b56882e0559212bcfe1ba43a94d8856d7",
+					"size": 48686
 				},
 				{
 					"archive_path": "addons/sourcemod/gamedata/etf2l-connect.games.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "gamedata",
 					"os": "any",
 					"path": "addons/sourcemod/gamedata/etf2l-connect.games.txt",
-					"sha256": "981558e2966d19b2aac534d9c71e2fe32d734ebdb789931d2c50ddb7f2dcd872",
-					"size": 1581
+					"sha256": "95ac8fe7387e2f457cb8a987ecb8e370c7240c47c5f0a86869345af0525b40c7",
+					"size": 2971
+				},
+				{
+					"archive_path": "addons/sourcemod/gamedata/etf2l-connect.games.recipes.toml",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
+					"kind": "gamedata",
+					"os": "any",
+					"path": "addons/sourcemod/gamedata/etf2l-connect.games.recipes.toml",
+					"sha256": "83c8e553e40e57d22f840d5d98638264a193f17b5906eca69b5ac86f137e2065",
+					"size": 2137
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/include/etf2l-connect.inc",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "include",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/include/etf2l-connect.inc",
@@ -387,37 +396,37 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-connect.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-connect.sp",
-					"sha256": "5db8c016de15f8744c0530eee42a2ebe99c105e8ac47a04d13baed89f0ae5f1b",
+					"sha256": "a01b28517272f4e2ab827a34c816afc27159fa822710bf52879ce056d7053872",
 					"size": 8225
 				},
 				{
 					"archive_path": "addons/sourcemod/translations/etf2l-connect.phrases.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "translation",
 					"os": "any",
 					"path": "addons/sourcemod/translations/etf2l-connect.phrases.txt",
-					"sha256": "d9de4d73301f7666e048515a0dda874268c6edb0fa9689116413bbf6dc75dba3",
-					"size": 4113
+					"sha256": "6d6402cde5519641d6675a20209633eb9e4ccc8699c47856c8dcb0ddc00e41d6",
+					"size": 26111
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-demo-additions-client-cvars": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -426,16 +435,16 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-demo-additions-client-cvars.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-demo-additions-client-cvars.smx",
-					"sha256": "59e11b22e24b895408f3f80dd5dc017fe9bff339ad0f793181c91e9ef926b027",
-					"size": 10319
+					"sha256": "c7988a2be67122814ac54d9494ff09462de8e8f41a539e3d304b795d38b63eda",
+					"size": 10322
 				},
 				{
 					"archive_path": "addons/sourcemod/configs/etf2l-demo-additions-client-cvars.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "config",
 					"os": "any",
 					"path": "addons/sourcemod/configs/etf2l-demo-additions-client-cvars.txt",
@@ -444,7 +453,7 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-demo-additions-client-cvars.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-demo-additions-client-cvars.sp",
@@ -456,16 +465,16 @@
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-demo-additions-hitscan": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -474,16 +483,16 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-demo-additions-hitscan.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-demo-additions-hitscan.smx",
-					"sha256": "0c3313467b08334e567958acc7b0606db66a629ee49b749e694848f027f6aee3",
-					"size": 6187
+					"sha256": "9d8fa33bdf058f390e5cc8858e0f68b408970547b1812b73e2e5c2b9af3d8ec6",
+					"size": 6188
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-demo-additions-hitscan.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-demo-additions-hitscan.sp",
@@ -495,16 +504,16 @@
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-demo-additions-inputs": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -513,16 +522,16 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-demo-additions-inputs.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-demo-additions-inputs.smx",
-					"sha256": "974d70269cde5b0a32625f4f9c6ad80306fe9cc607353fa033faac1dd899edb0",
-					"size": 10487
+					"sha256": "5488d280a72bde0cb1e930cd02b619416ae27f4def0f74a01b51a05acdfb3d44",
+					"size": 10488
 				},
 				{
 					"archive_path": "addons/sourcemod/configs/etf2l-demo-additions-inputs.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "config",
 					"os": "any",
 					"path": "addons/sourcemod/configs/etf2l-demo-additions-inputs.txt",
@@ -531,7 +540,7 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-demo-additions-inputs.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-demo-additions-inputs.sp",
@@ -543,16 +552,16 @@
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-demo-additions-networking": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -561,16 +570,16 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-demo-additions-networking.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-demo-additions-networking.smx",
-					"sha256": "5bac683634ac21034b034fa97bc43fba3ec216f7c8b2a05106f5811313f01fb8",
-					"size": 5425
+					"sha256": "9e7c0281be253babc700a591d7f9e53179631feaabe28edb13d3f4c2aef5c0bb",
+					"size": 5426
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-demo-additions-networking.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-demo-additions-networking.sp",
@@ -582,16 +591,16 @@
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-demo-additions-server-info": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -601,16 +610,16 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-demo-additions-server-info.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-demo-additions-server-info.smx",
-					"sha256": "1fb8fe06b6b428aa271ba5908581265fff61c77b78e84c26eb9dff1f33c21559",
-					"size": 20337
+					"sha256": "e15063add85a733d062d0fd6cdc7f8c08f9786c24e9ad5a3c3f6f02b42eaf9d6",
+					"size": 20342
 				},
 				{
 					"archive_path": "addons/sourcemod/configs/etf2l-demo-additions-server-info.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "config",
 					"os": "any",
 					"path": "addons/sourcemod/configs/etf2l-demo-additions-server-info.txt",
@@ -619,7 +628,7 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-demo-additions-server-info.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-demo-additions-server-info.sp",
@@ -631,16 +640,16 @@
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-director": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -651,25 +660,34 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-director.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-director.smx",
-					"sha256": "3c915d377f79254406b2f940d0d3bc66064202f2672076c8b8407491a046707a",
-					"size": 44018
+					"sha256": "05d825f98a2328d9291c3badc29d618077e42a0e400ed4c68c2e6fc73193d41b",
+					"size": 44009
+				},
+				{
+					"archive_path": "addons/sourcemod/gamedata/etf2l-director.games.recipes.toml",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
+					"kind": "gamedata",
+					"os": "any",
+					"path": "addons/sourcemod/gamedata/etf2l-director.games.recipes.toml",
+					"sha256": "52f06aa80b845d6006d87e3f473c42d6a38df9e52dc99e33a6837ecb6c13c8e7",
+					"size": 624
 				},
 				{
 					"archive_path": "addons/sourcemod/gamedata/etf2l-director.games.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "gamedata",
 					"os": "any",
 					"path": "addons/sourcemod/gamedata/etf2l-director.games.txt",
-					"sha256": "8928c5cd6fcfae320a7c8eb509ffb046b8ac9e099267a20d917ee1ba4d4ac0b4",
-					"size": 1354
+					"sha256": "55050e76bbd99d3b980841ba0dd8537196cbe126d7499b5cfced4b6b38766d2d",
+					"size": 1932
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-director.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-director.sp",
@@ -678,28 +696,28 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/translations/etf2l-director.phrases.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "translation",
 					"os": "any",
 					"path": "addons/sourcemod/translations/etf2l-director.phrases.txt",
-					"sha256": "f15a3641c0e84ffb5422031abcef5054fb98afe8a211ce594268852c0e09fd1e",
-					"size": 4734
+					"sha256": "720027fea78eff36d6f1223fbb312e71fb8ab16661728c8c63779dc2beca7fb7",
+					"size": 17526
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-division": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -709,16 +727,16 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-division.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-division.smx",
-					"sha256": "7373cdcabbc094894978168ee751cbbe654b88f400271b0ed7560020c20b9046",
+					"sha256": "ce2e96366f74ebe1b305300c61d8d693f2a7e40527354e2f281905ed0a710249",
 					"size": 28880
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-division.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-division.sp",
@@ -727,28 +745,28 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/translations/etf2l-division.phrases.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "translation",
 					"os": "any",
 					"path": "addons/sourcemod/translations/etf2l-division.phrases.txt",
-					"sha256": "33bd6d1a2c80171dfe49972725bfb17e730a7356c1c4ca5f0f272f9e3d7de875",
-					"size": 591
+					"sha256": "ad01f40cbbc4447de60253921ef5dfec268d6dc799eec88d687185cc625db175",
+					"size": 3602
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-feedback": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -758,16 +776,16 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-feedback.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-feedback.smx",
-					"sha256": "c63da1a6cd03b390e8e488ba32c52b67773783936c9f30e3a6d85d10b9a04741",
+					"sha256": "e4f0dcc11516187b093f514359fde7039506c2389b9a7018b1c46bc63fed191b",
 					"size": 26838
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-feedback.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-feedback.sp",
@@ -776,28 +794,28 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/translations/etf2l-feedback.phrases.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "translation",
 					"os": "any",
 					"path": "addons/sourcemod/translations/etf2l-feedback.phrases.txt",
-					"sha256": "00aca5b3587f4f229e650db14cf2398054d2aa0067b360a7c70a38c439fed637",
-					"size": 817
+					"sha256": "447a4e59ff9b175851bc2b2e5f4b39e2c991af7afdb50815a810b1fd010cc060",
+					"size": 3255
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-maps": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -809,16 +827,16 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-maps.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-maps.smx",
-					"sha256": "3dcbd30b9018d53b157e7c25a5c01b384fe05d5e8fdbf787f49172e2403a140e",
-					"size": 69538
+					"sha256": "e8719a6a196c68d189d5157a29ae308c746af7e24fad3cd8c91626405d0c02ab",
+					"size": 69537
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-maps.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-maps.sp",
@@ -827,67 +845,76 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/translations/etf2l-maps.phrases.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "translation",
 					"os": "any",
 					"path": "addons/sourcemod/translations/etf2l-maps.phrases.txt",
-					"sha256": "002b46cfcdcfc5543b4e7d46160aab2fff991e0b10b0580e078e997ab0ecca86",
-					"size": 8889
+					"sha256": "bcb4017eeabb88b50515636197b61dfa8da3f191f530f42fc3133c90574eabd6",
+					"size": 29669
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-pause": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [],
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-pause.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-pause.smx",
-					"sha256": "af5f8fdaaa84de2fdf6c8823b784c1b3e0550956e41e6b93a7c42f2700f2c6ba",
-					"size": 47553
+					"sha256": "078f26679da61619cb17d83b2c1a3918c2cc5f60a33e4d56c0ea68495551f9e2",
+					"size": 49669
 				},
 				{
 					"archive_path": "addons/sourcemod/gamedata/etf2l-pause.games.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "gamedata",
 					"os": "any",
 					"path": "addons/sourcemod/gamedata/etf2l-pause.games.txt",
-					"sha256": "c1e4052b4e1af5f78eb0af2f2eb8f871ac87df6a91cf9f055c3501b6766a3455",
-					"size": 3305
+					"sha256": "372801928e03c906f4e61bdb37f227ab54070d26e795e7f06ca28add8aba5385",
+					"size": 5063
+				},
+				{
+					"archive_path": "addons/sourcemod/gamedata/etf2l-pause.games.recipes.toml",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
+					"kind": "gamedata",
+					"os": "any",
+					"path": "addons/sourcemod/gamedata/etf2l-pause.games.recipes.toml",
+					"sha256": "89c3f08fda1ad1d1db156720b7f90fe90227c67290938072683479736d4ec61f",
+					"size": 3540
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-pause.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-pause.sp",
-					"sha256": "a5bf2fef0564ebdb2b367886b2db03a08fab5d288d30cae9fd6f5539dc51388a",
-					"size": 4629
+					"sha256": "8a0f8d79b8e3aef6f67ee4e0a3c836c1a9ae290f654d72246eac6142db41be50",
+					"size": 4864
 				},
 				{
 					"archive_path": "addons/sourcemod/translations/etf2l-pause.phrases.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "translation",
 					"os": "any",
 					"path": "addons/sourcemod/translations/etf2l-pause.phrases.txt",
-					"sha256": "bfe8edc9978a7d06d52f5bf88783e3d87e6cef28b99976c15b3e7e2d6ab3cdd1",
-					"size": 5505
+					"sha256": "3877d2ee4512965ee61603cabd2c1ba8b7ad3cdf5b5973cef7d932d882b3a5c9",
+					"size": 34928
 				}
 			],
 			"replaces": [
@@ -896,16 +923,16 @@
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-preflight": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -918,64 +945,64 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-preflight.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-preflight.smx",
-					"sha256": "5196c3c98022f58e666a403c4920815847179903a92e2d7d4d56f28bfeac44e8",
-					"size": 40282
+					"sha256": "05c1c0e05fcc537905d6bc1d1e05125c17e524b27d9ef91ce5812d654a1d366a",
+					"size": 40269
 				},
 				{
 					"archive_path": "addons/sourcemod/gamedata/etf2l-preflight.games.recipes.toml",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "gamedata",
 					"os": "any",
 					"path": "addons/sourcemod/gamedata/etf2l-preflight.games.recipes.toml",
-					"sha256": "8f5bb08e0f9a945bc2e1d78fbb7a9aacec207be7eed5fd87a9aef05f6962fc5b",
-					"size": 652
+					"sha256": "04e6d295c3a12dd1ad219a1a7f0a3d6a0bc6fb74e2d4d08f23b50b11a6fc3b80",
+					"size": 2064
 				},
 				{
 					"archive_path": "addons/sourcemod/gamedata/etf2l-preflight.games.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "gamedata",
 					"os": "any",
 					"path": "addons/sourcemod/gamedata/etf2l-preflight.games.txt",
-					"sha256": "b8910acf8221a11342573e1e458b867a37d2fe257f6fc5ae19b95a38471d15d3",
-					"size": 2144
+					"sha256": "43b9a1a47de8cd5d03ce73d3a08b39ba8ab60dda770b17d01e2459324b7a633b",
+					"size": 2910
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-preflight.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-preflight.sp",
-					"sha256": "d21e15a567de96db3bac43422b8d4c08629559db3218542db8e03a38223f2b09",
-					"size": 4563
+					"sha256": "6271143d2dfc955562f47493da4fbf1ae704481d421eff5c1fba75ac407133aa",
+					"size": 4551
 				},
 				{
 					"archive_path": "addons/sourcemod/translations/etf2l-preflight.phrases.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "translation",
 					"os": "any",
 					"path": "addons/sourcemod/translations/etf2l-preflight.phrases.txt",
-					"sha256": "f3dcb9253e8d24f95b3700465ab29e49c8b45e07253fbaf78f37c5c91486d440",
-					"size": 3511
+					"sha256": "228985a84b5c91c67082d5640b6b8953e31cdc19129d9281ceb12a75c7d2f74c",
+					"size": 20107
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-sourcetv": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -986,16 +1013,16 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-sourcetv.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-sourcetv.smx",
-					"sha256": "c5ecfd1b3dac7b1a7206bbc18c72970354c7db10dd3607bf662e49a967000955",
-					"size": 80568
+					"sha256": "04012ea912ffcd98110eb5858ca74655af4d5f3468ab50c4ef1cc06cf4a1414a",
+					"size": 80570
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/include/etf2l-sourcetv.inc",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "include",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/include/etf2l-sourcetv.inc",
@@ -1004,21 +1031,21 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-sourcetv.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-sourcetv.sp",
-					"sha256": "ae6f88f736d58ab28004915d2bd7235c8468c82da6df745c5418ac0254cb45e7",
+					"sha256": "0a65ed949c64812db380dc950fff8804cfd5709ab72802ca9ae60c8310c86e14",
 					"size": 15600
 				},
 				{
 					"archive_path": "addons/sourcemod/translations/etf2l-sourcetv.phrases.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "translation",
 					"os": "any",
 					"path": "addons/sourcemod/translations/etf2l-sourcetv.phrases.txt",
-					"sha256": "bcff1388d99548267b53324b6a730ac3d4a58a312c25cd6620771fbb2786bd59",
-					"size": 6182
+					"sha256": "ee87fdeddc897b66a5c796b276658ffd133cd949b6f6946e576ce2172ab7f85b",
+					"size": 36382
 				}
 			],
 			"replaces": [
@@ -1029,16 +1056,16 @@
 			"repository": "ETF2L/plugins",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/etf2l-tournament-state": {
 			"assets": [
 				{
-					"name": "etf2l-plugins-0.10.0.tar.gz",
-					"sha256": "eb522aa7310a89313f92585bbb2386211a9d30fbbd85c12bc47b924ba279b694",
-					"size": 986260,
-					"url": "https://github.com/ETF2L/plugins/releases/download/v0.10.0/etf2l-plugins-0.10.0.tar.gz"
+					"name": "etf2l-plugins-0.11.0.tar.gz",
+					"sha256": "31e4aff85794d5bd2fab2492d44f78f3124b96865c4d2b7a82a546f542d5a8ba",
+					"size": 1042592,
+					"url": "https://github.com/ETF2L/plugins/releases/download/v0.11.0/etf2l-plugins-0.11.0.tar.gz"
 				}
 			],
 			"depends": [
@@ -1047,16 +1074,16 @@
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/plugins/etf2l-tournament-state.smx",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/etf2l-tournament-state.smx",
-					"sha256": "8cd0d4d3021c01dcef11337558e053989c8fd9df087ac63e663058ab0d031578",
-					"size": 32332
+					"sha256": "55d81522df696bb21b03c1155047b992fc76f184b470a96b7f4ae03db4aea22e",
+					"size": 32333
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/include/etf2l-tournament-state.inc",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "include",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/include/etf2l-tournament-state.inc",
@@ -1065,7 +1092,7 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/etf2l-tournament-state.sp",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/etf2l-tournament-state.sp",
@@ -1074,20 +1101,20 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/translations/etf2l-tournament-state.phrases.txt",
-					"asset": "etf2l-plugins-0.10.0.tar.gz",
+					"asset": "etf2l-plugins-0.11.0.tar.gz",
 					"kind": "translation",
 					"os": "any",
 					"path": "addons/sourcemod/translations/etf2l-tournament-state.phrases.txt",
-					"sha256": "5bd232247e10af360ff8ad7ca53a75d78c4981eeb85ed9b246000a134fbc44c9",
-					"size": 1154
+					"sha256": "0b6598ad10e1f1f4c986cdea16bfef39bb1c9ac496c5b233fe14f3da7b34654b",
+					"size": 4498
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/plugins",
 			"selected": false,
 			"source": "etf2l",
-			"tag": "v0.10.0",
-			"version": "0.10.0"
+			"tag": "v0.11.0",
+			"version": "0.11.0"
 		},
 		"etf2l/mm-gamedata-recipes": {
 			"assets": [
