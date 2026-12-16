@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-14T18:17:02Z",
+	"generated": "2026-12-16T20:56:19Z",
 	"os": "linux",
 	"packages": {
 		"alliedmodders/steamworks": {
@@ -981,44 +981,44 @@
 		"etf2l/mm-gamedata-recipes": {
 			"assets": [
 				{
-					"name": "gamedata_recipes_mm-1.2.0-linux.tar.gz",
-					"sha256": "8f8f9cc5d8eda30a378e7f640d132b64cb6f58755cdc75e54c63677db65e9a5d",
-					"size": 2030093,
-					"url": "https://github.com/ETF2L/mm-gamedata-recipes/releases/download/v1.2.0/gamedata_recipes_mm-1.2.0-linux.tar.gz"
+					"name": "gamedata_recipes_mm-1.2.1-linux.tar.gz",
+					"sha256": "b2e9f933ae5b644d02ac561ad22d613c19f95ddc04679b765c2a4864e9ebcdd3",
+					"size": 2229934,
+					"url": "https://github.com/ETF2L/mm-gamedata-recipes/releases/download/v1.2.1/gamedata_recipes_mm-1.2.1-linux.tar.gz"
 				}
 			],
 			"depends": [],
 			"files": [
 				{
 					"archive_path": "addons/gamedata_recipes/THIRD-PARTY-NOTICES.txt",
-					"asset": "gamedata_recipes_mm-1.2.0-linux.tar.gz",
+					"asset": "gamedata_recipes_mm-1.2.1-linux.tar.gz",
 					"kind": "other",
 					"os": "any",
 					"path": "addons/gamedata_recipes/THIRD-PARTY-NOTICES.txt",
-					"sha256": "ef5639f459db19d5bcad341fd0d8bbbf6122d143ce707509427ad5445f539ffb",
+					"sha256": "4f7ff317b617ba0a659048a626238ab88605da0d37db63f0888508a285097171",
 					"size": 7878
 				},
 				{
 					"archive_path": "addons/gamedata_recipes/bin/gamedata_recipes_mm.x64.so",
-					"asset": "gamedata_recipes_mm-1.2.0-linux.tar.gz",
+					"asset": "gamedata_recipes_mm-1.2.1-linux.tar.gz",
 					"kind": "other",
 					"os": "linux",
 					"path": "addons/gamedata_recipes/bin/gamedata_recipes_mm.x64.so",
-					"sha256": "e3101802734db7699aead2ad34f319628dd113afc810250efbdfa20ae522f14d",
-					"size": 2658664
+					"sha256": "de4a4e4d6f04cabce9b0105799fad547fca221ef35ba46946bdc3979ecb5a294",
+					"size": 2859368
 				},
 				{
 					"archive_path": "addons/gamedata_recipes/bin/gamedata_recipes_mm_i486.so",
-					"asset": "gamedata_recipes_mm-1.2.0-linux.tar.gz",
+					"asset": "gamedata_recipes_mm-1.2.1-linux.tar.gz",
 					"kind": "other",
 					"os": "linux",
 					"path": "addons/gamedata_recipes/bin/gamedata_recipes_mm_i486.so",
-					"sha256": "33de88f2c3424305587d850e89713c23198f731392b35f3a26f3b643edc27721",
-					"size": 2632016
+					"sha256": "9212279a06b175d0e96e34e07261e73bc42aafd24f5c2a2164a7fc55b54cfea6",
+					"size": 2849104
 				},
 				{
 					"archive_path": "addons/metamod/gamedata_recipes.vdf",
-					"asset": "gamedata_recipes_mm-1.2.0-linux.tar.gz",
+					"asset": "gamedata_recipes_mm-1.2.1-linux.tar.gz",
 					"kind": "other",
 					"os": "any",
 					"path": "addons/metamod/gamedata_recipes.vdf",
@@ -1030,8 +1030,8 @@
 			"repository": "ETF2L/mm-gamedata-recipes",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v1.2.0",
-			"version": "1.2.0"
+			"tag": "v1.2.1",
+			"version": "1.2.1"
 		},
 		"etf2l/sm-archive": {
 			"assets": [
