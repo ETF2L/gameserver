@@ -1,0 +1,30 @@
+# Copyright 2026 ETF2L Contributors, davenonymous
+#
+# Runs the Update workflow (update.yml) after a TF2 update. The TF2 Update
+# Trigger app (https://github.com/apps/tf2-update-trigger) starts this file on
+# main with the new TF2 version; the file name and the input tf2_version are
+# what the app expects.
+# A manual run without a version builds the containers like a manual run of
+# the Update workflow.
+
+name: TF2 update
+
+on:
+  workflow_dispatch:
+    inputs:
+      tf2_version:
+        description: The TF2 version that was released (empty on a manual run)
+        required: false
+        type: string
+
+# What the jobs of the Update workflow ask for: it gets no more than this.
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  update:
+    name: Update
+    uses: ./.github/workflows/update.yml
+    with:
+      tf2_version: ${{ inputs.tf2_version }}

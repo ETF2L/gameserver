@@ -24,11 +24,13 @@
 #                  listing what changed since the previous release
 #   result         fails the run when a source of the index failed (its
 #                  packages are kept from the previous index), to be noticed
-# The repository_dispatch event "upstream-changed" starts the workflow when
-# something it builds from changed upstream.
-# The containers are built on every push and manual run, and on such a run
-# when what the images are built from changed since the latest release or the
-# tf2 job pinned new TF2 images. A build that failed is not retried until the
+# Two things start the workflow when something it builds from changed
+# upstream: the repository_dispatch event "upstream-changed", and
+# tf2-update.yml, which the TF2 Update Trigger app starts after a TF2 update
+# and which calls this workflow with the new TF2 version.
+# The containers are built on every push and manual run, and on a run after
+# an upstream change when what the images are built from changed since the
+# latest release or the tf2 job pinned new TF2 images. A build that failed is not retried until the
 # next of these runs. The release is named <YYYYMMDD>.<n>.
 # A manual run on another branch than main builds and tests the same way but
 # publishes nothing: no index, no commit, no image and no release. Its jobs
@@ -40,6 +42,12 @@ name: Update
 on:
   repository_dispatch:
     types: [upstream-changed]
+  workflow_call:
+    inputs:
+      tf2_version:
+        description: The TF2 version that was released (empty on a manual run of the caller)
+        required: false
+        type: string
   push:
     branches: [main]
     paths:
@@ -197,12 +205,14 @@ jobs:
         run: scripts/update.sh --index built/index.json
 
       # Commits made with the workflow's token start no further workflow run.
-      # A run started by "upstream-changed" builds when the files the
-      # images are built from (the paths of the push trigger, versions.json and
-      # containers/) differ from the commit of the latest release
-      # <YYYYMMDD>.<n>, or there is none.
+      # A run after an upstream change ("upstream-changed", or a call with a
+      # TF2 version) builds when the files the images are built from (the
+      # paths of the push trigger, versions.json and containers/) differ from
+      # the commit of the latest release <YYYYMMDD>.<n>, or there is none.
       - name: Commit what changed
         id: commit
+        env:
+          TF2_VERSION: ${{ inputs.tf2_version }}
         run: |
           git add -A versions.json containers
           if [ "$PUBLISH" != true ]; then
@@ -216,7 +226,7 @@ jobs:
           released=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,createdAt \
             --jq '[.[] | select(.tagName | test("^[0-9]{8}\\.[0-9]+$"))] | sort_by(.createdAt) | last | .tagName // empty')
           build=true
-          if [ "$GITHUB_EVENT_NAME" = repository_dispatch ] && [ -n "$released" ] && \
+          if { [ "$GITHUB_EVENT_NAME" = repository_dispatch ] || [ -n "$TF2_VERSION" ]; } && [ -n "$released" ] && \
              git diff --quiet "refs/tags/$released" HEAD -- index/sources.yml servers.yml Dockerfile tf2 scripts \
                .github/workflows/update.yml versions.json containers; then
             build=false
