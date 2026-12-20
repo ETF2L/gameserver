@@ -6,8 +6,11 @@
 # what the app expects.
 # A manual run without a version builds the containers like a manual run of
 # the Update workflow.
+# The run is named after the TF2 version, so that the runs of an update can be
+# told apart; without a version it keeps GitHub's default name.
 
 name: TF2 update
+run-name: ${{ inputs.tf2_version && format('TF2 update {0}', inputs.tf2_version) || '' }}
 
 on:
   workflow_dispatch:
@@ -28,3 +31,5 @@ jobs:
     uses: ./.github/workflows/update.yml
     with:
       tf2_version: ${{ inputs.tf2_version }}
+    secrets:
+      PLUGINS_CI_TOKEN: ${{ secrets.PLUGINS_CI_TOKEN }}

@@ -1,0 +1,295 @@
+# Copyright 2026 ETF2L Contributors, davenonymous
+#
+# Builds, tests and publishes the mini image ghcr.io/etf2l/gameserver:mini,
+# the TF2 server for tests (mini/Dockerfile), and then starts the CI of
+# ETF2L/plugins, whose end-to-end tests run on it:
+#   build        mini/build.sh on the TF2 image, SourceMod and
+#                Metamod:Source of versions.json, then mini/smoke.sh; hands
+#                the image on as an artifact
+#   action-test  the tests of the mini server action (mini-action-test.yml)
+#                against that image
+#   publish      pushes the image as :mini-<TF2 version>.<n> and :mini, with a
+#                zstd-compressed layer (pulling needs Docker 23 or newer); n
+#                counts the builds for that TF2 version
+#   plugins      starts ci.yml of ETF2L/plugins on master with the image's TF2
+#                version as tf2_version, using the secret PLUGINS_CI_TOKEN, a
+#                token with Actions: write on that repository; without the
+#                secret the job fails
+# The Update workflow (update.yml) calls it after its tf2 job, so after every
+# TF2 update and every new SourceMod or Metamod:Source build. Called that
+# way it builds only when what the image is built from (the hash of
+# mini/build.sh --inputs) differs from the label
+# org.etf2l.gameserver.mini.inputs of the published image. A push to main that
+# changes the image's files and a manual run always build.
+# Only runs on main publish and start the plugins' CI; elsewhere the image is
+# built and tested, and nothing leaves the run.
+# The containers of servers.yml do not wait for this workflow, and a failure
+# here does not hold back their release.
+
+name: Test image
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: The commit to build from
+        required: true
+        type: string
+      only-when-changed:
+        description: Build only when the published image was built from something else
+        required: true
+        type: boolean
+      versions-artifact:
+        description: "The artifact of this run that holds versions.json, to take instead of the commit's; empty: none"
+        required: true
+        type: string
+      tf2-image-artifact:
+        description: "The artifact of this run that holds the TF2 image etf2l-local/tf2 as tf2-image.tar.zst, to build on instead of the one versions.json pins; empty: none"
+        required: true
+        type: string
+    secrets:
+      PLUGINS_CI_TOKEN:
+        description: A token with Actions write access to ETF2L/plugins
+        required: false
+  push:
+    branches: [main]
+    paths:
+      - mini/**
+      - .github/workflows/mini.yml
+      - .github/workflows/mini-action-test.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# bash with pipefail: a failed command in a pipe fails its step.
+defaults:
+  run:
+    shell: bash
+
+env:
+  IMAGE: ghcr.io/etf2l/gameserver
+  LOCAL_IMAGE: etf2l-local/mini
+  LOCAL_TF2_IMAGE: etf2l-local/tf2
+  PLUGINS_REPOSITORY: ETF2L/plugins
+  PLUGINS_WORKFLOW: ci.yml
+  PLUGINS_BRANCH: master
+  # Only runs on main publish anything.
+  PUBLISH: ${{ github.ref == 'refs/heads/main' }}
+
+jobs:
+  build:
+    name: Build the test image
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      build: ${{ steps.decide.outputs.build }}
+      tf2-version: ${{ steps.decide.outputs.tf2-version }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Take versions.json over
+        if: inputs.versions-artifact != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.versions-artifact }}
+
+      - name: Log in to ghcr.io
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      # A tag that does not exist yet means the image was never published; any
+      # other failure to read the label fails the job instead of building.
+      - name: Decide whether to build
+        id: decide
+        env:
+          ONLY_WHEN_CHANGED: ${{ inputs.only-when-changed }}
+          TF2_IMAGE_ARTIFACT: ${{ inputs.tf2-image-artifact }}
+        run: |
+          tf2_image=$(jq -er '.tf2_image.image' versions.json)
+          tf2_version=$(jq -er '.tf2_image.version' versions.json)
+          if [ -n "$TF2_IMAGE_ARTIFACT" ]; then
+            tf2_image=$LOCAL_TF2_IMAGE
+            tf2_version=$(jq -er '.tf2.version' versions.json)
+          fi
+          wanted=$(mini/build.sh --inputs --tf2-image "$tf2_image")
+          build=true
+          if [ "$ONLY_WHEN_CHANGED" = true ] && [ "$PUBLISH" = true ]; then
+            if published=$(skopeo inspect "docker://$IMAGE:mini" 2> inspect-error); then
+              have=$(jq -r '.Labels["org.etf2l.gameserver.mini.inputs"] // empty' <<< "$published")
+              if [ "$have" = "$wanted" ]; then
+                build=false
+                echo "The published image is current (inputs $wanted)"
+              fi
+            elif ! grep -q 'manifest unknown' inspect-error; then
+              cat inspect-error
+              echo "::error::cannot tell what $IMAGE:mini was built from"
+              exit 1
+            fi
+          fi
+          {
+            echo "build=$build"
+            echo "tf2-image=$tf2_image"
+            echo "tf2-version=$tf2_version"
+          } >> "$GITHUB_OUTPUT"
+
+      # The TF2 image takes about 3.5 GB, and the build copies and unpacks its
+      # file system once more: about 15 GB with the saved image.
+      # The runner's preinstalled toolchains are only deleted when the free
+      # space is short of that.
+      - name: Make room
+        if: steps.decide.outputs.build == 'true'
+        env:
+          NEEDED_GB: 15
+        run: |
+          available=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
+          if [ "$available" -ge "$NEEDED_GB" ]; then
+            echo "$available GB are free, $NEEDED_GB GB are needed"
+            exit 0
+          fi
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Take the TF2 image over
+        if: steps.decide.outputs.build == 'true' && inputs.tf2-image-artifact != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.tf2-image-artifact }}
+
+      - name: Load the TF2 image
+        if: steps.decide.outputs.build == 'true' && inputs.tf2-image-artifact != ''
+        run: zstd -d -c tf2-image.tar.zst | docker load && rm tf2-image.tar.zst
+
+      # The smoke test compares the image's configuration with the TF2
+      # image's, which must be in the local docker; the build alone does not
+      # put it there.
+      - name: Pull the TF2 image
+        if: steps.decide.outputs.build == 'true' && inputs.tf2-image-artifact == ''
+        env:
+          TF2_IMAGE: ${{ steps.decide.outputs.tf2-image }}
+        run: docker pull "$TF2_IMAGE"
+
+      # Built by the docker driver, the runner's default: only that one builds
+      # on an image of the local docker.
+      - name: Build
+        if: steps.decide.outputs.build == 'true'
+        env:
+          TF2_IMAGE: ${{ steps.decide.outputs.tf2-image }}
+        run: |
+          mini/build.sh --tf2-image "$TF2_IMAGE" --tag "$LOCAL_IMAGE"
+          docker image ls "$LOCAL_IMAGE"
+
+      # The runner has no other test server, so the test uses the default ports.
+      - name: Smoke test
+        if: steps.decide.outputs.build == 'true'
+        env:
+          PORT_BASE: 27015
+          TF2_IMAGE: ${{ steps.decide.outputs.tf2-image }}
+        run: mini/smoke.sh "$LOCAL_IMAGE" "$TF2_IMAGE"
+
+      - name: Save the image
+        if: steps.decide.outputs.build == 'true'
+        run: docker save "$LOCAL_IMAGE" | zstd -T0 -3 > mini-image.tar.zst
+
+      - name: Hand the image on
+        if: steps.decide.outputs.build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mini-image
+          path: mini-image.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  action-test:
+    name: Test the action
+    needs: build
+    if: needs.build.outputs.build == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/mini-action-test.yml
+    with:
+      ref: ${{ inputs.ref || github.sha }}
+      artifact: mini-image
+
+  publish:
+    name: Publish the test image
+    needs: [build, action-test]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    # One at a time: two runs that count the builds of a TF2 version together
+    # would take the same number.
+    concurrency:
+      group: mini-publish
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.push.outputs.tag }}
+
+    steps:
+      - name: Take the image over
+        uses: actions/download-artifact@v4
+        with:
+          name: mini-image
+
+      - name: Load the image
+        run: zstd -d -c mini-image.tar.zst | docker load && rm mini-image.tar.zst
+
+      - name: Log in to ghcr.io
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      # skopeo (preinstalled on the runner) pushes the layer zstd-compressed,
+      # which is smaller and much faster to unpack than the gzip layer docker
+      # push would send. It reads the credentials of the login above. The
+      # moving tag is a copy of the numbered one inside the registry, so both
+      # name the same digest.
+      - name: Push
+        id: push
+        env:
+          TF2_VERSION: ${{ needs.build.outputs.tf2-version }}
+        run: |
+          [[ $TF2_VERSION =~ ^[0-9]+$ ]] || { echo "::error::the image's TF2 version is not a number: '$TF2_VERSION'"; exit 1; }
+          builds=$(skopeo list-tags "docker://$IMAGE" \
+            | jq --arg prefix "mini-$TF2_VERSION." \
+                '[.Tags[] | select(startswith($prefix)) | ltrimstr($prefix) | select(test("^[0-9]+$")) | tonumber] | max // 0')
+          [[ $builds =~ ^[0-9]+$ ]] || { echo "::error::cannot count the builds of $IMAGE for TF2 $TF2_VERSION"; exit 1; }
+          tag="mini-$TF2_VERSION.$((builds + 1))"
+          skopeo copy --format oci --dest-compress-format zstd "docker-daemon:$LOCAL_IMAGE:latest" "docker://$IMAGE:$tag"
+          skopeo copy "docker://$IMAGE:$tag" "docker://$IMAGE:mini"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Published $IMAGE:$tag and $IMAGE:mini"
+
+  plugins:
+    name: Start the plugins' CI
+    needs: [build, publish]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions: {}
+
+    steps:
+      - name: Start the CI of the plugins
+        env:
+          GH_TOKEN: ${{ secrets.PLUGINS_CI_TOKEN }}
+          TF2_VERSION: ${{ needs.build.outputs.tf2-version }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::The repository secret PLUGINS_CI_TOKEN is not set"
+            exit 1
+          fi
+          gh workflow run "$PLUGINS_WORKFLOW" --repo "$PLUGINS_REPOSITORY" --ref "$PLUGINS_BRANCH" \
+            --field "tf2_version=$TF2_VERSION"

@@ -1,0 +1,75 @@
+#!/usr/bin/env perl
+# Copyright 2026 ETF2L Contributors, davenonymous
+#
+# Runs one console command on a TF2 server over RCON and prints its answer.
+# tfmini, the smoke test and README.md call it as
+# ./rcon -H HOST -p PORT -P PASSWORD COMMAND... See the POD at the end, or run
+# it with --help.
+use v5.36;
+use Feature::Compat::Try;
+use Getopt::Pad;
+use Games::TF2::Server::Rcon;
+
+sub main() {
+	my $options = GetOptions(
+		description => 'Run a console command on a TF2 server over RCON and print its answer',
+		options     => {
+			'host|H'     => {type => 'string', default  => '127.0.0.1', help => 'The server\'s host name or address'},
+			'port|p'     => {type => 'int',    default  => 27015,       help => 'The server\'s TCP port (its -port)'},
+			'password|P' => {type => 'string', required => 1,           help => 'The server\'s rcon_password'},
+		},
+		args     => [{short => 'words', required => 1, multiple => 1, help => 'The command; several words are joined with spaces'}],
+		examples => [
+			{
+				text => 'List the loaded SourceMod plugins',
+				args => '-H 127.0.0.1 -p 27015 -P secret sm plugins list',
+			},
+		],
+	);
+	try {
+		my $rcon = Games::TF2::Server::Rcon->new(host => $options->host, port => $options->port, password => $options->password);
+		print $rcon->run(join ' ', $options->words->@*);
+	}
+	catch ($error) {
+		die "rcon: $error" =~ s/\n?\z/\n/r;
+	}
+}
+
+main();
+
+__END__
+
+=head1 NAME
+
+rcon - Run a console command on a TF2 server over RCON
+
+=head1 SYNOPSIS
+
+	./rcon -H 127.0.0.1 -p 27015 -P secret status
+
+=head1 DESCRIPTION
+
+Connects to the server, runs the command (its words joined with spaces) and
+prints everything the server answered. An error of the connection, the
+password or the command ends the program with its message and a non-zero
+exit status.
+
+=head1 OPTIONS
+
+=over
+
+=item B<-H>, B<--host> HOST
+
+The server's host name or address; default C<127.0.0.1>.
+
+=item B<-p>, B<--port> PORT
+
+The server's TCP port; default 27015.
+
+=item B<-P>, B<--password> PASSWORD
+
+The server's C<rcon_password>. Required.
+
+=back
+
+=cut

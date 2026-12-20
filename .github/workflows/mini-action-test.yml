@@ -1,0 +1,202 @@
+# Copyright 2026 ETF2L Contributors, davenonymous
+#
+# Tests the mini server action (mini/action.yml, mini/action/tfmini):
+#   control      starts a server with a plugin, a file and an extra map, and
+#                uses RCON, map changes, plugin loading and reset on it and on
+#                a second server
+#   background   starts a server in the background, without the demo tools
+#   missing-map  a map that cannot be downloaded fails the start
+# The Test image workflow (mini.yml) calls it with the image it has just
+# built, handed on as an artifact, before that image is published. A manual
+# run tests the published image ghcr.io/etf2l/gameserver:mini. The step
+# durations of the "background" job show the cold pull and boot time on a
+# hosted runner.
+
+name: Test the mini server action
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: The commit whose action is tested
+        required: true
+        type: string
+      artifact:
+        description: The artifact of this run that holds the image as mini-image.tar.zst, loaded as etf2l-local/mini
+        required: true
+        type: string
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ${{ inputs.artifact && 'etf2l-local/mini' || 'ghcr.io/etf2l/gameserver:mini' }}
+
+jobs:
+  control:
+    name: Control a server
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Take the image over
+        if: inputs.artifact != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+
+      - name: Load the image
+        if: inputs.artifact != ''
+        run: zstd -d -c mini-image.tar.zst | docker load && rm mini-image.tar.zst
+
+      # SourceMod's disabled plugins serve as the plugins under test.
+      - name: Prepare a plugin and a config file
+        run: |
+          mkdir -p build cfg
+          for plugin in mapchooser randomcycle; do
+            docker run --rm --entrypoint cat "$IMAGE" \
+              "tf/addons/sourcemod/plugins/disabled/${plugin}.smx" >"build/${plugin}.smx"
+          done
+          echo 'echo "ci config loaded"' >cfg/ci.cfg
+
+      - name: Start a server with a plugin, a file and an extra map
+        id: tf2
+        uses: ./mini
+        with:
+          image: ${{ env.IMAGE }}
+          extra-maps: arena_byre
+          plugins: build/mapchooser.smx
+          files: cfg/ci.cfg => tf/cfg/ci.cfg
+
+      - name: Demo tools are installed and the tables demo exists
+        run: |
+          for tool in tfdemo tfplayer tfsourcetv; do
+            "${tool}" --help >/dev/null
+          done
+          test -n "${{ steps.tf2.outputs.tools-version }}"
+          test -s "${{ steps.tf2.outputs.tables }}"
+          test -n "${{ steps.tf2.outputs.address }}"
+          tfmini rcon sv_lan | grep '"sv_lan" = "1"'
+
+      - name: RCON, plugin from the start, file from the start
+        run: |
+          tfmini rcon status
+          tfmini rcon sm plugins list | grep MapChooser >/dev/null
+          tfmini rcon exec ci | grep "ci config loaded" >/dev/null
+          test -n "${{ steps.tf2.outputs.rcon-password }}"
+
+      - name: Change to a map that is not in the image
+        run: tfmini map koth_viaduct
+
+      - name: Load a new plugin and reload a loaded one
+        run: |
+          tfmini plugin build/randomcycle.smx
+          tfmini plugin build/mapchooser.smx
+
+      - name: Reset keeps maps and plugins
+        run: |
+          set -o pipefail
+          tfmini reset
+          tfmini rcon sm plugins list | grep RandomCycle >/dev/null
+          tfmini rcon sm plugins list | grep MapChooser >/dev/null
+          tfmini map koth_viaduct | tee map.log
+          if grep downloading map.log; then exit 1; fi
+
+      - name: Start a second server on other ports
+        uses: ./mini
+        with:
+          image: ${{ env.IMAGE }}
+          name: tf2-second
+          map: koth_product_final
+          port: "27115"
+          client-port: "27116"
+          steam-port: "27118"
+          stv-port: "27120"
+
+      - name: Both servers answer
+        run: |
+          tfmini --name tf2 rcon status | grep 'map *: koth_viaduct'
+          tfmini --name tf2-second rcon status | grep 'map *: koth_product_final'
+          tfmini rcon status | grep 'map *: koth_product_final'
+          tfmini --name tf2-second rcon sv_lan | grep '"sv_lan" = "0"'
+
+      - name: Server log
+        if: failure()
+        run: |
+          tfmini --name tf2 logs || true
+          tfmini --name tf2-second logs || true
+
+  background:
+    name: Start in the background
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Take the image over
+        if: inputs.artifact != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+
+      - name: Load the image
+        if: inputs.artifact != ''
+        run: zstd -d -c mini-image.tar.zst | docker load && rm mini-image.tar.zst
+
+      - name: Start in the background, without the demo tools
+        id: tf2
+        uses: ./mini
+        with:
+          image: ${{ env.IMAGE }}
+          wait: "false"
+          install-tools: "false"
+
+      - name: The demo tools are not installed
+        run: |
+          if command -v tfdemo; then exit 1; fi
+          test -z "${{ steps.tf2.outputs.tables }}"
+
+      - name: Work that overlaps with pull and boot
+        run: sleep 20
+
+      - name: Wait for the server
+        run: tfmini wait
+
+      - name: RCON
+        run: tfmini rcon status
+
+  missing-map:
+    name: Missing map
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Take the image over
+        if: inputs.artifact != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+
+      - name: Load the image
+        if: inputs.artifact != ''
+        run: zstd -d -c mini-image.tar.zst | docker load && rm mini-image.tar.zst
+
+      - name: Start with a map that does not exist
+        id: tf2
+        continue-on-error: true
+        uses: ./mini
+        with:
+          image: ${{ env.IMAGE }}
+          extra-maps: no_such_map_etf2l_mini
+
+      - name: The start failed
+        run: test "${{ steps.tf2.outcome }}" = failure

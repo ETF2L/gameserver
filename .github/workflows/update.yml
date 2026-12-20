@@ -22,6 +22,13 @@
 #                  :<container> and :<container>-<release>
 #   release        a GitHub release <release> with the archives, its notes
 #                  listing what changed since the previous release
+#   mini           the Test image workflow (mini.yml): builds the mini image
+#                  ghcr.io/etf2l/gameserver:mini, the TF2 server for tests,
+#                  when the TF2 image, SourceMod or Metamod:Source it is built
+#                  from changed, tests and publishes it and starts the CI of
+#                  ETF2L/plugins with the secret PLUGINS_CI_TOKEN. No other
+#                  job waits for it, and the containers' release does not
+#                  depend on it.
 #   result         fails the run when a source of the index failed (its
 #                  packages are kept from the previous index), to be noticed
 # Two things start the workflow when something it builds from changed
@@ -48,6 +55,10 @@ on:
         description: The TF2 version that was released (empty on a manual run of the caller)
         required: false
         type: string
+    secrets:
+      PLUGINS_CI_TOKEN:
+        description: A token with Actions write access to ETF2L/plugins, for the Test image workflow
+        required: false
   push:
     branches: [main]
     paths:
@@ -450,6 +461,23 @@ jobs:
           path: addons-${{ matrix.container }}.tar.gz
           if-no-files-found: error
           retention-days: 1
+
+  # Outside main it builds on what the run handed on: versions.json, and the
+  # TF2 image when the tf2 job built one.
+  mini:
+    name: Test image
+    needs: [update, tf2]
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/mini.yml
+    with:
+      ref: ${{ needs.tf2.outputs.commit }}
+      only-when-changed: true
+      versions-artifact: ${{ github.ref != 'refs/heads/main' && 'versions' || '' }}
+      tf2-image-artifact: ${{ needs.tf2.outputs.local-image == 'true' && 'tf2-image' || '' }}
+    secrets:
+      PLUGINS_CI_TOKEN: ${{ secrets.PLUGINS_CI_TOKEN }}
 
   publish:
     name: Publish the images

@@ -1,0 +1,303 @@
+#!/bin/bash
+# Copyright 2026 ETF2L Contributors, davenonymous
+#
+# tfmini: controls a TF2 server started by the mini server GitHub action (ETF2L/gameserver/mini).
+#
+#   tfmini [--name NAME] <command> [arguments]
+#
+#   wait [--timeout S]        wait until the server answers RCON with a map,
+#                             record the tables demo if the action asks for it
+#   rcon <command...>         run an RCON command and print the answer
+#   map <map> [--timeout S]   download the map if missing, change to it, wait
+#   plugin <file.smx...>      copy plugins in, reload or load them
+#   reset                     start a fresh container with the same settings
+#   logs                      print the server log
+#   stop                      remove the container
+#
+# The server is the one named NAME, else ${TFMINI_NAME} (set by the action to
+# the last started server). The action keeps its settings in
+# ${RUNNER_TEMP}/tfmini/NAME:
+#
+#   create-args     docker create arguments after --name, NUL separated
+#   port            game and RCON port
+#   rcon-password   RCON password
+#   timeout         default timeout of wait, in seconds
+#   maps            maps to keep across reset (extra-maps and tfmini map)
+#   files/          files copied into the server directory before start,
+#                   server-relative: the action's plugins and files, plugins
+#                   added with tfmini plugin and the maps saved by reset
+#   start.log       output of a background start (action input wait: false)
+#   start.status    its exit code, once it has ended
+#   record-tables   present if wait records a SourceTV demo once (action
+#                   input install-tools); the demo gives the --tables of
+#                   tfsourcetv and tfplayer
+#   tables.dem      that demo, kept across reset (same image, same tables)
+#   sv-lan          present if the action gave this server +sv_lan 1 (only
+#                   the job's first server with install-tools gets it)
+#
+# The internal command __start creates and starts the container from these
+# settings; the action and reset use it.
+
+set -euo pipefail
+
+SERVER_DIR=/home/tf2/server
+# uid and gid of the tf2 user in the image; copied files get this owner so that
+# the server can still write to the directories they land in.
+TF2_UID=1000
+MAP_TIMEOUT=120
+MAP_NAME_PATTERN='^[A-Za-z0-9_.-]+$'
+TABLES_DEMO=tfmini_tables
+
+fail() {
+  echo "tfmini: $*" >&2
+  exit 1
+}
+
+usage() {
+  sed -n '6,15p' "$0" | sed 's/^# \{0,1\}//' >&2
+  exit 2
+}
+
+# ------------------------------------------------------------ server state
+
+container_exists() {
+  docker container inspect "${NAME}" >/dev/null 2>&1
+}
+
+container_is_running() {
+  [ "$(docker container inspect --format '{{.State.Running}}' "${NAME}" 2>/dev/null)" = true ]
+}
+
+is_background_start_running() {
+  [ -e "${STATE}/start.log" ] && [ ! -e "${STATE}/start.status" ]
+}
+
+# A background start that is still pulling would create the container later.
+wait_for_background_start() {
+  while is_background_start_running; do
+    sleep 1
+  done
+}
+
+print_server_log() {
+  container_exists || return 0
+  echo "---- server log of ${NAME} ----" >&2
+  docker logs "${NAME}" >&2 2>&1 || true
+  echo "---- end of server log ----" >&2
+}
+
+fail_with_log() {
+  print_server_log
+  fail "$@"
+}
+
+rcon() {
+  docker exec "${NAME}" ./rcon -H 127.0.0.1 -p "$(<"${STATE}/port")" -P "$(<"${STATE}/rcon-password")" "$@"
+}
+
+# The map of the "map     : cp_badlands at: ..." line of status, empty while
+# the server does not answer.
+current_map() {
+  local status
+  status=$(rcon status 2>/dev/null) || return 0
+  awk '$1 == "map" && $2 == ":" { print $3; exit }' <<<"${status}"
+}
+
+# Copies a server-relative tree into the container, owned by the tf2 user.
+copy_tree_in() {
+  local tree=$1
+  [ -n "$(ls -A "${tree}")" ] || return 0
+  tar -C "${tree}" -c --owner="${TF2_UID}" --group="${TF2_UID}" --numeric-owner --mode='u+rwX,go+rX,go-w' . \
+    | docker cp - "${NAME}:${SERVER_DIR}"
+}
+
+parse_timeout_option() {
+  local default=$1
+  shift
+  [ "$#" -eq 0 ] && { echo "${default}"; return; }
+  [ "$#" -eq 2 ] && [ "$1" = --timeout ] && [[ "$2" =~ ^[0-9]+$ ]] || fail "expected [--timeout SECONDS], got: $*"
+  echo "$2"
+}
+
+# ---------------------------------------------------------------- commands
+
+cmd_start() {
+  [ "$#" -eq 0 ] || usage
+  ! container_exists || fail "a container named ${NAME} already exists"
+  local -a create_args
+  mapfile -d '' -t create_args <"${STATE}/create-args"
+  docker create --name "${NAME}" "${create_args[@]}" >/dev/null
+  copy_tree_in "${STATE}/files"
+  docker start "${NAME}" >/dev/null
+  echo "tfmini: started ${NAME}"
+}
+
+cmd_wait() {
+  local timeout deadline map
+  timeout=$(parse_timeout_option "$(<"${STATE}/timeout")" "$@")
+  deadline=$((SECONDS + timeout))
+  local background_running
+  while :; do
+    # Read once per pass: the background start may end between the checks.
+    background_running=false
+    is_background_start_running && background_running=true
+    if [ -e "${STATE}/start.status" ] && [ "$(<"${STATE}/start.status")" != 0 ]; then
+      cat "${STATE}/start.log" >&2
+      fail "the background start of ${NAME} failed"
+    fi
+    # Between docker create and docker start the container exists without running.
+    if [ "${background_running}" = false ] && container_exists && ! container_is_running; then
+      fail_with_log "${NAME} exited ($(docker container inspect --format '{{.State.ExitCode}}' "${NAME}"))"
+    fi
+    if [ "${background_running}" = false ] && ! container_exists; then
+      fail "no container named ${NAME}"
+    fi
+    map=$(current_map)
+    if [ -n "${map}" ]; then
+      echo "tfmini: ${NAME} is ready on ${map}"
+      record_tables_if_wanted
+      return
+    fi
+    [ "${SECONDS}" -lt "${deadline}" ] || fail_with_log "${NAME} not ready within ${timeout}s"
+    sleep 1
+  done
+}
+
+# Records a second of SourceTV demo and copies it out: a demo starts with the
+# send tables of the server's build, which tfsourcetv and tfplayer need.
+record_tables_if_wanted() {
+  [ -e "${STATE}/record-tables" ] && [ ! -e "${STATE}/tables.dem" ] || return 0
+  local answer
+  answer=$(rcon tv_record "${TABLES_DEMO}") || fail_with_log "no RCON answer while recording the tables demo"
+  [[ "${answer}" == *"Recording SourceTV demo"* ]] || fail_with_log "could not record the tables demo: ${answer}"
+  sleep 1
+  answer=$(rcon tv_stoprecord) || fail_with_log "no RCON answer while recording the tables demo"
+  [[ "${answer}" == *"Completed SourceTV demo"* ]] || fail_with_log "could not record the tables demo: ${answer}"
+  docker cp "${NAME}:${SERVER_DIR}/tf/${TABLES_DEMO}.dem" "${STATE}/tables.dem.part" >/dev/null || {
+    rm -f "${STATE}/tables.dem.part"
+    fail_with_log "could not copy the tables demo out of ${NAME}"
+  }
+  docker exec "${NAME}" rm -f "tf/${TABLES_DEMO}.dem"
+  mv "${STATE}/tables.dem.part" "${STATE}/tables.dem"
+  echo "tfmini: recorded the tables demo ${STATE}/tables.dem"
+}
+
+cmd_rcon() {
+  [ "$#" -gt 0 ] || usage
+  container_is_running || fail_with_log "${NAME} is not running"
+  rcon "$@"
+}
+
+cmd_map() {
+  [ "$#" -ge 1 ] || usage
+  local map=$1 timeout deadline maps_url target
+  shift
+  timeout=$(parse_timeout_option "${MAP_TIMEOUT}" "$@")
+  [[ "${map}" =~ ${MAP_NAME_PATTERN} ]] || fail "invalid map name '${map}'"
+  [[ "${map}" != *.bsp ]] || fail "give the map name without .bsp: ${map%.bsp}"
+  container_is_running || fail_with_log "${NAME} is not running"
+
+  target="tf/maps/${map}.bsp"
+  if ! docker exec "${NAME}" test -e "${target}"; then
+    maps_url="$(docker exec "${NAME}" printenv DOWNLOAD_URL)"
+    maps_url="${maps_url%/}/maps"
+    echo "tfmini: downloading ${maps_url}/${map}.bsp"
+    docker exec "${NAME}" sh -c 'wget -q -O "$1.part" "$2" && mv "$1.part" "$1" || { rm -f "$1.part"; exit 1; }' \
+      sh "${target}" "${maps_url}/${map}.bsp" || fail "could not download ${map} from ${maps_url}/${map}.bsp"
+  fi
+  grep -qxF "${map}" "${STATE}/maps" || echo "${map}" >>"${STATE}/maps"
+
+  rcon changelevel "${map}" >/dev/null
+  deadline=$((SECONDS + timeout))
+  until [ "$(current_map)" = "${map}" ]; do
+    container_is_running || fail_with_log "${NAME} exited while loading ${map}"
+    [ "${SECONDS}" -lt "${deadline}" ] || fail_with_log "${map} did not load within ${timeout}s"
+    sleep 1
+  done
+  echo "tfmini: ${NAME} is on ${map}"
+}
+
+cmd_plugin() {
+  [ "$#" -gt 0 ] || usage
+  local file staged=${STATE}/files/tf/addons/sourcemod/plugins
+  for file in "$@"; do
+    [ -f "${file}" ] || fail "no such file: ${file}"
+    [[ "${file}" == *.smx ]] || fail "not a .smx file: ${file}"
+  done
+  container_is_running || fail_with_log "${NAME} is not running"
+
+  local tree
+  tree=$(mktemp -d "${STATE}/plugin.XXXXXX")
+  mkdir -p "${tree}/tf/addons/sourcemod/plugins" "${staged}"
+  cp "$@" "${tree}/tf/addons/sourcemod/plugins/"
+  cp "$@" "${staged}/"
+  copy_tree_in "${tree}"
+  rm -rf "${tree}"
+
+  local plugin answer
+  for file in "$@"; do
+    plugin=$(basename "${file}" .smx)
+    answer=$(rcon sm plugins reload "${plugin}")
+    [[ "${answer}" != *"is not loaded."* ]] || answer=$(rcon sm plugins load "${plugin}")
+    echo "${answer}"
+    [[ "${answer}" == *successfully* ]] || fail "SourceMod could not load ${plugin}"
+  done
+}
+
+cmd_reset() {
+  [ "$#" -eq 0 ] || usage
+  local map
+  wait_for_background_start
+  if container_exists; then
+    mkdir -p "${STATE}/files/tf/maps"
+    while read -r map; do
+      [ -n "${map}" ] && [ ! -e "${STATE}/files/tf/maps/${map}.bsp" ] || continue
+      docker cp "${NAME}:${SERVER_DIR}/tf/maps/${map}.bsp" "${STATE}/files/tf/maps/${map}.bsp" \
+        || fail "could not save ${map} from ${NAME}"
+    done <"${STATE}/maps"
+    docker rm -f "${NAME}" >/dev/null
+  fi
+  rm -f "${STATE}/start.status" "${STATE}/start.log"
+  cmd_start
+  cmd_wait
+}
+
+cmd_logs() {
+  [ "$#" -eq 0 ] || usage
+  container_exists || fail "no container named ${NAME}"
+  docker logs "${NAME}" 2>&1
+}
+
+cmd_stop() {
+  [ "$#" -eq 0 ] || usage
+  wait_for_background_start
+  docker rm -f "${NAME}" >/dev/null
+  echo "tfmini: removed ${NAME}"
+}
+
+# -------------------------------------------------------------------- main
+
+NAME=${TFMINI_NAME:-}
+if [ "${1:-}" = --name ]; then
+  [ "$#" -ge 2 ] || usage
+  NAME=$2
+  shift 2
+fi
+[ "$#" -ge 1 ] || usage
+[ -n "${NAME}" ] || fail "no server: give --name or run the mini server action first"
+STATE="${RUNNER_TEMP:?tfmini runs inside GitHub Actions only}/tfmini/${NAME}"
+[ -d "${STATE}" ] || fail "no server named ${NAME} was started by the mini server action"
+
+command=$1
+shift
+case "${command}" in
+  __start) cmd_start "$@" ;;
+  wait) cmd_wait "$@" ;;
+  rcon) cmd_rcon "$@" ;;
+  map) cmd_map "$@" ;;
+  plugin) cmd_plugin "$@" ;;
+  reset) cmd_reset "$@" ;;
+  logs) cmd_logs "$@" ;;
+  stop) cmd_stop "$@" ;;
+  *) usage ;;
+esac

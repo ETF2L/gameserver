@@ -1,0 +1,365 @@
+# Copyright 2026 ETF2L Contributors, davenonymous
+#
+# Starts a container of the mini image (ghcr.io/etf2l/gameserver:mini) on the
+# runner's host network and waits until it has loaded its map. Puts tfmini (action/tfmini) on the PATH to
+# control the server in later steps, and by default the tools of
+# davenonymous/tf-demo-parser-cpp (tfdemo, tfplayer, tfsourcetv) with a demo
+# that gives them the server's send tables. GitHub-hosted Linux x64 runners
+# only.
+# Documentation: README.md
+name: ETF2L mini server
+description: Start a Team Fortress 2 dedicated server with SourceMod for tests and control it with tfmini
+author: ETF2L
+branding:
+  icon: server
+  color: orange
+
+inputs:
+  image:
+    description: Image to start
+    default: ghcr.io/etf2l/gameserver:mini
+  name:
+    description: Container name; tfmini selects servers by it
+    default: tf2
+  map:
+    description: Start map
+    default: cp_badlands
+  maxplayers:
+    description: Player slots
+    default: "24"
+  args:
+    description: Further command line, split at spaces
+    default: +sv_pure 1
+  extra-maps:
+    description: Maps to download before the server starts, without .bsp, separated by spaces or commas (EXTRA_MAPS)
+    default: ""
+  plugins:
+    description: Globs of .smx files, separated by spaces or lines, copied to tf/addons/sourcemod/plugins before start
+    default: ""
+  files:
+    description: Lines "host path => server path" (relative to /home/tf2/server), copied before start
+    default: ""
+  env:
+    description: Further environment variables, one VAR=value per line
+    default: ""
+  volumes:
+    description: Lines "host path => container path" bind-mounted into the server; a missing host directory is created with mode 1777
+    default: ""
+  rcon-password:
+    description: RCON password; empty for a random one, masked in the log
+    default: ""
+  port:
+    description: Game and RCON port (PORT)
+    default: "27015"
+  client-port:
+    description: Client port (CLIENT_PORT)
+    default: "27016"
+  steam-port:
+    description: Steam port (STEAM_PORT)
+    default: "27018"
+  stv-port:
+    description: SourceTV port (STV_PORT)
+    default: "27020"
+  wait:
+    description: "true: return when the server is ready; false: start in the background, call tfmini wait later"
+    default: "true"
+  timeout:
+    description: Seconds until the server must be ready, for the action and tfmini wait
+    default: "300"
+  install-tools:
+    description: "Install tf-demo-parser-cpp (tfdemo, tfplayer, tfsourcetv): true for the latest release, a version such as 1.3.0, or false"
+    default: "true"
+
+outputs:
+  container:
+    description: Container name
+    value: ${{ steps.setup.outputs.container }}
+  rcon-password:
+    description: RCON password
+    value: ${{ steps.setup.outputs.rcon-password }}
+  host:
+    description: Address of the server (127.0.0.1)
+    value: ${{ steps.setup.outputs.host }}
+  port:
+    description: Game and RCON port
+    value: ${{ steps.setup.outputs.port }}
+  client-port:
+    description: Client port
+    value: ${{ steps.setup.outputs.client-port }}
+  steam-port:
+    description: Steam port
+    value: ${{ steps.setup.outputs.steam-port }}
+  stv-port:
+    description: SourceTV port
+    value: ${{ steps.setup.outputs.stv-port }}
+  address:
+    description: The runner's own IPv4 address, for tfsourcetv and tfplayer (the server ignores their packets from 127.0.0.1)
+    value: ${{ steps.setup.outputs.address }}
+  tables:
+    description: Path of a SourceTV demo with the server's send tables, for --tables (empty with install-tools false)
+    value: ${{ steps.setup.outputs.tables }}
+  tools-version:
+    description: Installed tf-demo-parser-cpp version (empty with install-tools false)
+    value: ${{ steps.tools.outputs.version }}
+  tools-path:
+    description: Install prefix of tf-demo-parser-cpp (bin, include, lib, share); empty with install-tools false
+    value: ${{ steps.tools.outputs.path }}
+
+runs:
+  using: composite
+  steps:
+    - name: Check the runner
+      shell: bash
+      env:
+        RUNNER_OS_NAME: ${{ runner.os }}
+        RUNNER_ARCH_NAME: ${{ runner.arch }}
+      run: |
+        if [ "${RUNNER_OS_NAME}" != Linux ] || [ "${RUNNER_ARCH_NAME}" != X64 ] || [ -e /.dockerenv ]; then
+          echo "::error::the mini server runs on GitHub-hosted Linux x64 runners only, not in container jobs (this is ${RUNNER_OS_NAME} ${RUNNER_ARCH_NAME})"
+          exit 1
+        fi
+
+    # Parses the inputs into the settings tfmini reads from
+    # ${RUNNER_TEMP}/tfmini/<name> (see action/tfmini) and copies the plugins
+    # and files there.
+    - name: Prepare the server settings
+      id: setup
+      shell: bash
+      env:
+        IN_IMAGE: ${{ inputs.image }}
+        IN_NAME: ${{ inputs.name }}
+        IN_MAP: ${{ inputs.map }}
+        IN_MAXPLAYERS: ${{ inputs.maxplayers }}
+        IN_ARGS: ${{ inputs.args }}
+        IN_EXTRA_MAPS: ${{ inputs.extra-maps }}
+        IN_PLUGINS: ${{ inputs.plugins }}
+        IN_FILES: ${{ inputs.files }}
+        IN_ENV: ${{ inputs.env }}
+        IN_VOLUMES: ${{ inputs.volumes }}
+        IN_RCON_PASSWORD: ${{ inputs.rcon-password }}
+        IN_PORT: ${{ inputs.port }}
+        IN_CLIENT_PORT: ${{ inputs.client-port }}
+        IN_STEAM_PORT: ${{ inputs.steam-port }}
+        IN_STV_PORT: ${{ inputs.stv-port }}
+        IN_WAIT: ${{ inputs.wait }}
+        IN_TIMEOUT: ${{ inputs.timeout }}
+        IN_TOOLS: ${{ inputs.install-tools }}
+      run: |
+        set -euo pipefail
+        fail() { echo "::error::mini server: $*"; exit 1; }
+        trim() { local s=$1; s=${s#"${s%%[![:space:]]*}"}; s=${s%"${s##*[![:space:]]}"}; printf '%s' "${s}"; }
+
+        [[ "${IN_NAME}" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]] || fail "invalid name '${IN_NAME}'"
+        [[ "${IN_MAP}" =~ ^[A-Za-z0-9_.-]+$ ]] || fail "invalid map '${IN_MAP}'"
+        [[ "${IN_MAXPLAYERS}" =~ ^[0-9]+$ ]] || fail "maxplayers is not a number: '${IN_MAXPLAYERS}'"
+        [[ "${IN_TIMEOUT}" =~ ^[0-9]+$ ]] || fail "timeout is not a number: '${IN_TIMEOUT}'"
+        [[ "${IN_WAIT}" =~ ^(true|false)$ ]] || fail "wait must be true or false, not '${IN_WAIT}'"
+        [[ "${IN_TOOLS}" =~ ^(true|false|v?[0-9]+(\.[0-9]+)*)$ ]] \
+          || fail "install-tools must be true, false or a version, not '${IN_TOOLS}'"
+        for port in "${IN_PORT}" "${IN_CLIENT_PORT}" "${IN_STEAM_PORT}" "${IN_STV_PORT}"; do
+          [[ "${port}" =~ ^[0-9]+$ ]] && [ "${port}" -ge 1 ] && [ "${port}" -le 65535 ] || fail "invalid port '${port}'"
+        done
+
+        state="${RUNNER_TEMP}/tfmini/${IN_NAME}"
+        [ ! -e "${state}" ] || fail "a server named ${IN_NAME} was already started in this job; give each server its own name"
+        mkdir -p "${state}/files"
+
+        password=${IN_RCON_PASSWORD}
+        [ -n "${password}" ] || password=$(openssl rand -hex 16)
+        echo "::add-mask::${password}"
+
+        # docker create arguments: the user's env first, then the managed ones.
+        create_args=(--network host)
+        while IFS= read -r line; do
+          line=$(trim "${line}")
+          [ -n "${line}" ] || continue
+          [[ "${line}" =~ ^[A-Za-z_][A-Za-z0-9_]*= ]] || fail "env line is not VAR=value: '${line}'"
+          case "${line%%=*}" in
+            PORT|CLIENT_PORT|STEAM_PORT|STV_PORT|RCON_PASSWORD|EXTRA_MAPS)
+              fail "set ${line%%=*} with its own input, not with env" ;;
+          esac
+          create_args+=(-e "${line}")
+        done <<<"${IN_ENV}"
+        # Bind mounts, for example a directory several servers share. The
+        # server runs as uid 1000, the runner as another user: a host
+        # directory the action creates is writable for everyone.
+        while IFS= read -r line; do
+          line=$(trim "${line}")
+          [ -n "${line}" ] || continue
+          [[ "${line}" == *" => "* ]] || fail "volumes line is not 'host path => container path': '${line}'"
+          host_path=$(trim "${line%% => *}")
+          container_path=$(trim "${line#* => }")
+          [[ "${container_path}" == /* && "${container_path}/" != */../* ]] \
+            || fail "volumes: the container path must be absolute without '..': '${container_path}'"
+          [[ "${host_path}${container_path}" != *:* ]] || fail "volumes: paths must not contain ':': '${line}'"
+          if [ ! -e "${host_path}" ]; then
+            mkdir -p "${host_path}" && chmod 1777 "${host_path}" || fail "volumes: cannot create '${host_path}'"
+          fi
+          create_args+=(-v "$(realpath "${host_path}"):${container_path}")
+        done <<<"${IN_VOLUMES}"
+        create_args+=(
+          -e "PORT=${IN_PORT}" -e "CLIENT_PORT=${IN_CLIENT_PORT}"
+          -e "STEAM_PORT=${IN_STEAM_PORT}" -e "STV_PORT=${IN_STV_PORT}"
+          -e "RCON_PASSWORD=${password}" -e "EXTRA_MAPS=${IN_EXTRA_MAPS}"
+          "${IN_IMAGE}"
+        )
+        # The tools need SourceTV from the first map on (for the tables demo),
+        # unthrottled, and a LAN server; first, so that args can override them.
+        # With sv_lan 1 the engine opens a LAN discovery socket on 26900 and
+        # would fall back to 26901 and up, but the base image's -strictportbind makes
+        # that fallback fatal (engine/net_ws.cpp NET_OpenSockets), so a second
+        # such server quits. Setting sv_lan later only takes effect on the next
+        # map, with a Steam restart. Only the job's first server gets it,
+        # marked by sv-lan in its state directory.
+        if [ "${IN_TOOLS}" != false ]; then
+          create_args+=(+tv_enable 1 +tv_maxrate 0)
+          if compgen -G "${RUNNER_TEMP}/tfmini/*/sv-lan" >/dev/null; then
+            echo "::notice::mini server: ${IN_NAME} runs without sv_lan 1 (only one server per runner can have it); tfplayer cannot join it"
+          else
+            create_args+=(+sv_lan 1)
+            : >"${state}/sv-lan"
+          fi
+          : >"${state}/record-tables"
+          tables="${state}/tables.dem"
+        else
+          tables=""
+        fi
+        read -ra server_args <<<"${IN_ARGS}"
+        create_args+=("${server_args[@]}" +map "${IN_MAP}" +maxplayers "${IN_MAXPLAYERS}")
+        printf '%s\0' "${create_args[@]}" >"${state}/create-args"
+
+        printf '%s' "${IN_PORT}" >"${state}/port"
+        printf '%s' "${password}" >"${state}/rcon-password"
+        printf '%s' "${IN_TIMEOUT}" >"${state}/timeout"
+        : >"${state}/maps"
+        read -ra extra_maps <<<"${IN_EXTRA_MAPS//,/ }"
+        for map in "${extra_maps[@]}"; do
+          echo "${map}" >>"${state}/maps"
+        done
+
+        plugins_dir="${state}/files/tf/addons/sourcemod/plugins"
+        shopt -s nullglob
+        read -ra plugin_globs -d '' <<<"${IN_PLUGINS}" || true
+        for pattern in "${plugin_globs[@]}"; do
+          matches=(${pattern})
+          [ "${#matches[@]}" -gt 0 ] || fail "plugins: nothing matches '${pattern}'"
+          mkdir -p "${plugins_dir}"
+          for plugin in "${matches[@]}"; do
+            [[ "${plugin}" == *.smx ]] && [ -f "${plugin}" ] || fail "plugins: not a .smx file: '${plugin}'"
+            cp "${plugin}" "${plugins_dir}/"
+          done
+        done
+        shopt -u nullglob
+
+        while IFS= read -r line; do
+          line=$(trim "${line}")
+          [ -n "${line}" ] || continue
+          [[ "${line}" == *" => "* ]] || fail "files line is not 'host path => server path': '${line}'"
+          source_path=$(trim "${line%% => *}")
+          target_path=$(trim "${line#* => }")
+          [ -e "${source_path}" ] || fail "files: no such file or directory: '${source_path}'"
+          [[ "${target_path}" != /* && "/${target_path}/" != */../* && -n "${target_path}" ]] \
+            || fail "files: the server path must be relative to /home/tf2/server without '..': '${target_path}'"
+          mkdir -p "$(dirname "${state}/files/${target_path}")"
+          cp -R "${source_path}" "${state}/files/${target_path}"
+        done <<<"${IN_FILES}"
+
+        echo "${GITHUB_ACTION_PATH}/action" >>"${GITHUB_PATH}"
+        echo "TFMINI_NAME=${IN_NAME}" >>"${GITHUB_ENV}"
+        {
+          echo "container=${IN_NAME}"
+          echo "rcon-password=${password}"
+          echo "host=127.0.0.1"
+          echo "port=${IN_PORT}"
+          echo "client-port=${IN_CLIENT_PORT}"
+          echo "steam-port=${IN_STEAM_PORT}"
+          echo "stv-port=${IN_STV_PORT}"
+          echo "address=$(hostname -I | awk '{ print $1 }')"
+          echo "tables=${tables}"
+        } >>"${GITHUB_OUTPUT}"
+
+    - name: Install tf-demo-parser-cpp
+      id: tools
+      if: inputs.install-tools != 'false'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        IN_TOOLS: ${{ inputs.install-tools }}
+      run: |
+        set -euo pipefail
+        fail() { echo "::error::mini server: $*"; exit 1; }
+        repo=davenonymous/tf-demo-parser-cpp
+        if [ "${IN_TOOLS}" = true ]; then
+          tag=$(gh release view --repo "${repo}" --json tagName --jq .tagName) \
+            || fail "could not find the latest release of ${repo}"
+        else
+          tag="v${IN_TOOLS#v}"
+        fi
+        version=${tag#v}
+        prefix="${RUNNER_TEMP}/tf-demo-parser-cpp"
+        echo "version=${version}" >>"${GITHUB_OUTPUT}"
+        echo "path=${prefix}" >>"${GITHUB_OUTPUT}"
+        # A second server in the same job finds the tools installed.
+        if [ "$(cat "${prefix}/.version" 2>/dev/null)" = "${version}" ]; then
+          echo "tf-demo-parser-cpp ${version} is already installed"
+          exit 0
+        fi
+
+        archive="tf-demo-parser-cpp-${version}-linux-x86_64.tar.gz"
+        download="${RUNNER_TEMP}/tf-demo-parser-cpp-download"
+        rm -rf "${download}" "${prefix}"
+        mkdir -p "${download}" "${prefix}"
+        gh release download "${tag}" --repo "${repo}" --dir "${download}" --pattern "${archive}" --pattern SHA256SUMS \
+          || fail "could not download ${archive} of ${repo} ${tag}"
+        (cd "${download}" && grep "  ${archive}\$" SHA256SUMS | sha256sum --check --strict -) \
+          || fail "${archive} does not match the SHA256SUMS of ${repo} ${tag}"
+        tar -xzf "${download}/${archive}" -C "${prefix}" --strip-components=1
+        rm -rf "${download}"
+
+        for tool in "${prefix}"/bin/*; do
+          "${tool}" --help >/dev/null 2>"${prefix}/.error" || {
+            cat "${prefix}/.error"
+            fail "$(basename "${tool}") of tf-demo-parser-cpp ${version} does not run on this runner (needs a newer glibc?); use ubuntu-24.04 or later, or install-tools: false"
+          }
+        done
+        rm -f "${prefix}/.error"
+        printf '%s' "${version}" >"${prefix}/.version"
+        echo "${prefix}/bin" >>"${GITHUB_PATH}"
+        echo "tf-demo-parser-cpp ${version}: $(ls "${prefix}/bin" | tr '\n' ' ')"
+
+    - name: Start the server
+      shell: bash
+      env:
+        TFMINI: ${{ github.action_path }}/action/tfmini
+        TFMINI_NAME: ${{ inputs.name }}
+        IN_WAIT: ${{ inputs.wait }}
+      run: |
+        set -euo pipefail
+        if [ "${IN_WAIT}" = true ]; then
+          "${TFMINI}" __start
+          "${TFMINI}" wait
+          exit 0
+        fi
+        # In the background, the pull and boot overlap with the next steps;
+        # tfmini wait reports how it ended.
+        state="${RUNNER_TEMP}/tfmini/${TFMINI_NAME}"
+        : >"${state}/start.log"
+        nohup bash -c '"$1" __start >"$2/start.log" 2>&1; echo $? >"$2/start.status.part"; mv "$2/start.status.part" "$2/start.status"' \
+          bash "${TFMINI}" "${state}" >/dev/null 2>&1 &
+        echo "tfmini: starting ${TFMINI_NAME} in the background; run tfmini wait before using it"
+
+    - name: Save the server log
+      if: failure() && inputs.wait == 'true'
+      shell: bash
+      env:
+        TFMINI: ${{ github.action_path }}/action/tfmini
+        TFMINI_NAME: ${{ inputs.name }}
+      run: '"${TFMINI}" logs >"${RUNNER_TEMP}/tfmini/${TFMINI_NAME}/server.log" 2>/dev/null || true'
+
+    - name: Upload the server log
+      if: failure() && inputs.wait == 'true'
+      uses: actions/upload-artifact@v4
+      with:
+        name: tf2-server-${{ inputs.name }}.log
+        path: ${{ runner.temp }}/tfmini/${{ inputs.name }}/server.log
+        if-no-files-found: ignore

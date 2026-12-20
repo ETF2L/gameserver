@@ -13,6 +13,7 @@ builds too.
 
 - [Using an image](#using-an-image)
 - [Building on the TF2 images](#building-on-the-tf2-images)
+- [The test image](#the-test-image)
 - [Using an archive](#using-an-archive)
 - [What a container holds](#what-a-container-holds)
 - [servers.yml](#serversyml)
@@ -94,6 +95,61 @@ base. For the large VPK files of `tf/tf2_misc` and `hl2/hl2_misc` that is a rewr
 with the changed entries, instead of every chunk Valve rewrote: about 140 MB to pull instead of about 1.3 GB for a
 typical update. Once the update would pass 1 GB, the base is built anew from the current TF2 build, and the next
 pull of an image takes the whole base again.
+
+## The test image
+
+`ghcr.io/etf2l/gameserver:mini` is a TF2 server for automated tests: CI jobs that start a real TF2 server, run a
+SourceMod plugin or a test client against it, and throw it away. It is not a container of `servers.yml` and holds no
+plugins of the ETF2L.
+
+Do not use the test image for servers intended for playing the game. It is missing a lot of things required for real
+clients to work without issues. It is only useful for headless testing.
+
+It is the TF2 image `ghcr.io/etf2l/tf2` with Metamod:Source and SourceMod added, at the versions `versions.json`
+pins, and without the files a dedicated server does not need: model render data, shaders and unused bot navigation
+meshes. It adds two maps and can download more when the container starts.
+
+|                            | `ghcr.io/etf2l/tf2` | `ghcr.io/etf2l/gameserver:mini`                      |
+|----------------------------|---------------------|------------------------------------------------------|
+| Download size (compressed) | 1.4 GiB             | 0.47 GiB (zstd)                                      |
+| Size on disk (unpacked)    | 3.42 GB             | 1.36 GB                                              |
+| Maps                       | `cp_badlands`       | `cp_badlands`, `koth_product_final`, `pl_bloodwater` |
+| Entrypoint                 | `./entrypoint.sh`   | `./mini-entrypoint.sh`, downloads maps and then runs `./entrypoint.sh` |
+| SourceMod                  | None                | Metamod:Source and SourceMod with the plugins of their release |
+| `./rcon`                   | None                | `./rcon -H 127.0.0.1 -p 27015 -P <password> <command>` |
+| `wget`                     | None                | Installed                                            |
+| Image layers               | Many                | One                                                  |
+
+Everything else works as in the TF2 image: environment variables, command line, ports, paths, healthcheck (see
+[Using an image](#using-an-image)). The `tf2_misc` and `hl2_misc` game archives are replaced by loose files under
+`tf/` and `hl2/`. The image is the 32-bit server; its layer is zstd-compressed, so pulling it needs Docker 23 or
+newer. As it is a single layer, every new build is pulled whole.
+
+```
+docker run -d --name tf2 -p 27015:27015/udp -p 27015:27015/tcp ghcr.io/etf2l/gameserver:mini
+docker inspect --format '{{.State.Health.Status}}' tf2    # "healthy" once the map is loaded
+docker rm -f tf2
+```
+
+| Tag | Meaning |
+|---|---|
+| `mini` | The latest build. |
+| `mini-<TF2 version>.<n>` | One build, such as `mini-11345174.1`, for pinning. `<n>` counts the builds for that TF2 version: a new SourceMod or Metamod:Source build gives the next one. |
+
+`EXTRA_MAPS` names maps to download before the server starts, without `.bsp`, separated by spaces or commas
+(`EXTRA_MAPS="cp_sunshine,koth_viaduct"`). They come from `${DOWNLOAD_URL}/maps/<map>.bsp` and go to
+`/home/tf2/server/tf/maps/`; a map already there is not downloaded again, and a map that cannot be downloaded stops
+the container.
+
+In GitHub Actions, the action in [mini/](mini/README.md) starts the image, waits until the server is ready and
+installs `tfmini` to control it:
+
+```yaml
+- uses: ETF2L/gameserver/mini@<commit or release>
+  with:
+    plugins: build/*.smx
+- run: tfmini rcon sm plugins list
+```
 
 ## Using an archive
 
@@ -213,9 +269,19 @@ flowchart TD
 
 So the history of `versions.json` and `containers/` is the history of what the images held.
 
+**The test image.** After the TF2 images, the same run looks at [the test image](#the-test-image): when the TF2
+image, SourceMod, Metamod:Source or the files of `mini/` differ from what the published image was built from, the
+Test image workflow builds it, runs [mini/smoke.sh](mini/smoke.sh) and the tests of its action against it, and only
+then pushes it as `mini-<TF2 version>.<n>` and `mini`. It then starts the CI of
+[ETF2L/plugins](https://github.com/ETF2L/plugins) with the TF2 version, so the plugins' end-to-end tests run on the
+new image; that start needs the repository secret `PLUGINS_CI_TOKEN`, a token with Actions write access to
+ETF2L/plugins. The containers do not wait for the test image, and their release does not depend on it. A push to
+`main` that changes `mini/` and a manual run of the Test image workflow build the image in any case.
+
 **Trying a change first.** A manual run of the Update workflow on another branch than `main` does all of the above
-except publishing: it does not upload the index, commits nothing, pushes no image and creates no release. Its jobs
-hand `versions.json`, the locks and, when the TF2 images were due, a TF2 image built for the run on as artifacts.
+except publishing: it does not upload the index, commits nothing, pushes no image, creates no release and does not
+start the plugins' CI. Its jobs hand `versions.json`, the locks and, when the TF2 images were due, a TF2 image built
+for the run on as artifacts. The test image is always built and tested in such a run.
 
 ## Building locally
 
@@ -241,6 +307,15 @@ scripts/build.sh match --tf2-image etf2l-local/tf2 --tag gameserver:match
 Without `--push`, `scripts/build-tf2.sh` leaves `versions.json` as it is. [scripts/tf2-delta.pl](scripts/tf2-delta.pl)
 runs in the TF2 base image; to run it elsewhere it needs Perl 5.36 or newer with Object::Pad, Feature::Compat::Try,
 Readonly and Getopt::Pad (`--help` describes it).
+
+The test image is built on the TF2 image `versions.json` pins, or on a local one, and loaded into the local docker:
+
+```sh
+docker pull "$(jq -r .tf2_image.image versions.json)"   # the smoke test compares the image with it
+mini/build.sh                               # loads etf2l-local/mini
+mini/smoke.sh                               # starts it on the ports 27215 to 27220 and loads every map
+mini/build.sh --tf2-image etf2l-local/tf2   # on a TF2 image built with scripts/build-tf2.sh
+```
 
 `scripts/update.sh` locks against the index file it is given, such as one built with
 `smpkg index build index/sources.yml --out index.json`. Both scripts take `--smpkg PATH` to use a local smpkg program

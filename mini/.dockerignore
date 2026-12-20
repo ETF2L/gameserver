@@ -1,0 +1,6 @@
+# Copyright 2026 ETF2L Contributors, davenonymous
+# mini/Dockerfile is built with mini/ as its context and needs only these.
+*
+!strip-vpks.py
+!mini-entrypoint.sh
+!rcon
