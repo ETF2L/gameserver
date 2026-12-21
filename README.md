@@ -6,8 +6,8 @@
 
 TF2 servers for ETF2L, ready to run: Docker images and archives of `tf/addons/` with the latest SourceMod and
 Metamod:Source of the 1.12 branch and the plugins and extensions a kind of server needs. The plugins are installed and
-kept current by [smpkg](https://github.com/ETF2L/sm-pkg) from the ETF2L's package index, which this repository
-builds too.
+kept current by [smpkg](https://github.com/ETF2L/sm-pkg) from the ETF2L's
+[package index](https://github.com/ETF2L/sm-pkg-index).
 
 ## Contents
 
@@ -212,23 +212,27 @@ containers:
 
 ## The package index
 
-`index/sources.yml` lists the repositories of the ETF2L's package index. The Update workflow builds `index.json`
-from it and publishes it on the release [`index`](https://github.com/ETF2L/gameserver/releases/tag/index), where the
-default source of every smpkg installation points. smpkg's
-[package-index.md](https://github.com/ETF2L/sm-pkg/blob/main/docs/package-index.md) describes the file and how to
-add a project.
+The ETF2L's package index lives in [ETF2L/sm-pkg-index](https://github.com/ETF2L/sm-pkg-index), whose README
+describes how to propose a project. Its Index workflow publishes `index.json` there and then starts the Update
+workflow of this repository, which locks every container against the new index. The containers' servers read the
+index from `https://github.com/ETF2L/sm-pkg-index/releases/download/index/index.json`.
+
+smpkg v1.0.0 and the images and archives published before the index moved read it from this repository's release
+[`index`](https://github.com/ETF2L/gameserver/releases/tag/index) instead. The Update workflow copies every new index
+there, so these servers keep getting updates.
 
 ## How it updates
 
-Nobody has to publish a new server by hand. When anything new appears upstream (a plugin release, a SourceMod or
+Nobody has to publish a new server by hand. When anything new appears upstream (a new package index, a SourceMod or
 Metamod build, a TF2 update), a workflow builds new servers, tests them and publishes them. Changes to this
 repository go through the same path right away.
 
-**Watching for changes.** The workflow first rebuilds the package index from the plugin repositories it follows, so
-servers running smpkg see new plugin releases even before any image is rebuilt. It then pins the newest versions of
-everything a server is made of and commits them. Because every change is a commit, the repository's history is also
-the history of what each server contained. When TF2 was updated, or what the TF2 images are built from changed, it
-builds and pushes new TF2 images and commits their pins as well.
+**Watching for changes.** A plugin release reaches the [package index](https://github.com/ETF2L/sm-pkg-index) first, so
+servers running smpkg see it even before any image is rebuilt; the index then starts this workflow. The workflow copies
+the index to this repository's release `index` when it changed, then pins the newest versions of everything a server is
+made of and commits them. Because every change is a commit, the repository's history is also the history of what each
+server contained. When TF2 was updated, or what the TF2 images are built from changed, it builds and pushes new TF2
+images and commits their pins as well.
 
 **Testing before publishing.** A server that builds is not necessarily a server that works: a plugin can fail to
 load against a new SourceMod, or an extension can break after a TF2 update. So every container is started for real,
@@ -242,11 +246,11 @@ and tests again.
 
 ```mermaid
 flowchart TD
-    trigger([Upstream change, push or manual run]) --> index[Build the index]
-    index --> indexChanged{Index changed?}
-    indexChanged -- yes --> publishIndex[Upload index.json to the release 'index']
+    trigger([New index, upstream change, push or manual run]) --> index[Fetch the index of ETF2L/sm-pkg-index]
+    index --> indexChanged{Copy in the release 'index' out of date?}
+    indexChanged -- yes --> copyIndex[Upload index.json to the release 'index']
     indexChanged -- no --> update
-    publishIndex --> update[scripts/update.sh: versions.json and the locks]
+    copyIndex --> update[scripts/update.sh: versions.json and the locks]
     update --> changed{Anything changed?}
     changed -- yes --> commit[Commit to main]
     changed -- no --> decide
@@ -279,7 +283,7 @@ ETF2L/plugins. The containers do not wait for the test image, and their release 
 `main` that changes `mini/` and a manual run of the Test image workflow build the image in any case.
 
 **Trying a change first.** A manual run of the Update workflow on another branch than `main` does all of the above
-except publishing: it does not upload the index, commits nothing, pushes no image, creates no release and does not
+except publishing: it does not copy the index, commits nothing, pushes no image, creates no release and does not
 start the plugins' CI. Its jobs hand `versions.json`, the locks and, when the TF2 images were due, a TF2 image built
 for the run on as artifacts. The test image is always built and tested in such a run.
 
@@ -317,9 +321,10 @@ mini/smoke.sh                               # starts it on the ports 27215 to 27
 mini/build.sh --tf2-image etf2l-local/tf2   # on a TF2 image built with scripts/build-tf2.sh
 ```
 
-`scripts/update.sh` locks against the index file it is given, such as one built with
-`smpkg index build index/sources.yml --out index.json`. Both scripts take `--smpkg PATH` to use a local smpkg program
-instead of the released one. `build/` holds the build folders.
+`scripts/update.sh` locks against the index file it is given, such as the published one (`curl -fsSLO
+https://github.com/ETF2L/sm-pkg-index/releases/download/index/index.json`) or one built with `smpkg index build
+sources.yml --out index.json` in a checkout of ETF2L/sm-pkg-index. Both scripts take `--smpkg PATH` to use a local smpkg
+program instead of the released one. `build/` holds the build folders.
 
 ## License
 

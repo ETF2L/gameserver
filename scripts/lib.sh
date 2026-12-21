@@ -3,7 +3,7 @@
 # Shared by update.sh, build.sh and check-server.sh; sourced, not run.
 
 # The URL every container's servers read the index from.
-INDEX_URL=https://github.com/ETF2L/gameserver/releases/download/index/index.json
+INDEX_URL=https://github.com/ETF2L/sm-pkg-index/releases/download/index/index.json
 
 die() {
 	echo "${0##*/}: $*" >&2
