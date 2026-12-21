@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-21T10:57:34Z",
+	"generated": "2026-12-21T11:31:46Z",
 	"os": "linux",
 	"packages": {
 		"alliedmodders/steamworks": {
@@ -2029,26 +2029,44 @@
 		"etf2l/sm-tf2-director": {
 			"assets": [
 				{
-					"name": "sm-tf2-director-v1.0.0-linux.tar.gz",
-					"sha256": "9cb8c639d16c82fe3a994b2a3b78fa0ac01e8d6fa757cd888fcb5812dc08cc22",
-					"size": 1541060,
-					"url": "https://github.com/ETF2L/sm-tf2-director/releases/download/v1.0.0/sm-tf2-director-v1.0.0-linux.tar.gz"
+					"name": "sm-tf2-director-v1.1.0-linux.tar.gz",
+					"sha256": "a1841b9c1784a334727db609afee9d5ca89cf192c9ebb52aaf7c0aa9006e3f16",
+					"size": 1538648,
+					"url": "https://github.com/ETF2L/sm-tf2-director/releases/download/v1.1.0/sm-tf2-director-v1.1.0-linux.tar.gz"
 				}
 			],
 			"depends": [],
 			"files": [
 				{
-					"archive_path": "addons/sourcemod/scripting/include/tf2director.inc",
-					"asset": "sm-tf2-director-v1.0.0-linux.tar.gz",
-					"kind": "include",
+					"archive_path": "addons/sourcemod/extensions/x64/tf2director.ext.2.tf2.so",
+					"asset": "sm-tf2-director-v1.1.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/x64/tf2director.ext.2.tf2.so",
+					"sha256": "fe94d16d255d9bd3bb9834f4dd725b37276dc1f0f21514dc1e5754b4aeccbd30",
+					"size": 2082088
+				},
+				{
+					"archive_path": "addons/sourcemod/extensions/tf2director.ext.2.tf2.so",
+					"asset": "sm-tf2-director-v1.1.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/tf2director.ext.2.tf2.so",
+					"sha256": "8e470c7873deb6e5265aa4ad65e490db4c55383cb17d4e280faf483c2eda21af",
+					"size": 2114044
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/tf2director/GPLv3.txt",
+					"asset": "sm-tf2-director-v1.1.0-linux.tar.gz",
+					"kind": "license",
 					"os": "any",
-					"path": "addons/sourcemod/scripting/include/tf2director.inc",
-					"sha256": "73991c218007657ec9666244616930322c90ca4cc3dbae7bce2fedf80776fe9c",
-					"size": 23331
+					"path": "addons/sourcemod/licenses/tf2director/GPLv3.txt",
+					"sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+					"size": 35147
 				},
 				{
 					"archive_path": "addons/sourcemod/licenses/tf2director/GPLv2.txt",
-					"asset": "sm-tf2-director-v1.0.0-linux.tar.gz",
+					"asset": "sm-tf2-director-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/tf2director/GPLv2.txt",
@@ -2057,7 +2075,7 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/licenses/tf2director/LICENSE.txt",
-					"asset": "sm-tf2-director-v1.0.0-linux.tar.gz",
+					"asset": "sm-tf2-director-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/tf2director/LICENSE.txt",
@@ -2065,17 +2083,8 @@
 					"size": 3496
 				},
 				{
-					"archive_path": "addons/sourcemod/licenses/tf2director/GPLv3.txt",
-					"asset": "sm-tf2-director-v1.0.0-linux.tar.gz",
-					"kind": "license",
-					"os": "any",
-					"path": "addons/sourcemod/licenses/tf2director/GPLv3.txt",
-					"sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
-					"size": 35147
-				},
-				{
 					"archive_path": "addons/sourcemod/licenses/yyjson/LICENSE",
-					"asset": "sm-tf2-director-v1.0.0-linux.tar.gz",
+					"asset": "sm-tf2-director-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/yyjson/LICENSE",
@@ -2083,30 +2092,21 @@
 					"size": 1084
 				},
 				{
-					"archive_path": "addons/sourcemod/extensions/x64/tf2director.ext.2.tf2.so",
-					"asset": "sm-tf2-director-v1.0.0-linux.tar.gz",
-					"kind": "extension",
-					"os": "linux",
-					"path": "addons/sourcemod/extensions/x64/tf2director.ext.2.tf2.so",
-					"sha256": "bd20f003205b96a8bd88ff21d6870232bf58cf5c91d75ab2adee3b1d7f33fe94",
-					"size": 2082088
-				},
-				{
-					"archive_path": "addons/sourcemod/extensions/tf2director.ext.2.tf2.so",
-					"asset": "sm-tf2-director-v1.0.0-linux.tar.gz",
-					"kind": "extension",
-					"os": "linux",
-					"path": "addons/sourcemod/extensions/tf2director.ext.2.tf2.so",
-					"sha256": "6314b479a419809b4bdd1996bf7e3a4f8178654616098d085a6f01962674a4b4",
-					"size": 2114044
+					"archive_path": "addons/sourcemod/scripting/include/tf2director.inc",
+					"asset": "sm-tf2-director-v1.1.0-linux.tar.gz",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/tf2director.inc",
+					"sha256": "73991c218007657ec9666244616930322c90ca4cc3dbae7bce2fedf80776fe9c",
+					"size": 23331
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/sm-tf2-director",
 			"selected": false,
 			"source": "etf2l",
-			"tag": "v1.0.0",
-			"version": "1.0.0"
+			"tag": "v1.1.0",
+			"version": "1.1.0"
 		},
 		"f2/afk": {
 			"assets": [
