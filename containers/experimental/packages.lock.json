@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-21T02:21:32Z",
+	"generated": "2026-12-21T02:41:36Z",
 	"os": "linux",
 	"packages": {
 		"alliedmodders/steamworks": {
@@ -1820,35 +1820,44 @@
 		"etf2l/sm-stv-cameras": {
 			"assets": [
 				{
-					"name": "sm-stv-cameras-v1.0.0-linux.tar.gz",
-					"sha256": "0c43add59b13324af37138e9ac10f20229f1e0fa6d8e50a37fa44443da330494",
-					"size": 399548,
-					"url": "https://github.com/ETF2L/sm-stv-cameras/releases/download/v1.0.0/sm-stv-cameras-v1.0.0-linux.tar.gz"
+					"name": "sm-stv-cameras-v1.1.0-linux.tar.gz",
+					"sha256": "8307ca843d99ff2915783526d6093e73d4cdd465421f7cfa2be0b98cfad4089b",
+					"size": 397955,
+					"url": "https://github.com/ETF2L/sm-stv-cameras/releases/download/v1.1.0/sm-stv-cameras-v1.1.0-linux.tar.gz"
 				}
 			],
 			"depends": [],
 			"files": [
 				{
-					"archive_path": "addons/sourcemod/gamedata/stvcameras.games.txt",
-					"asset": "sm-stv-cameras-v1.0.0-linux.tar.gz",
-					"kind": "gamedata",
-					"os": "any",
-					"path": "addons/sourcemod/gamedata/stvcameras.games.txt",
-					"sha256": "62da3a7d19dd190ee0408b9bd1c1a92b2f611d5f60f1e97e6ac4257c39f2b239",
-					"size": 5825
+					"archive_path": "addons/sourcemod/extensions/x64/stvcameras.ext.2.tf2.so",
+					"asset": "sm-stv-cameras-v1.1.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/x64/stvcameras.ext.2.tf2.so",
+					"sha256": "f1bfe34bdc5871f4abe4a9d8c50ad4751b84110e903b4cf053e1b0be5cf9d87e",
+					"size": 472840
 				},
 				{
-					"archive_path": "addons/sourcemod/scripting/include/stvcameras.inc",
-					"asset": "sm-stv-cameras-v1.0.0-linux.tar.gz",
-					"kind": "include",
+					"archive_path": "addons/sourcemod/extensions/stvcameras.ext.2.tf2.so",
+					"asset": "sm-stv-cameras-v1.1.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/stvcameras.ext.2.tf2.so",
+					"sha256": "fa06cc081f08bf8bb038f15e3518ec366ee6a766ef1b1d9c0d495a915266100c",
+					"size": 474876
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/stvcameras/GPLv3.txt",
+					"asset": "sm-stv-cameras-v1.1.0-linux.tar.gz",
+					"kind": "license",
 					"os": "any",
-					"path": "addons/sourcemod/scripting/include/stvcameras.inc",
-					"sha256": "579e642aba50a8144ab1870b8c1e8686b05f4e4ca7cd670284f8680c6055301f",
-					"size": 2899
+					"path": "addons/sourcemod/licenses/stvcameras/GPLv3.txt",
+					"sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+					"size": 35147
 				},
 				{
 					"archive_path": "addons/sourcemod/licenses/stvcameras/GPLv2.txt",
-					"asset": "sm-stv-cameras-v1.0.0-linux.tar.gz",
+					"asset": "sm-stv-cameras-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/stvcameras/GPLv2.txt",
@@ -1857,7 +1866,7 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/licenses/stvcameras/LICENSE.txt",
-					"asset": "sm-stv-cameras-v1.0.0-linux.tar.gz",
+					"asset": "sm-stv-cameras-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/stvcameras/LICENSE.txt",
@@ -1865,39 +1874,30 @@
 					"size": 2384
 				},
 				{
-					"archive_path": "addons/sourcemod/licenses/stvcameras/GPLv3.txt",
-					"asset": "sm-stv-cameras-v1.0.0-linux.tar.gz",
-					"kind": "license",
+					"archive_path": "addons/sourcemod/scripting/include/stvcameras.inc",
+					"asset": "sm-stv-cameras-v1.1.0-linux.tar.gz",
+					"kind": "include",
 					"os": "any",
-					"path": "addons/sourcemod/licenses/stvcameras/GPLv3.txt",
-					"sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
-					"size": 35147
+					"path": "addons/sourcemod/scripting/include/stvcameras.inc",
+					"sha256": "579e642aba50a8144ab1870b8c1e8686b05f4e4ca7cd670284f8680c6055301f",
+					"size": 2899
 				},
 				{
-					"archive_path": "addons/sourcemod/extensions/x64/stvcameras.ext.2.tf2.so",
-					"asset": "sm-stv-cameras-v1.0.0-linux.tar.gz",
-					"kind": "extension",
-					"os": "linux",
-					"path": "addons/sourcemod/extensions/x64/stvcameras.ext.2.tf2.so",
-					"sha256": "247b83a23c763a6012349b29fc95410ad23d92b9b624111c4e4152241d6a0b50",
-					"size": 472840
-				},
-				{
-					"archive_path": "addons/sourcemod/extensions/stvcameras.ext.2.tf2.so",
-					"asset": "sm-stv-cameras-v1.0.0-linux.tar.gz",
-					"kind": "extension",
-					"os": "linux",
-					"path": "addons/sourcemod/extensions/stvcameras.ext.2.tf2.so",
-					"sha256": "35536952b18dee3be6c6332284bf03dd081f9f52aea11422bd882d2c5597f0c4",
-					"size": 474876
+					"archive_path": "addons/sourcemod/gamedata/stvcameras.games.txt",
+					"asset": "sm-stv-cameras-v1.1.0-linux.tar.gz",
+					"kind": "gamedata",
+					"os": "any",
+					"path": "addons/sourcemod/gamedata/stvcameras.games.txt",
+					"sha256": "4c2995bdeb58acfa3b47f4f4fcfd4fe54f137a891225109d20b31d6f42529706",
+					"size": 9453
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/sm-stv-cameras",
 			"selected": true,
 			"source": "etf2l",
-			"tag": "v1.0.0",
-			"version": "1.0.0"
+			"tag": "v1.1.0",
+			"version": "1.1.0"
 		},
 		"etf2l/sm-tf2-demo-add-data": {
 			"assets": [
