@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-21T02:41:36Z",
+	"generated": "2026-12-21T02:51:11Z",
 	"os": "linux",
 	"packages": {
 		"alliedmodders/steamworks": {
@@ -1646,10 +1646,10 @@
 		"etf2l/sm-pkg": {
 			"assets": [
 				{
-					"name": "sm-pkg-v1.0.0-linux.tar.gz",
-					"sha256": "d7a32e1e85f3679794b567bf4a988ed6e4835d8394b06488d076066970d47de8",
-					"size": 4631638,
-					"url": "https://github.com/ETF2L/sm-pkg/releases/download/v1.0.0/sm-pkg-v1.0.0-linux.tar.gz"
+					"name": "sm-pkg-v1.1.0-linux.tar.gz",
+					"sha256": "e21231d7ff1b31baba70723f215bb3337e0fdd28969a4911cae0152353a61ba6",
+					"size": 4647005,
+					"url": "https://github.com/ETF2L/sm-pkg/releases/download/v1.1.0/sm-pkg-v1.1.0-linux.tar.gz"
 				}
 			],
 			"depends": [
@@ -1657,71 +1657,35 @@
 			],
 			"files": [
 				{
-					"archive_path": "addons/sourcemod/scripting/include/smpkg.inc",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
-					"kind": "include",
-					"os": "any",
-					"path": "addons/sourcemod/scripting/include/smpkg.inc",
-					"sha256": "cc46cb482afd76a31b042ee0114cfca5a40832c67a1909725f4df32eb13c2073",
-					"size": 17747
+					"archive_path": "addons/sourcemod/extensions/x64/smpkg.ext.so",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/x64/smpkg.ext.so",
+					"sha256": "e881643173d4431b5a04ddcc7a1d9eb3e66210ca72761fbb2962ec0156575be6",
+					"size": 5436424
 				},
 				{
-					"archive_path": "addons/sourcemod/scripting/smpkg.sp",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
-					"kind": "source",
-					"os": "any",
-					"path": "addons/sourcemod/scripting/smpkg.sp",
-					"sha256": "912e1b8e880d297ea12b0f69d917458a9c7119d56163b0b84c559f981aaa9c92",
-					"size": 19171
+					"archive_path": "addons/sourcemod/extensions/smpkg.ext.so",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/smpkg.ext.so",
+					"sha256": "e194a33b203e23581460ccc2d21df585a0237c432d2c4638b1c710ff49088122",
+					"size": 5711356
 				},
 				{
-					"archive_path": "addons/sourcemod/licenses/smpkg/GPLv2.txt",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
-					"kind": "license",
+					"archive_path": "addons/sourcemod/extensions/smpkg.autoload",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
+					"kind": "extension",
 					"os": "any",
-					"path": "addons/sourcemod/licenses/smpkg/GPLv2.txt",
-					"sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
-					"size": 17987
-				},
-				{
-					"archive_path": "addons/sourcemod/licenses/smpkg/bzip2.txt",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
-					"kind": "license",
-					"os": "any",
-					"path": "addons/sourcemod/licenses/smpkg/bzip2.txt",
-					"sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
-					"size": 1896
-				},
-				{
-					"archive_path": "addons/sourcemod/licenses/smpkg/libarchive.txt",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
-					"kind": "license",
-					"os": "any",
-					"path": "addons/sourcemod/licenses/smpkg/libarchive.txt",
-					"sha256": "53f51eb668a943a2b558c6d4e2979509403081d0f803dfae1f4008cd656f5c93",
-					"size": 9680
-				},
-				{
-					"archive_path": "addons/sourcemod/licenses/smpkg/mbedtls.txt",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
-					"kind": "license",
-					"os": "any",
-					"path": "addons/sourcemod/licenses/smpkg/mbedtls.txt",
-					"sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b",
-					"size": 29852
-				},
-				{
-					"archive_path": "addons/sourcemod/licenses/smpkg/LICENSE.txt",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
-					"kind": "license",
-					"os": "any",
-					"path": "addons/sourcemod/licenses/smpkg/LICENSE.txt",
-					"sha256": "52cc1f276021d704269bbd894b447a9a137a38e00926e0dfb06184f620c5668f",
-					"size": 2811
+					"path": "addons/sourcemod/extensions/smpkg.autoload",
+					"sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+					"size": 0
 				},
 				{
 					"archive_path": "addons/sourcemod/licenses/smpkg/zlib.txt",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/smpkg/zlib.txt",
@@ -1730,7 +1694,7 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/licenses/smpkg/yaml-cpp.txt",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/smpkg/yaml-cpp.txt",
@@ -1738,17 +1702,17 @@
 					"size": 1061
 				},
 				{
-					"archive_path": "addons/sourcemod/licenses/smpkg/liblzma.txt",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"archive_path": "addons/sourcemod/licenses/smpkg/mbedtls.txt",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
-					"path": "addons/sourcemod/licenses/smpkg/liblzma.txt",
-					"sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
-					"size": 3119
+					"path": "addons/sourcemod/licenses/smpkg/mbedtls.txt",
+					"sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b",
+					"size": 29852
 				},
 				{
 					"archive_path": "addons/sourcemod/licenses/smpkg/nlohmann-json.txt",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/smpkg/nlohmann-json.txt",
@@ -1756,17 +1720,8 @@
 					"size": 1076
 				},
 				{
-					"archive_path": "addons/sourcemod/licenses/smpkg/curl.txt",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
-					"kind": "license",
-					"os": "any",
-					"path": "addons/sourcemod/licenses/smpkg/curl.txt",
-					"sha256": "9a0c0f323fa5527be79263bcf62b33de111cf30bf67194879b42b988550a9541",
-					"size": 2007
-				},
-				{
 					"archive_path": "addons/sourcemod/licenses/smpkg/GPLv3.txt",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/smpkg/GPLv3.txt",
@@ -1774,48 +1729,93 @@
 					"size": 35147
 				},
 				{
-					"archive_path": "addons/sourcemod/extensions/smpkg.autoload",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
-					"kind": "extension",
+					"archive_path": "addons/sourcemod/licenses/smpkg/curl.txt",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
+					"kind": "license",
 					"os": "any",
-					"path": "addons/sourcemod/extensions/smpkg.autoload",
-					"sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-					"size": 0
+					"path": "addons/sourcemod/licenses/smpkg/curl.txt",
+					"sha256": "9a0c0f323fa5527be79263bcf62b33de111cf30bf67194879b42b988550a9541",
+					"size": 2007
 				},
 				{
-					"archive_path": "addons/sourcemod/extensions/x64/smpkg.ext.so",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
-					"kind": "extension",
-					"os": "linux",
-					"path": "addons/sourcemod/extensions/x64/smpkg.ext.so",
-					"sha256": "b2cb011fbadc6498597618a0425145f7783ac1af942405a7ce40f149fd9c69c4",
-					"size": 5408848
+					"archive_path": "addons/sourcemod/licenses/smpkg/bzip2.txt",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/bzip2.txt",
+					"sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+					"size": 1896
 				},
 				{
-					"archive_path": "addons/sourcemod/extensions/smpkg.ext.so",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
-					"kind": "extension",
-					"os": "linux",
-					"path": "addons/sourcemod/extensions/smpkg.ext.so",
-					"sha256": "68da36e01271057a0e50b140d806cea48074742bcbf67e806e09195a11668af7",
-					"size": 5688120
+					"archive_path": "addons/sourcemod/licenses/smpkg/libarchive.txt",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/libarchive.txt",
+					"sha256": "53f51eb668a943a2b558c6d4e2979509403081d0f803dfae1f4008cd656f5c93",
+					"size": 9680
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smpkg/GPLv2.txt",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/GPLv2.txt",
+					"sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
+					"size": 17987
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smpkg/LICENSE.txt",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/LICENSE.txt",
+					"sha256": "52cc1f276021d704269bbd894b447a9a137a38e00926e0dfb06184f620c5668f",
+					"size": 2811
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/smpkg/liblzma.txt",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/smpkg/liblzma.txt",
+					"sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
+					"size": 3119
 				},
 				{
 					"archive_path": "addons/sourcemod/plugins/smpkg.smx",
-					"asset": "sm-pkg-v1.0.0-linux.tar.gz",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
 					"kind": "plugin",
 					"os": "any",
 					"path": "addons/sourcemod/plugins/smpkg.smx",
-					"sha256": "b925aa775756c06141a0ca74722d25226e8bb7b5801d0bab0a3ed3120cdaa361",
-					"size": 14824
+					"sha256": "a6d2f40ed8677fa50f03d5796e3f602db9ea24c30ab11645baf42e824b25b2ce",
+					"size": 14856
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/smpkg.sp",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/smpkg.sp",
+					"sha256": "7837e8de966afc5fd083a9a2b6008f9d68af7ff5edcf44c35adc32518ac0922b",
+					"size": 19343
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/include/smpkg.inc",
+					"asset": "sm-pkg-v1.1.0-linux.tar.gz",
+					"kind": "include",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/include/smpkg.inc",
+					"sha256": "c991403729c0ef07a97e05d4b8e980fd5fe9ca3dc58aaf9f0330c358238aee51",
+					"size": 17875
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/sm-pkg",
 			"selected": false,
 			"source": "etf2l",
-			"tag": "v1.0.0",
-			"version": "1.0.0"
+			"tag": "v1.1.0",
+			"version": "1.1.0"
 		},
 		"etf2l/sm-stv-cameras": {
 			"assets": [

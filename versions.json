@@ -33,8 +33,8 @@
     "inputs": "feac36731d61adf1fe7d2b3ae7af73d72853b80b89ba89df0ce8469b4c3d5b87"
   },
   "smpkg": {
-    "version": "v1.0.0",
-    "url": "https://github.com/ETF2L/sm-pkg/releases/download/v1.0.0/smpkg-v1.0.0-linux-x86_64.tar.gz",
-    "sha256": "a70208063d340d2f746c2dc0aa27e4de23e9e999b427b7266e54a0df5b6c128a"
+    "version": "v1.1.0",
+    "url": "https://github.com/ETF2L/sm-pkg/releases/download/v1.1.0/smpkg-v1.1.0-linux-x86_64.tar.gz",
+    "sha256": "769004b6b7278ceef15a809c2fe8d3f4b1a1ea3199191d5dc8cf08d3f4f49213"
   }
 }
