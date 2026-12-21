@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-16T20:56:19Z",
+	"generated": "2026-12-21T01:46:38Z",
 	"os": "linux",
 	"packages": {
 		"alliedmodders/steamworks": {
@@ -1410,53 +1410,44 @@
 		"etf2l/sm-getopt": {
 			"assets": [
 				{
-					"name": "sm-getopt-v1.0.0-linux.tar.gz",
-					"sha256": "dac3475f2cd7aa7ded3f851e59452e04760e4d1f6bb4ebb405383a76139a98cf",
-					"size": 649017,
-					"url": "https://github.com/ETF2L/sm-getopt/releases/download/v1.0.0/sm-getopt-v1.0.0-linux.tar.gz"
+					"name": "sm-getopt-v1.1.0-linux.tar.gz",
+					"sha256": "84dc36700af1ce7928a94820b8f67a0744ccca63ac5fa2174690bb3af3860ed5",
+					"size": 661021,
+					"url": "https://github.com/ETF2L/sm-getopt/releases/download/v1.1.0/sm-getopt-v1.1.0-linux.tar.gz"
 				}
 			],
 			"depends": [],
 			"files": [
 				{
 					"archive_path": "addons/sourcemod/extensions/x64/getopt.ext.so",
-					"asset": "sm-getopt-v1.0.0-linux.tar.gz",
+					"asset": "sm-getopt-v1.1.0-linux.tar.gz",
 					"kind": "extension",
 					"os": "linux",
 					"path": "addons/sourcemod/extensions/x64/getopt.ext.so",
-					"sha256": "86436f2dac307a68ef083e8aef42938223d0b9c26f3c859a675537fb75daefef",
-					"size": 825840
+					"sha256": "64db0ed5c986a5ab7112d2051cf52f651318fa3aa24504341df7e4cdd23eafc1",
+					"size": 844480
 				},
 				{
 					"archive_path": "addons/sourcemod/extensions/getopt.ext.so",
-					"asset": "sm-getopt-v1.0.0-linux.tar.gz",
+					"asset": "sm-getopt-v1.1.0-linux.tar.gz",
 					"kind": "extension",
 					"os": "linux",
 					"path": "addons/sourcemod/extensions/getopt.ext.so",
-					"sha256": "dbdd98c6521e19cb5ff5bc8104bca7fb62c40ed35c278c8af4987b0eb3648148",
-					"size": 794484
+					"sha256": "f15e3cac7ec3f906f2c31b2ab8e0779d6ef906cc538673634fa858020da70167",
+					"size": 813072
 				},
 				{
-					"archive_path": "addons/sourcemod/plugins/getopt-sourcemod-types.smx",
-					"asset": "sm-getopt-v1.0.0-linux.tar.gz",
-					"kind": "plugin",
-					"os": "any",
-					"path": "addons/sourcemod/plugins/getopt-sourcemod-types.smx",
-					"sha256": "5e616fbdcd7930ad2d78de0fb337a1f33eee09252f873ed69bd36dab25f0a566",
-					"size": 12785
-				},
-				{
-					"archive_path": "addons/sourcemod/licenses/getopt/LICENSE.txt",
-					"asset": "sm-getopt-v1.0.0-linux.tar.gz",
+					"archive_path": "addons/sourcemod/licenses/getopt/Unicode-CLDR.txt",
+					"asset": "sm-getopt-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
-					"path": "addons/sourcemod/licenses/getopt/LICENSE.txt",
-					"sha256": "2076e1c1cf21d3b3eb9a11c5ca714b415d1aa01b73c07f93826a0ccde89afa2a",
-					"size": 2104
+					"path": "addons/sourcemod/licenses/getopt/Unicode-CLDR.txt",
+					"sha256": "65eb33419e22a297550a811b5b535f5e532f9a7e0114b516c0ea18afd53c3804",
+					"size": 3193
 				},
 				{
 					"archive_path": "addons/sourcemod/licenses/getopt/GPLv3.txt",
-					"asset": "sm-getopt-v1.0.0-linux.tar.gz",
+					"asset": "sm-getopt-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/getopt/GPLv3.txt",
@@ -1465,7 +1456,7 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/licenses/getopt/GPLv2.txt",
-					"asset": "sm-getopt-v1.0.0-linux.tar.gz",
+					"asset": "sm-getopt-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/getopt/GPLv2.txt",
@@ -1473,8 +1464,35 @@
 					"size": 17987
 				},
 				{
+					"archive_path": "addons/sourcemod/licenses/getopt/LICENSE.txt",
+					"asset": "sm-getopt-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/getopt/LICENSE.txt",
+					"sha256": "2076e1c1cf21d3b3eb9a11c5ca714b415d1aa01b73c07f93826a0ccde89afa2a",
+					"size": 2104
+				},
+				{
+					"archive_path": "addons/sourcemod/plugins/getopt-sourcemod-types.smx",
+					"asset": "sm-getopt-v1.1.0-linux.tar.gz",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/getopt-sourcemod-types.smx",
+					"sha256": "b5e56e07de928670cc0272251a3a6a7d42125b248972839988c2f96a07c11ac7",
+					"size": 12788
+				},
+				{
+					"archive_path": "addons/sourcemod/scripting/getopt-sourcemod-types.sp",
+					"asset": "sm-getopt-v1.1.0-linux.tar.gz",
+					"kind": "source",
+					"os": "any",
+					"path": "addons/sourcemod/scripting/getopt-sourcemod-types.sp",
+					"sha256": "505253e12372451e2e14ed0a632f0b114700fbb68d7e39939fc4baa56224665c",
+					"size": 21039
+				},
+				{
 					"archive_path": "addons/sourcemod/scripting/include/getopt.inc",
-					"asset": "sm-getopt-v1.0.0-linux.tar.gz",
+					"asset": "sm-getopt-v1.1.0-linux.tar.gz",
 					"kind": "include",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/include/getopt.inc",
@@ -1483,29 +1501,20 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/include/getopt_sourcemod.inc",
-					"asset": "sm-getopt-v1.0.0-linux.tar.gz",
+					"asset": "sm-getopt-v1.1.0-linux.tar.gz",
 					"kind": "include",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/include/getopt_sourcemod.inc",
 					"sha256": "9d25f5527965f45b413dc397bd19b25785fff1d828df2e6da30ee88a52982a35",
 					"size": 2828
-				},
-				{
-					"archive_path": "addons/sourcemod/scripting/getopt-sourcemod-types.sp",
-					"asset": "sm-getopt-v1.0.0-linux.tar.gz",
-					"kind": "source",
-					"os": "any",
-					"path": "addons/sourcemod/scripting/getopt-sourcemod-types.sp",
-					"sha256": "505253e12372451e2e14ed0a632f0b114700fbb68d7e39939fc4baa56224665c",
-					"size": 21039
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/sm-getopt",
 			"selected": false,
 			"source": "etf2l",
-			"tag": "v1.0.0",
-			"version": "1.0.0"
+			"tag": "v1.1.0",
+			"version": "1.1.0"
 		},
 		"etf2l/sm-git": {
 			"assets": [
