@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-21T11:31:46Z",
+	"generated": "2026-12-21T11:49:09Z",
 	"os": "linux",
 	"packages": {
 		"alliedmodders/steamworks": {
@@ -1902,44 +1902,44 @@
 		"etf2l/sm-tf2-demo-add-data": {
 			"assets": [
 				{
-					"name": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
-					"sha256": "2a59d76d6a3db928a06b13508d220bc96a939bf870719e100062de783ec5b2aa",
-					"size": 2052052,
-					"url": "https://github.com/ETF2L/sm-tf2-demo-add-data/releases/download/v1.1.0/tf2-demo-add-data-v1.1.0-linux.tar.gz"
+					"name": "tf2-demo-add-data-v1.2.0-linux.tar.gz",
+					"sha256": "204ad14d6a30772e13d64267a8c14987b0f2db084f2cbd98a2b6077824178621",
+					"size": 2048025,
+					"url": "https://github.com/ETF2L/sm-tf2-demo-add-data/releases/download/v1.2.0/tf2-demo-add-data-v1.2.0-linux.tar.gz"
 				}
 			],
 			"depends": [],
 			"files": [
 				{
-					"archive_path": "addons/sourcemod/gamedata/demo-add-data.games.txt",
-					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
-					"kind": "gamedata",
-					"os": "any",
-					"path": "addons/sourcemod/gamedata/demo-add-data.games.txt",
-					"sha256": "ad3d745ebbade54fbbb5b5a9913d5466523e7b1b2d0d65da9072fd8661e5ee73",
-					"size": 2129
+					"archive_path": "addons/sourcemod/extensions/demoadddata.ext.2.tf2.so",
+					"asset": "tf2-demo-add-data-v1.2.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/demoadddata.ext.2.tf2.so",
+					"sha256": "70f73a398c2a6de5e070992aab273532ecd489db166f5e73c17989dc0cecb2b0",
+					"size": 3119520
 				},
 				{
-					"archive_path": "addons/sourcemod/scripting/include/demo-add-data.inc",
-					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
-					"kind": "include",
-					"os": "any",
-					"path": "addons/sourcemod/scripting/include/demo-add-data.inc",
-					"sha256": "a6f865945deef6dc6f250ab9c50d28d65c4123065171be84c3aa207acfbc05ee",
-					"size": 16659
+					"archive_path": "addons/sourcemod/extensions/x64/demoadddata.ext.2.tf2.so",
+					"asset": "tf2-demo-add-data-v1.2.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/x64/demoadddata.ext.2.tf2.so",
+					"sha256": "5e50655ebed1d5149f86686c3c41c169d0510d43cca94e4f1fbd2d4a6394d182",
+					"size": 3112928
 				},
 				{
-					"archive_path": "addons/sourcemod/scripting/include/demo-add-stocks.inc",
-					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
-					"kind": "include",
+					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/tf-demo-parser.txt",
+					"asset": "tf2-demo-add-data-v1.2.0-linux.tar.gz",
+					"kind": "license",
 					"os": "any",
-					"path": "addons/sourcemod/scripting/include/demo-add-stocks.inc",
-					"sha256": "f1ffe7ba29b1c35d716e88baa7c551de87e2887c96c22c7b9e7111fafb74978e",
-					"size": 9307
+					"path": "addons/sourcemod/licenses/tf2-demo-add-data/tf-demo-parser.txt",
+					"sha256": "df41d9656f574fe4b8999599641c6f7edec0c6660afb7827b78e66ab8f153311",
+					"size": 1588
 				},
 				{
 					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/libtfdemo.txt",
-					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"asset": "tf2-demo-add-data-v1.2.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/tf2-demo-add-data/libtfdemo.txt",
@@ -1947,8 +1947,35 @@
 					"size": 1069
 				},
 				{
+					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/safetyhook.txt",
+					"asset": "tf2-demo-add-data-v1.2.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/tf2-demo-add-data/safetyhook.txt",
+					"sha256": "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b",
+					"size": 1337
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/GPLv3.txt",
+					"asset": "tf2-demo-add-data-v1.2.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/tf2-demo-add-data/GPLv3.txt",
+					"sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+					"size": 35147
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/zydis.txt",
+					"asset": "tf2-demo-add-data-v1.2.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/tf2-demo-add-data/zydis.txt",
+					"sha256": "7a5b7b030af38f3a25af9823e0ddd7957b5508d7bf994be293d0ab727749313c",
+					"size": 1348
+				},
+				{
 					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/GPLv2.txt",
-					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"asset": "tf2-demo-add-data-v1.2.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/tf2-demo-add-data/GPLv2.txt",
@@ -1957,7 +1984,7 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/LICENSE.txt",
-					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
+					"asset": "tf2-demo-add-data-v1.2.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/tf2-demo-add-data/LICENSE.txt",
@@ -1965,66 +1992,39 @@
 					"size": 3139
 				},
 				{
-					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/safetyhook.txt",
-					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
-					"kind": "license",
+					"archive_path": "addons/sourcemod/scripting/include/demo-add-data.inc",
+					"asset": "tf2-demo-add-data-v1.2.0-linux.tar.gz",
+					"kind": "include",
 					"os": "any",
-					"path": "addons/sourcemod/licenses/tf2-demo-add-data/safetyhook.txt",
-					"sha256": "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b",
-					"size": 1337
+					"path": "addons/sourcemod/scripting/include/demo-add-data.inc",
+					"sha256": "a6f865945deef6dc6f250ab9c50d28d65c4123065171be84c3aa207acfbc05ee",
+					"size": 16659
 				},
 				{
-					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/zydis.txt",
-					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
-					"kind": "license",
+					"archive_path": "addons/sourcemod/scripting/include/demo-add-stocks.inc",
+					"asset": "tf2-demo-add-data-v1.2.0-linux.tar.gz",
+					"kind": "include",
 					"os": "any",
-					"path": "addons/sourcemod/licenses/tf2-demo-add-data/zydis.txt",
-					"sha256": "7a5b7b030af38f3a25af9823e0ddd7957b5508d7bf994be293d0ab727749313c",
-					"size": 1348
+					"path": "addons/sourcemod/scripting/include/demo-add-stocks.inc",
+					"sha256": "f1ffe7ba29b1c35d716e88baa7c551de87e2887c96c22c7b9e7111fafb74978e",
+					"size": 9307
 				},
 				{
-					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/tf-demo-parser.txt",
-					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
-					"kind": "license",
+					"archive_path": "addons/sourcemod/gamedata/demo-add-data.games.txt",
+					"asset": "tf2-demo-add-data-v1.2.0-linux.tar.gz",
+					"kind": "gamedata",
 					"os": "any",
-					"path": "addons/sourcemod/licenses/tf2-demo-add-data/tf-demo-parser.txt",
-					"sha256": "df41d9656f574fe4b8999599641c6f7edec0c6660afb7827b78e66ab8f153311",
-					"size": 1588
-				},
-				{
-					"archive_path": "addons/sourcemod/licenses/tf2-demo-add-data/GPLv3.txt",
-					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
-					"kind": "license",
-					"os": "any",
-					"path": "addons/sourcemod/licenses/tf2-demo-add-data/GPLv3.txt",
-					"sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
-					"size": 35147
-				},
-				{
-					"archive_path": "addons/sourcemod/extensions/demoadddata.ext.2.tf2.so",
-					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
-					"kind": "extension",
-					"os": "linux",
-					"path": "addons/sourcemod/extensions/demoadddata.ext.2.tf2.so",
-					"sha256": "ca9b6909c5cc863bc7184ed7b5cb664565ec0cdec17ece1299e4aa651f8ad639",
-					"size": 3119520
-				},
-				{
-					"archive_path": "addons/sourcemod/extensions/x64/demoadddata.ext.2.tf2.so",
-					"asset": "tf2-demo-add-data-v1.1.0-linux.tar.gz",
-					"kind": "extension",
-					"os": "linux",
-					"path": "addons/sourcemod/extensions/x64/demoadddata.ext.2.tf2.so",
-					"sha256": "22be8923c97b592146b5ac8219b373c3d3adbda8ca158fa3b3d8ac246c236746",
-					"size": 3112928
+					"path": "addons/sourcemod/gamedata/demo-add-data.games.txt",
+					"sha256": "ac4ea5cdadca8d67506fd1272fa746f55d5502512e6d64cbc609cacfbb9eaa73",
+					"size": 3364
 				}
 			],
 			"replaces": [],
 			"repository": "ETF2L/sm-tf2-demo-add-data",
 			"selected": false,
 			"source": "etf2l",
-			"tag": "v1.1.0",
-			"version": "1.1.0"
+			"tag": "v1.2.0",
+			"version": "1.2.0"
 		},
 		"etf2l/sm-tf2-director": {
 			"assets": [
