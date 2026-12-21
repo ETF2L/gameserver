@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-21T01:46:38Z",
+	"generated": "2026-12-21T02:21:32Z",
 	"os": "linux",
 	"packages": {
 		"alliedmodders/steamworks": {
@@ -1381,17 +1381,35 @@
 		"etf2l/sm-git": {
 			"assets": [
 				{
-					"name": "sm-git-v1.0.0-linux.tar.gz",
-					"sha256": "fac72a6d8d8b90614831dfbaacfc0231fcb3c7ccf14be96fdeab46cd8232e69f",
-					"size": 3783222,
-					"url": "https://github.com/ETF2L/sm-git/releases/download/v1.0.0/sm-git-v1.0.0-linux.tar.gz"
+					"name": "sm-git-v1.1.0-linux.tar.gz",
+					"sha256": "18f752019f7c13b59d5bec77affc0fab13600d3d2df0fd37397f8983789f80c3",
+					"size": 3722152,
+					"url": "https://github.com/ETF2L/sm-git/releases/download/v1.1.0/sm-git-v1.1.0-linux.tar.gz"
 				}
 			],
 			"depends": [],
 			"files": [
 				{
+					"archive_path": "addons/sourcemod/extensions/x64/git.ext.so",
+					"asset": "sm-git-v1.1.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/x64/git.ext.so",
+					"sha256": "3747a8d4fb998f9775aac60ed8e18ef7df7d4db0df3f1de7e198882ed248cf30",
+					"size": 4544448
+				},
+				{
+					"archive_path": "addons/sourcemod/extensions/git.ext.so",
+					"asset": "sm-git-v1.1.0-linux.tar.gz",
+					"kind": "extension",
+					"os": "linux",
+					"path": "addons/sourcemod/extensions/git.ext.so",
+					"sha256": "b14f0765c0ab42546df46821b6411030e3fa545274a691c93bdb1ebb72f48799",
+					"size": 4387488
+				},
+				{
 					"archive_path": "addons/sourcemod/configs/git.cfg.example",
-					"asset": "sm-git-v1.0.0-linux.tar.gz",
+					"asset": "sm-git-v1.1.0-linux.tar.gz",
 					"kind": "config",
 					"os": "any",
 					"path": "addons/sourcemod/configs/git.cfg.example",
@@ -1400,7 +1418,7 @@
 				},
 				{
 					"archive_path": "addons/sourcemod/configs/git/ca-bundle.crt",
-					"asset": "sm-git-v1.0.0-linux.tar.gz",
+					"asset": "sm-git-v1.1.0-linux.tar.gz",
 					"kind": "config",
 					"os": "any",
 					"path": "addons/sourcemod/configs/git/ca-bundle.crt",
@@ -1408,35 +1426,8 @@
 					"size": 200116
 				},
 				{
-					"archive_path": "addons/sourcemod/extensions/x64/git.ext.so",
-					"asset": "sm-git-v1.0.0-linux.tar.gz",
-					"kind": "extension",
-					"os": "linux",
-					"path": "addons/sourcemod/extensions/x64/git.ext.so",
-					"sha256": "ea977053c50cfc59ea2f1a00ec4b30c734566089eaed97749eb3cc9170ed461d",
-					"size": 4640072
-				},
-				{
-					"archive_path": "addons/sourcemod/extensions/git.ext.so",
-					"asset": "sm-git-v1.0.0-linux.tar.gz",
-					"kind": "extension",
-					"os": "linux",
-					"path": "addons/sourcemod/extensions/git.ext.so",
-					"sha256": "ef28646f597f6c0c5399247ee94ac8bfea0f8f45a1ab2b39731b1f49e7baecf5",
-					"size": 4481196
-				},
-				{
-					"archive_path": "addons/sourcemod/plugins/git-admin.smx",
-					"asset": "sm-git-v1.0.0-linux.tar.gz",
-					"kind": "plugin",
-					"os": "any",
-					"path": "addons/sourcemod/plugins/git-admin.smx",
-					"sha256": "a5890edc907b8faf9e2b76936f1cd9465ac4cd5dc26e32ac4fa7aa563d147973",
-					"size": 10345
-				},
-				{
 					"archive_path": "addons/sourcemod/licenses/git/mbedtls.txt",
-					"asset": "sm-git-v1.0.0-linux.tar.gz",
+					"asset": "sm-git-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/git/mbedtls.txt",
@@ -1444,17 +1435,8 @@
 					"size": 29852
 				},
 				{
-					"archive_path": "addons/sourcemod/licenses/git/LICENSE.txt",
-					"asset": "sm-git-v1.0.0-linux.tar.gz",
-					"kind": "license",
-					"os": "any",
-					"path": "addons/sourcemod/licenses/git/LICENSE.txt",
-					"sha256": "0a69fae823baf9ac8753142e7ae2cd028935bbe65d35a9103744d1ce17ee5cf4",
-					"size": 2742
-				},
-				{
 					"archive_path": "addons/sourcemod/licenses/git/GPLv3.txt",
-					"asset": "sm-git-v1.0.0-linux.tar.gz",
+					"asset": "sm-git-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/git/GPLv3.txt",
@@ -1462,17 +1444,8 @@
 					"size": 35147
 				},
 				{
-					"archive_path": "addons/sourcemod/licenses/git/libgit2.txt",
-					"asset": "sm-git-v1.0.0-linux.tar.gz",
-					"kind": "license",
-					"os": "any",
-					"path": "addons/sourcemod/licenses/git/libgit2.txt",
-					"sha256": "e0938121c0554985fe17196ac38fc590d149268e9c46e0c0e7a2eae1354fae71",
-					"size": 72970
-				},
-				{
 					"archive_path": "addons/sourcemod/licenses/git/GPLv2.txt",
-					"asset": "sm-git-v1.0.0-linux.tar.gz",
+					"asset": "sm-git-v1.1.0-linux.tar.gz",
 					"kind": "license",
 					"os": "any",
 					"path": "addons/sourcemod/licenses/git/GPLv2.txt",
@@ -1480,21 +1453,48 @@
 					"size": 17987
 				},
 				{
+					"archive_path": "addons/sourcemod/licenses/git/LICENSE.txt",
+					"asset": "sm-git-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/git/LICENSE.txt",
+					"sha256": "0a69fae823baf9ac8753142e7ae2cd028935bbe65d35a9103744d1ce17ee5cf4",
+					"size": 2742
+				},
+				{
+					"archive_path": "addons/sourcemod/licenses/git/libgit2.txt",
+					"asset": "sm-git-v1.1.0-linux.tar.gz",
+					"kind": "license",
+					"os": "any",
+					"path": "addons/sourcemod/licenses/git/libgit2.txt",
+					"sha256": "e0938121c0554985fe17196ac38fc590d149268e9c46e0c0e7a2eae1354fae71",
+					"size": 72970
+				},
+				{
+					"archive_path": "addons/sourcemod/plugins/git-admin.smx",
+					"asset": "sm-git-v1.1.0-linux.tar.gz",
+					"kind": "plugin",
+					"os": "any",
+					"path": "addons/sourcemod/plugins/git-admin.smx",
+					"sha256": "2e049d6348f1080cc06d5dfc3d1600cf4b5b23e0c74ad6e2c542c6585f48bfff",
+					"size": 10345
+				},
+				{
 					"archive_path": "addons/sourcemod/scripting/include/git.inc",
-					"asset": "sm-git-v1.0.0-linux.tar.gz",
+					"asset": "sm-git-v1.1.0-linux.tar.gz",
 					"kind": "include",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/include/git.inc",
-					"sha256": "aa2b7a19dd45e58ea26428e19ecf6f4ff74b998dd56e3b9946294e88e8d2d973",
-					"size": 23399
+					"sha256": "67c0b9c0ec08a1b77e2f0055619b79f9598343f355af9e33f66cb12d370df485",
+					"size": 23906
 				},
 				{
 					"archive_path": "addons/sourcemod/scripting/git-admin.sp",
-					"asset": "sm-git-v1.0.0-linux.tar.gz",
+					"asset": "sm-git-v1.1.0-linux.tar.gz",
 					"kind": "source",
 					"os": "any",
 					"path": "addons/sourcemod/scripting/git-admin.sp",
-					"sha256": "18e5b809842ae826dd9a0c0249f30a4ebb3b3256eba037b7fdc9b2d82272a016",
+					"sha256": "8451431c1a654c3900ea4a30e4d436b84f658f1e337602096a6c7f1c0fa03355",
 					"size": 14477
 				}
 			],
@@ -1502,8 +1502,8 @@
 			"repository": "ETF2L/sm-git",
 			"selected": false,
 			"source": "etf2l",
-			"tag": "v1.0.0",
-			"version": "1.0.0"
+			"tag": "v1.1.0",
+			"version": "1.1.0"
 		},
 		"etf2l/sm-pkg": {
 			"assets": [
