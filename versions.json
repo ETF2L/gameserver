@@ -1,8 +1,8 @@
 {
   "sourcemod": {
-    "version": "1.12.0-git7273",
-    "url": "https://sm.alliedmods.net/smdrop/1.12/sourcemod-1.12.0-git7273-linux.tar.gz",
-    "sha256": "6c99613cbeb76caa12cd5bbe464fa2461d09b809685d13c88d163e4b8709d609"
+    "version": "1.12.0-git7275",
+    "url": "https://sm.alliedmods.net/smdrop/1.12/sourcemod-1.12.0-git7275-linux.tar.gz",
+    "sha256": "77ef9ef94ea0c57b3c348a18e2af9add785d5d5022ac468c844ef44e3ce3ce2d"
   },
   "metamod": {
     "version": "1.12.0-git1232",
